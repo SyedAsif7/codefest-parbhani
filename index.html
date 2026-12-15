@@ -982,13 +982,27 @@
                   </div>
                 </div>
 
-                <!-- Circular Stamp -->
-                <div class="hidden sm:flex w-24 h-24 rounded-full border-2 border-dashed border-[#EF4444]/70 items-center justify-center text-center p-2 -rotate-12 shrink-0">
-                  <div class="font-mono text-[8px] font-extrabold uppercase leading-tight text-[#EF4444]">
-                    CODEFEST PARBHANI<br/>
-                    <span class="text-[10px]">ATTENDEE</span><br/>
-                    30 DEC 2026
-                  </div>
+                <!-- Circular SVG Stamp -->
+                <div class="hidden sm:flex shrink-0 -rotate-12">
+                  <svg viewBox="0 0 140 140" class="w-28 h-28" aria-label="CodeFest Parbhani Official Attendee 2026 Stamp">
+                    <defs>
+                      <path id="stampTopArc" d="M 24,70 A 46,46 0 1,1 116,70" />
+                      <path id="stampBottomArc" d="M 118,74 A 48,48 0 1,1 22,74" />
+                    </defs>
+                    <circle cx="70" cy="70" r="64" fill="none" stroke="#EF4444" stroke-width="2.5" />
+                    <circle cx="70" cy="70" r="58" fill="none" stroke="#EF4444" stroke-width="1" />
+                    <circle cx="70" cy="70" r="36" fill="none" stroke="#EF4444" stroke-width="1.2" />
+                    <text fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" letter-spacing="1.2">
+                      <textPath href="#stampTopArc" startOffset="50%" text-anchor="middle">CODEFEST PARBHANI</textPath>
+                    </text>
+                    <text fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" letter-spacing="1.2">
+                      <textPath href="#stampBottomArc" startOffset="50%" text-anchor="middle">OFFICIAL ATTENDEE</textPath>
+                    </text>
+                    <text x="19" y="74" fill="#EF4444" font-size="11" text-anchor="middle">★</text>
+                    <text x="121" y="74" fill="#EF4444" font-size="11" text-anchor="middle">★</text>
+                    <text x="70" y="68" fill="#EF4444" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">ATTENDEE</text>
+                    <text x="70" y="83" fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" text-anchor="middle">2026</text>
+                  </svg>
                 </div>
               </div>
             </div>
