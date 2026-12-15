@@ -2957,14 +2957,34 @@
       }).join('');
     }
 
-    document.getElementById('notifyEmailForm')?.addEventListener('submit', (e) => {
+    document.getElementById('notifyEmailForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      playStationChime();
       const input = document.getElementById('notifyEmailInput');
       const feedback = document.getElementById('notifyFeedbackMsg');
-      if (input.value.trim()) {
-        input.value = '';
-        feedback.classList.remove('hidden');
+      const email = input?.value.trim();
+      if (!email) return;
+
+      try {
+        const res = await fetch('https://formspree.io/f/xzeggwyd', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        if (res.ok) {
+          playStationChime();
+          input.value = '';
+          feedback.textContent = "✅ You're on the Parbhani Tech Junction alert list!";
+          feedback.classList.remove('hidden', 'text-red-400');
+          feedback.classList.add('text-amber-300');
+        } else {
+          feedback.textContent = '❌ Something went wrong. Please try again.';
+          feedback.classList.remove('hidden', 'text-amber-300');
+          feedback.classList.add('text-red-400');
+        }
+      } catch {
+        feedback.textContent = '❌ Network error. Please try again.';
+        feedback.classList.remove('hidden', 'text-amber-300');
+        feedback.classList.add('text-red-400');
       }
     });
 
