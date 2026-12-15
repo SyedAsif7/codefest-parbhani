@@ -36,11 +36,12 @@
   </script>
   <style>
     /* Base Editorial Typography & Smooth Scroll */
-    body {
+    html, body {
       font-family: 'Inter', sans-serif;
       color: #0B192C;
       background-color: #FFFFFF;
       overflow-x: hidden;
+      max-width: 100%;
     }
     h1, h2, h3, .font-display {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1668,20 +1669,20 @@
 
   <!-- ==================== PERSISTENT FLOATING CORNER PILLS ==================== -->
   <button type="button" id="floatingMapBtn"
-          class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2.5 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-4 py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
-    <span class="w-6 h-6 rounded-full bg-devblue/20 text-devblue flex items-center justify-center">
-      <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          class="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-40 inline-flex items-center gap-2 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
+    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-devblue/20 text-devblue flex items-center justify-center">
+      <i data-lucide="map-pin" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
     </span>
-    <span class="text-xs font-bold">Station Map</span>
+    <span class="text-[11px] sm:text-xs font-bold">Station Map</span>
   </button>
 
   <button type="button" id="floatingPassBtn"
-          class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2.5 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-4 py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
-    <span class="w-6 h-6 rounded-full bg-signal text-white flex items-center justify-center">
-      <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+          class="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 inline-flex items-center gap-2 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
+    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-signal text-white flex items-center justify-center">
+      <i data-lucide="ticket" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
     </span>
-    <span class="text-xs font-bold">Railway Pass</span>
-    <span id="floatingPassCounter" class="font-mono text-xs font-extrabold bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full transition-transform">0/5</span>
+    <span class="text-[11px] sm:text-xs font-bold">Pass</span>
+    <span id="floatingPassCounter" class="font-mono text-[11px] sm:text-xs font-extrabold bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full transition-transform">0/5</span>
   </button>
 
   <!-- ==================== MODALS ==================== -->
