@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODEFEST PARBHANI 2026: Walk with AI | Parbhani Tech Junction (30 Dec 2026)</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: '#0B192C',
+            signal: '#FF5A1F',
+            mist: '#F3F6FA',
+            devblue: '#1A73E8',
+            devgreen: '#16A34A',
+            devamber: '#F59E0B',
+            devred: '#EF4444',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base Editorial Typography & Smooth Scroll */
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #0B192C;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* Infinite Luggage & Parcel Conveyor Belt */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-conveyor {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .animate-conveyor:hover {
+      animation-play-state: paused;
+    }
+
+    /* Hero Parallax Clouds, Signal Blink & High-Speed Train Motion */
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(14px) translateY(-5px); }
+    }
+    @keyframes pulseSignal {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+    @keyframes trainHover {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(10px); }
+    }
+    @keyframes energyPulse {
+      0% { stroke-dashoffset: 120; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes passingScenery {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-200px); }
+    }
+    .animate-cloud-1 { animation: floatCloud 6s ease-in-out infinite; }
+    .animate-cloud-2 { animation: floatCloud 8s ease-in-out infinite reverse; }
+    .animate-signal { animation: pulseSignal 1.6s ease-in-out infinite; }
+    .animate-train-hero { animation: trainHover 4.8s ease-in-out infinite; }
+    .animate-catenary {
+      stroke-dasharray: 14 10;
+      animation: energyPulse 1.8s linear infinite;
+    }
+    .animate-window-landscape {
+      animation: passingScenery 4s linear infinite;
+    }
+
+    /* Scroll-Triggered Stagger Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Split-Flap Mechanical Card Styling */
+    .split-flap {
+      position: relative;
+      background: linear-gradient(180deg, #1E293B 0%, #0F172A 49%, #020617 51%, #1E293B 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.35);
+    }
+    .split-flap::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    /* Ticket Perforation Cutouts */
+    .ticket-notch-left, .ticket-notch-right {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .ticket-notch-left { left: -13px; }
+    .ticket-notch-right { right: -13px; }
+
+    /* 3D Holographic Ticket Card */
+    .ticket-3d-wrapper { perspective: 1200px; }
+    .ticket-3d-card {
+      position: relative;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease, background-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .ticket-holo-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 20;
+    }
+    .ticket-3d-card:hover .ticket-holo-sheen {
+      opacity: 1;
+    }
+
+    /* Flying Spark Particle for Stamp Collection */
+    @keyframes flyToCorner {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+    }
+    .flying-spark {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      animation: flyToCorner 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Railway Track Divider */
+    .railway-divider {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #CBD5E1 0px,
+        #CBD5E1 10px,
+        transparent 10px,
+        transparent 20px
+      );
+      height: 3px;
+    }
+
+    /* Magnetic Button Smoothness */
+    .magnetic-btn {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F3F6FA; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-signal selection:text-white">
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[100]"></canvas>
+
+  <!-- ==================== STICKY GLASSMORPHIC HEADER + SCROLL-TRACK BULLET TRAIN ==================== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo Lockup -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+            <path d="M13 10L6 18L13 26" stroke="#1A73E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23 10L30 18L23 26" stroke="#FF5A1F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="18" r="3.2" fill="#16A34A"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-base sm:text-lg tracking-tight text-navy flex items-center gap-1.5">
+            <span>CODEFEST</span>
+            <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-signal/10 text-signal">PBN JN</span>
+          </div>
+          <p class="text-[11px] font-medium text-slate-500">The Asif Talks · DDSC</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#home" class="hover:text-navy transition-colors py-1 border-b-2 border-signal text-navy">Home</a>
+        <a href="#platforms" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Platforms</a>
+        <a href="#checkin" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Ticket Kiosk</a>
+        <a href="#speakers" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Speakers</a>
+        <a href="#timetable" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Timetable</a>
+        <a href="#partners" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Partners</a>
+        <a href="#crew" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Crew</a>
+        <a href="#faq" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">FAQ</a>
+      </nav>
+
+      <!-- Right Controls: Station Audio Synthesizer Toggle + Get Ticket CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="stationAudioBtn" title="Toggle Station Chimes & Tactile Audio"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-slate-200 bg-mist/80 hover:bg-white text-navy text-xs font-mono font-bold transition-all">
+          <span id="audioIcon">🔇</span>
+          <span class="hidden sm:inline" id="audioLabel">Station Audio</span>
+        </button>
+
+        <a href="https://konfhub.com/codefest" target="_blank" rel="noopener noreferrer"
+           class="magnetic-btn inline-flex items-center gap-2 bg-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-full shadow-sm">
+          <span>Get Ticket</span>
+          <span class="text-signal">🚂</span>
+        </a>
+
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl border border-slate-200 text-navy hover:bg-slate-100">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3">
+      <div class="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700">
+        <a href="#home" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Home</a>
+        <a href="#platforms" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Platforms</a>
+        <a href="#checkin" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Ticket Kiosk</a>
+        <a href="#speakers" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Speakers</a>
+        <a href="#timetable" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Timetable</a>
+        <a href="#partners" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Partners</a>
+        <a href="#crew" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Crew</a>
+        <a href="#faq" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">FAQ</a>
+      </div>
+    </div>
+
+    <!-- Scroll-Linked High-Speed Bullet Train & Railway Track Progress Bar -->
+    <div class="relative w-full h-2 bg-slate-100 border-t border-slate-200/70 overflow-visible">
+      <div class="absolute inset-x-0 top-0.5 railway-divider opacity-60"></div>
+      <div id="scrollTrackFill" class="h-full bg-gradient-to-r from-devblue via-signal to-devgreen w-0 transition-all duration-75"></div>
+      <!-- Gliding Bullet Train SVG Marker -->
+      <div id="scrollTrainIcon" class="absolute -top-3 left-0 -translate-x-1/2 pointer-events-none transition-all duration-75 flex items-center">
+        <div class="bg-navy text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shadow-md border border-signal flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
+          <span>🚂 CF26</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION: PARBHANI TECH JUNCTION ==================== -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-[#E3F1FF] via-[#F5FAFF] to-white pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Hero Copy & Flip-Clock Countdown -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Top Edition Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-signal/35 shadow-xs text-[11px] sm:text-xs font-mono font-bold text-signal">
+            <span class="w-2 h-2 rounded-full bg-devgreen animate-signal"></span>
+            <span>TRAIN NO. 2026 · PARBHANI, INDIA · 30 DEC 2026 · MARATHWADA'S BIGGEST AI FESTIVAL</span>
+          </div>
+
+          <!-- Bold Multi-Color <CODEFEST /> Lockup + Indian Railway Station Signboard -->
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 sm:gap-3 bg-white px-5 py-3.5 rounded-3xl border-2 border-navy/10 shadow-lg">
+              <span class="font-display font-extrabold text-3xl sm:text-5xl text-devblue">&lt;</span>
+              <span class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-navy">CODE<span class="text-signal">FEST</span></span>
+              <span class="font-display font-extrabold text-3xl sm:text-5xl text-devgreen">/&gt;</span>
+            </div>
+
+            <!-- Yellow & Navy Indian Railway Station Signboard Pill -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="inline-flex items-center gap-2.5 bg-[#FFD60A] border-2 border-navy px-4 py-1.5 rounded-xl shadow-xs">
+                <span class="text-navy font-mono font-extrabold text-xs sm:text-sm tracking-wider">🚉 PARBHANI JUNCTION (PBN)</span>
+                <span class="bg-navy text-white font-mono font-bold text-xs px-2 py-0.5 rounded">30 DEC 2026</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-devgreen/10 text-devgreen border border-devgreen/25 px-3 py-1.5 rounded-xl text-xs font-bold">
+                🎁 Free 1-Yr Custom Domain via Namefi
+              </span>
+            </div>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.55rem] leading-[1.06] text-navy">
+            From Parbhani Junction,<br class="hidden sm:inline" /> For What’s Next
+          </h1>
+
+          <!-- Narrative Paragraph -->
+          <p class="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+            CodeFest arrives on <strong class="text-navy">Wednesday, 30 December 2026 (11:00 AM – 5:00 PM IST)</strong>, and the day runs like a high-speed build journey. Check in at <strong class="text-navy">Parbhani Tech Junction</strong>, print your Reserved Railway Ticket, pick a platform, and ship real AI projects on your own custom domain.
+          </p>
+
+          <!-- Mechanical Split-Flap Countdown Timer to 30 December 2026, 11:00 AM IST -->
+          <div class="inline-flex flex-wrap items-center gap-3 bg-navy text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700/90">
+            <div class="font-mono text-[10px] sm:text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5 pr-1">
+              <span class="w-2 h-2 rounded-full bg-signal animate-signal"></span>
+              <span>DEPARTURE IN</span>
+            </div>
+            <div class="flex items-center gap-1.5 font-mono text-sm sm:text-base font-extrabold">
+              <div class="split-flap px-2.5 py-1 rounded-lg text-white"><span id="cdDays">15</span><span class="text-[10px] text-slate-400 ml-0.5">D</span></div>
+              <span class="text-signal">:</span>
+              <div class="split-flap px-2.5 py-1 rounded-lg text-white"><span id="cdHours">00</span><span class="text-[10px] text-slate-400 ml-0.5">H</span></div>
+              <span class="text-signal">:</span>
+              <div class="split-flap px-2.5 py-1 rounded-lg text-white"><span id="cdMins">00</span><span class="text-[10px] text-slate-400 ml-0.5">M</span></div>
+              <span class="text-signal">:</span>
+              <div class="split-flap px-2.5 py-1 rounded-lg text-amber-300"><span id="cdSecs">00</span><span class="text-[10px] text-slate-400 ml-0.5">S</span></div>
+            </div>
+          </div>
+
+          <!-- Magnetic CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="https://konfhub.com/codefest" target="_blank" rel="noopener noreferrer"
+               class="magnetic-btn inline-flex items-center gap-2.5 bg-signal hover:bg-[#e04810] text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-signal/25">
+              <span>Book your ticket</span>
+              <span>→</span>
+            </a>
+            <a href="#platforms"
+               class="magnetic-btn inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-navy border border-slate-300 font-bold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-xs">
+              <span>Explore platforms</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Parallax Multi-Layer Sunrise Railway Illustration -->
+        <div class="lg:col-span-5 relative">
+          <!-- Floating Hand-Lettered Trajectory Badge -->
+          <div class="hidden sm:flex flex-col items-end mb-2 mr-3 animate-cloud-1">
+            <span class="font-display font-extrabold italic text-navy text-lg leading-tight text-right">
+              Parbhani<br/>On a Faster<br/><span class="text-signal">Track</span>
+            </span>
+            <svg class="w-24 h-10 text-navy/70 mt-1" viewBox="0 0 100 40" fill="none">
+              <path d="M5 35 C 35 5, 70 5, 95 25" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <path d="M90 20 L96 26 L88 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Interactive Parallax SVG Scene -->
+          <div id="heroParallaxCard" class="relative rounded-[2.25rem] overflow-hidden border-2 border-white shadow-2xl bg-gradient-to-b from-[#B6DCFE] via-[#E1F1FF] to-[#FFE4CC]">
+            <svg viewBox="0 0 560 410" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sunrise Sun & Rays -->
+              <circle cx="445" cy="105" r="76" fill="#FFB703" fill-opacity="0.32"/>
+              <circle cx="445" cy="105" r="46" fill="#FF8500" fill-opacity="0.45"/>
+
+              <!-- Drifting Tech Clouds -->
+              <g class="animate-cloud-1">
+                <rect x="38" y="42" width="108" height="28" rx="14" fill="white" fill-opacity="0.92"/>
+                <text x="54" y="60" fill="#1A73E8" font-family="JetBrains Mono" font-size="11" font-weight="800">&lt;AI_EXPRESS/&gt;</text>
+              </g>
+              <g class="animate-cloud-2">
+                <rect x="235" y="28" width="114" height="26" rx="13" fill="white" fill-opacity="0.9"/>
+                <text x="250" y="45" fill="#0B192C" font-family="JetBrains Mono" font-size="10" font-weight="800">PBN JN ➔ AI</text>
+              </g>
+
+              <!-- Overhead Electric Catenary Wires with Animated Energy Pulse -->
+              <line x1="0" y1="145" x2="560" y2="120" stroke="#0B192C" stroke-width="1.5" stroke-opacity="0.3"/>
+              <line x1="0" y1="145" x2="560" y2="120" stroke="#FF5A1F" stroke-width="2.5" class="animate-catenary"/>
+
+              <!-- Signal Control Tower with Blinking Green LEDs -->
+              <rect x="368" y="92" width="26" height="182" rx="6" fill="#0B192C"/>
+              <rect x="348" y="70" width="66" height="30" rx="8" fill="#1A73E8"/>
+              <rect x="355" y="77" width="52" height="15" rx="4" fill="#E0F2FE"/>
+              <circle cx="381" cy="58" r="6.5" fill="#16A34A" class="animate-signal"/>
+              <circle cx="381" cy="58" r="12" fill="#16A34A" fill-opacity="0.25" class="animate-signal"/>
+
+              <!-- Futuristic Parbhani Junction Canopy -->
+              <path d="M18 218 L345 166 L345 274 L18 274 Z" fill="#0B192C" fill-opacity="0.07"/>
+              <path d="M8 216 L360 160 L368 175 L14 230 Z" fill="#0B192C"/>
+              <path d="M16 225 L360 171" stroke="#FF5A1F" stroke-width="3.5"/>
+
+              <!-- Yellow Station Board on Platform -->
+              <rect x="48" y="194" width="166" height="32" rx="7" fill="#FFD60A" stroke="#0B192C" stroke-width="2.5"/>
+              <text x="61" y="214" fill="#0B192C" font-family="JetBrains Mono" font-size="11" font-weight="800">PARBHANI JN · 30 DEC</text>
+
+              <!-- Platform Concrete Edge -->
+              <rect x="0" y="272" width="560" height="24" fill="#CBD5E1"/>
+              <rect x="0" y="272" width="560" height="5" fill="#F59E0B"/>
+
+              <!-- Railway Tracks -->
+              <rect x="0" y="296" width="560" height="114" fill="#1E293B"/>
+              <line x1="0" y1="322" x2="560" y2="322" stroke="#94A3B8" stroke-width="4"/>
+              <line x1="0" y1="354" x2="560" y2="354" stroke="#CBD5E1" stroke-width="5"/>
+              <line x1="0" y1="388" x2="560" y2="388" stroke="#64748B" stroke-width="4"/>
+
+              <!-- Sleek High-Speed Vande-Bharat Express Train -->
+              <g class="animate-train-hero">
+                <!-- Speed Streaks Behind Train -->
+                <line x1="15" y1="220" x2="58" y2="220" stroke="#FF5A1F" stroke-width="3" stroke-linecap="round"/>
+                <line x1="28" y1="238" x2="62" y2="238" stroke="#1A73E8" stroke-width="3" stroke-linecap="round"/>
+                <line x1="10" y1="254" x2="55" y2="254" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Aerodynamic Body -->
+                <path d="M68 234 C 68 215, 86 205, 112 205 L 468 205 C 508 205, 536 235, 546 270 L 68 270 Z" fill="#FFFFFF" stroke="#0B192C" stroke-width="3"/>
+                <path d="M70 245 L 534 245 L 544 261 L 70 261 Z" fill="#FF5A1F"/>
+                <path d="M70 237 L 526 237 L 532 245 L 70 245 Z" fill="#0B192C"/>
+                <!-- Cockpit Glass -->
+                <path d="M476 211 C 504 213, 522 225, 530 238 L 476 238 Z" fill="#0B192C"/>
+                <!-- Coach Windows -->
+                <rect x="104" y="216" width="38" height="16" rx="4" fill="#1A73E8"/>
+                <rect x="154" y="216" width="38" height="16" rx="4" fill="#1A73E8"/>
+                <rect x="204" y="216" width="38" height="16" rx="4" fill="#1A73E8"/>
+                <rect x="254" y="216" width="38" height="16" rx="4" fill="#1A73E8"/>
+                <rect x="304" y="216" width="38" height="16" rx="4" fill="#1A73E8"/>
+                <rect x="354" y="216" width="38" height="16" rx="4" fill="#1A73E8"/>
+                <rect x="404" y="216" width="52" height="16" rx="4" fill="#0B192C"/>
+                <text x="410" y="227" fill="#FFD60A" font-family="JetBrains Mono" font-size="8.5" font-weight="800">CF-2026</text>
+                <!-- Glowing LED Headlight -->
+                <circle cx="535" cy="254" r="6" fill="#FEF08A"/>
+                <polygon points="541,254 560,242 560,268" fill="#FEF08A" fill-opacity="0.45"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LIVE SPLIT-FLAP DEPARTURE BOARD & LUGGAGE VAN BELT ==================== -->
+  <section class="relative z-20">
+    <!-- Midnight Navy Split-Flap LED Departure Board -->
+    <div class="bg-navy text-white border-y border-slate-800 py-4 px-4 sm:px-8 shadow-xl">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 font-mono text-xs sm:text-sm">
+        <div class="flex items-center gap-2.5 text-signal font-extrabold">
+          <span>🚂</span>
+          <span class="tracking-widest">DEPARTURES</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 sm:gap-7">
+          <div>
+            <span class="text-slate-400 text-[10px] block">TRAIN NO.</span>
+            <span class="split-flap inline-block px-2.5 py-0.5 rounded text-amber-300 font-bold tracking-widest">C F 2 6</span>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] block">ROUTE</span>
+            <span class="split-flap inline-block px-2.5 py-0.5 rounded text-white font-bold tracking-widest">P B N &nbsp;➔&nbsp; A I</span>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] block">DATE</span>
+            <span class="split-flap inline-block px-2.5 py-0.5 rounded text-amber-300 font-bold tracking-widest">3 0 &nbsp; D E C</span>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] block">PLATFORMS</span>
+            <span class="split-flap inline-block px-2.5 py-0.5 rounded text-white font-bold tracking-widest">0 1 – 0 5</span>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] block">STATUS</span>
+            <span class="bg-devgreen/20 text-emerald-400 border border-emerald-500/35 px-2.5 py-0.5 rounded font-bold tracking-widest inline-block">🟢 B O A R D I N G</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Luggage & Parcel Van Conveyor Belt -->
+    <div class="bg-white border-b border-slate-200 py-6 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-2 bg-navy text-white font-mono text-xs font-bold px-3.5 py-1.5 rounded-full">
+          <span>🧳</span>
+          <span>LUGGAGE VAN · COACH LV-26</span>
+        </div>
+        <p class="text-xs text-slate-500 font-medium">
+          Click any parcel tag to launch a stamp onto your floating <strong class="text-navy">Railway Pass</strong>!
+        </p>
+      </div>
+
+      <!-- Infinite Marquee Track -->
+      <div class="relative w-full overflow-hidden py-2">
+        <div id="conveyorTrack" class="animate-conveyor gap-4 px-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 mt-3 relative">
+          <div class="w-full h-full railway-divider opacity-60"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE JUNCTION THEME + NAMEFI LIVE DOMAIN CHECKER + 4-STEP JOURNEY ==================== -->
+  <section class="py-16 sm:py-24 bg-gradient-to-b from-[#FFFDF9] to-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Split: Story + Animated Express Train Window -->
+      <div class="grid lg:grid-cols-12 gap-10 items-center mb-14 reveal">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+            PARBHANI TECH JUNCTION
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy leading-tight">
+            One ticket, five platforms, one very full day.
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Parbhani has always been Marathwada’s central railway junction—where tracks from Nanded, Hingoli, Jalna, and Latur meet. That is exactly how <strong class="text-navy">CODEFEST 2026</strong> works: five hands-on platforms, live AI builders, and one Reserved Railway Pass that carries you from curiosity to shipping a live project on <strong class="text-navy">30 December 2026</strong>.
+          </p>
+
+          <!-- Interactive "Claim Your Free Namefi Domain" Live Availability Checker -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-devgreen/30 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-extrabold text-devgreen uppercase tracking-wider flex items-center gap-1.5">
+                <span>🎁 FREE 1-YEAR CUSTOM DOMAIN · POWERED BY NAMEFI</span>
+              </span>
+              <span class="font-mono text-[10px] bg-devgreen/10 text-devgreen font-bold px-2 py-0.5 rounded">NO CAP</span>
+            </div>
+            <form id="domainCheckerForm" class="flex flex-col sm:flex-row gap-2">
+              <div class="flex-1 flex items-center bg-mist border border-slate-200 rounded-xl px-3 py-2 focus-within:border-devgreen focus-within:bg-white transition-colors">
+                <span class="text-slate-400 font-mono text-xs mr-1">https://</span>
+                <input id="domainNameInput" type="text" placeholder="yourname" value="asifbuilds" maxlength="24"
+                       class="flex-1 bg-transparent font-mono font-bold text-sm text-navy focus:outline-none min-w-0" />
+                <select id="domainTldSelect" class="bg-white border border-slate-200 rounded-lg px-2 py-1 font-mono text-xs font-bold text-navy focus:outline-none">
+                  <option value=".com">.com</option>
+                  <option value=".xyz">.xyz</option>
+                  <option value=".tech">.tech</option>
+                  <option value=".ai">.ai</option>
+                </select>
+              </div>
+              <button type="submit"
+                      class="px-4 py-2.5 rounded-xl bg-devgreen hover:bg-emerald-700 text-white font-bold text-xs transition-colors shrink-0">
+                Check Free Domain
+              </button>
+            </form>
+            <div id="domainResultBox" class="text-xs font-medium text-slate-600 flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <span>🎉 <strong class="text-devgreen font-mono">asifbuilds.com</strong> is <strong>AVAILABLE</strong> — 100% FREE for 1 Year with your CodeFest Pass!</span>
+              <a href="https://konfhub.com/codefest" target="_blank" rel="noopener noreferrer" class="font-bold text-navy underline hover:text-signal">Lock It on KonfHub →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Animated Express Train Window Card -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md bg-white p-5 rounded-[2.5rem] border border-slate-200 shadow-xl">
+            <!-- Train Window Frame with Moving Scenery -->
+            <div class="relative h-64 rounded-[2rem] overflow-hidden border-8 border-slate-200 bg-gradient-to-b from-sky-300 via-sky-100 to-amber-100 shadow-inner">
+              <svg viewBox="0 0 600 260" class="w-[150%] max-w-none h-full animate-window-landscape">
+                <circle cx="310" cy="65" r="38" fill="#F59E0B" fill-opacity="0.45"/>
+                <path d="M0 190 Q 150 155, 300 185 T 600 175 L 600 260 L 0 260 Z" fill="#1E293B"/>
+                <!-- Moving Railway Catenary Poles Outside Window -->
+                <rect x="80" y="60" width="6" height="150" fill="#475569"/>
+                <rect x="280" y="60" width="6" height="150" fill="#475569"/>
+                <rect x="480" y="60" width="6" height="150" fill="#475569"/>
+                <line x1="0" y1="85" x2="600" y2="85" stroke="#0B192C" stroke-width="2"/>
+                <line x1="0" y1="225" x2="600" y2="225" stroke="#FF5A1F" stroke-width="4" stroke-dasharray="16 12"/>
+              </svg>
+              <!-- Window Shade Lip -->
+              <div class="absolute top-0 inset-x-0 h-7 bg-slate-100/95 border-b border-slate-300 flex items-center justify-center">
+                <div class="w-16 h-1 rounded-full bg-slate-400"></div>
+              </div>
+            </div>
+
+            <!-- Floating Destination Stickers -->
+            <div class="absolute top-10 -right-3 sm:-right-5 bg-white border border-slate-200 px-4 py-1.5 rounded-full shadow-md font-mono font-extrabold text-xs text-devblue flex items-center gap-1.5">
+              <span>PARBHANI JN</span>
+              <span>🚂</span>
+            </div>
+            <div class="absolute top-24 -right-3 sm:-right-5 bg-signal text-white px-4 py-2 rounded-2xl shadow-lg font-mono font-bold text-xs">
+              <div>PBN JN ➔ AI FUTURE</div>
+              <div class="text-[10px] opacity-90">30 DEC 2026 · CF26</div>
+            </div>
+
+            <div class="mt-4 bg-navy text-white rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🌐</span>
+                <div>
+                  <div class="text-xs font-bold text-amber-300">NAMEFI.IO DOMAIN PARTNER</div>
+                  <div class="text-xs text-slate-300">Deploy your workshop project live on your own URL</div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2 py-1 rounded bg-white/10 text-emerald-400">FREE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Connected Journey Step Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14 reveal">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:-translate-y-1.5 transition-transform">
+          <div class="w-10 h-10 rounded-full bg-signal text-white font-mono font-extrabold text-sm flex items-center justify-center mb-5 shadow-md shadow-signal/25">01</div>
+          <h3 class="font-display font-bold text-xl text-navy mb-2">Check in at Gate</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Verify your KonfHub registration at Parbhani Junction and collect your physical Railway Pass lanyard and welcome kit.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:-translate-y-1.5 transition-transform">
+          <div class="w-10 h-10 rounded-full bg-signal text-white font-mono font-extrabold text-sm flex items-center justify-center mb-5 shadow-md shadow-signal/25">02</div>
+          <h3 class="font-display font-bold text-xl text-navy mb-2">Pick a platform</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Explore, Learn, Build, Connect, or Celebrate. Move across hands-on AI coding sessions tailored for all skill levels.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:-translate-y-1.5 transition-transform">
+          <div class="w-10 h-10 rounded-full bg-signal text-white font-mono font-extrabold text-sm flex items-center justify-center mb-5 shadow-md shadow-signal/25">03</div>
+          <h3 class="font-display font-bold text-xl text-navy mb-2">Collect stamps &amp; deploy</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Complete live coding checkpoints and activate your <strong>free 1-year Namefi domain</strong> to launch your AI project online.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:-translate-y-1.5 transition-transform">
+          <div class="w-10 h-10 rounded-full bg-signal text-white font-mono font-extrabold text-sm flex items-center justify-center mb-5 shadow-md shadow-signal/25">04</div>
+          <h3 class="font-display font-bold text-xl text-navy mb-2">Final destination</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Showcase your live build on stage, collect your official certificate, and celebrate with Marathwada’s builder community.
+          </p>
+        </div>
+      </div>
+
+      <!-- Centered Quote -->
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-14 reveal">
+        <div class="text-signal text-2xl">🚂</div>
+        <blockquote class="font-display font-bold text-xl sm:text-2xl text-navy leading-snug">
+          “You arrive at Parbhani Junction with curiosity, build hands-on across platforms, and leave ready for your next destination.”
+        </blockquote>
+      </div>
+
+      <!-- 4 Animated Stat Counters -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-devblue/10 text-devblue flex items-center justify-center shrink-0">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy"><span class="stat-counter" data-target="300">0</span>+</div>
+            <div class="text-xs text-slate-500 font-medium">Expected builders</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-signal/10 text-signal flex items-center justify-center shrink-0">
+            <i data-lucide="train-front" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy"><span class="stat-counter" data-target="5">0</span></div>
+            <div class="text-xs text-slate-500 font-medium">Platforms to explore</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-devgreen/10 text-devgreen flex items-center justify-center shrink-0">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy">30 DEC</div>
+            <div class="text-xs text-slate-500 font-medium">2026 · Parbhani, MH</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-devamber/15 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy">FREE</div>
+            <div class="text-xs text-slate-500 font-medium">1-Yr Namefi Domain</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE 5-PLATFORM SELECTOR + STAMP QUIZ ==================== -->
+  <section id="platforms" class="py-16 sm:py-24 bg-gradient-to-b from-mist via-[#EAF3FF] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl space-y-3 mb-10 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+          FIVE PLATFORMS
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+          Pick what you want out of the day.
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          No fixed track, no wrong choice. Every platform starts at Parbhani Junction and opens into a different hands-on AI experience. Answer each platform’s quick check to collect all 5 stamps!
+        </p>
+      </div>
+
+      <!-- 5 Interactive Platform Cards -->
+      <div id="platformCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6 reveal"></div>
+
+      <!-- Stamp Progress Status Bar -->
+      <div class="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-2xl px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700">
+          <span>🚂</span>
+          <span>Open a platform, read it and answer its question to collect the stamp. All five unlock a celebratory bonus badge!</span>
+        </div>
+        <span id="platformStampCounterPill" class="bg-navy text-white font-mono text-xs font-bold px-3.5 py-1 rounded-full">
+          0/5 stamps
+        </span>
+      </div>
+
+      <!-- Active Platform Detail & Mini-Quiz Card -->
+      <div id="activePlatformDetailCard" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-devblue/20 shadow-lg transition-all"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SELF CHECK-IN: 3D HOLOGRAPHIC RAILWAY TICKET KIOSK ==================== -->
+  <section id="checkin" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl space-y-3 mb-8 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+          SELF TICKETING KIOSK
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+          Print your Reserved Railway Ticket.
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Type your name, pick your platform and coach class, and download a CodeFest Parbhani 2026 souvenir pass for <strong class="text-navy">30 December 2026</strong>.
+        </p>
+      </div>
+
+      <!-- Downloadable Ticket Instagram Story Challenge Banner -->
+      <div class="mb-10 rounded-3xl bg-gradient-to-r from-navy via-[#132A4A] to-navy text-white p-5 sm:p-6 border border-signal/40 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 reveal">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-signal text-white flex items-center justify-center text-2xl shrink-0 shadow-lg shadow-signal/30">
+            🏆
+          </div>
+          <div class="space-y-1">
+            <div class="font-mono text-[11px] font-extrabold text-amber-300 uppercase tracking-wider">
+              INSTAGRAM STORY CHALLENGE · WIN VIP SEATING
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Post your downloaded <strong class="text-white">Parbhani Tech Junction Reserved Railway Ticket</strong> on your Instagram Story tagging <a href="https://instagram.com/codefest_parbhani" target="_blank" rel="noopener noreferrer" class="text-signal font-bold underline">@codefest_parbhani</a> for a chance to win <strong class="text-amber-300">Front-Row VIP Seating</strong> &amp; <strong class="text-white">Live Stage Shoutouts</strong> on <strong>30 Dec 2026</strong>!
+            </p>
+          </div>
+        </div>
+        <button type="button" id="copyStoryCaptionBannerBtn"
+                class="shrink-0 inline-flex items-center gap-2 bg-white hover:bg-signal hover:text-white text-navy font-bold text-xs px-4 py-2.5 rounded-full transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy Story Caption</span>
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Kiosk Controls Card -->
+        <div class="lg:col-span-5 bg-white rounded-[2rem] p-6 sm:p-7 border-2 border-navy shadow-xl space-y-5">
+          <div class="flex items-center justify-between font-mono text-xs font-bold border-b border-slate-100 pb-3">
+            <span class="text-slate-500">TRAIN CF26 · SELF CHECK-IN</span>
+            <span class="text-devgreen flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-devgreen animate-signal"></span> OPEN
+            </span>
+          </div>
+
+          <!-- 1. Passenger Name -->
+          <div>
+            <label for="passengerNameInput" class="block text-xs font-bold text-navy mb-2">1. Passenger name</label>
+            <input id="passengerNameInput" type="text" maxlength="24" value="SYED ASIF" placeholder="Enter your full name"
+                   class="w-full px-4 py-3 rounded-xl bg-mist border border-slate-200 font-display font-bold text-navy uppercase tracking-wide focus:outline-none focus:border-signal focus:bg-white transition-colors" />
+          </div>
+
+          <!-- 2. Your Platform -->
+          <div>
+            <label class="block text-xs font-bold text-navy mb-2">2. Your platform</label>
+            <div id="ticketPlatformPills" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- 3. Coach Class & Seat Shuffle -->
+          <div class="grid grid-cols-12 gap-2 items-end">
+            <div class="col-span-8">
+              <label class="block text-xs font-bold text-navy mb-2">3. Coach class</label>
+              <div class="grid grid-cols-2 p-1 rounded-xl bg-mist border border-slate-200">
+                <button type="button" id="coachStudentBtn" class="py-2 px-2 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all">
+                  Student
+                </button>
+                <button type="button" id="coachVipBtn" class="py-2 px-2 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all">
+                  VIP 1st AC
+                </button>
+              </div>
+            </div>
+            <div class="col-span-4">
+              <button type="button" id="shuffleSeatBtn" title="Shuffle Seat & Coach"
+                      class="w-full py-2.5 px-2 rounded-xl bg-mist hover:bg-slate-200 border border-slate-200 font-mono text-xs font-bold text-navy transition-colors">
+                🎲 Seat
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-3 pt-1">
+            <button type="button" id="downloadTicketBtn"
+                    class="magnetic-btn flex-1 inline-flex items-center justify-center gap-2 bg-signal hover:bg-[#e04810] text-white font-bold text-sm py-3.5 px-5 rounded-full shadow-md shadow-signal/25">
+              <span>Download ticket</span>
+              <span>↓</span>
+            </button>
+            <button type="button" id="shareTicketBtn"
+                    class="inline-flex items-center justify-center gap-2 bg-white hover:bg-mist text-navy border border-slate-300 font-bold text-sm py-3.5 px-5 rounded-full transition-all">
+              <span>Share</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 3D Holographic Live Ticket Preview -->
+        <div class="lg:col-span-7 ticket-3d-wrapper">
+          <div id="liveTicketCard" class="ticket-3d-card rounded-[2rem] overflow-hidden border-2 border-slate-200 shadow-2xl bg-white">
+            <div class="ticket-holo-sheen"></div>
+
+            <!-- Top Ticket Navy Banner -->
+            <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-2 font-mono text-xs font-bold tracking-wider">
+                <span>RESERVED TICKET</span>
+                <span class="text-signal">🚂</span>
+                <span class="hidden sm:inline text-slate-400">· PARBHANI TECH JUNCTION</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-amber-300">PNR: CF2026PBN</span>
+            </div>
+
+            <!-- Main Ticket Split Body -->
+            <div class="grid md:grid-cols-12 relative">
+              <!-- Left Main Ticket Area -->
+              <div class="md:col-span-8 p-6 sm:p-7 space-y-5 border-b md:border-b-0 md:border-r-2 border-dashed border-slate-300 relative">
+                <div>
+                  <div class="font-mono text-[10px] font-bold uppercase tracking-widest opacity-60">PASSENGER</div>
+                  <div id="previewPassengerName" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase mt-0.5 truncate">
+                    SYED ASIF
+                  </div>
+                </div>
+
+                <!-- Route Visual: PBN JN -> AI FUTURE -->
+                <div class="flex items-center justify-between gap-3 py-2">
+                  <div>
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl">PBN JN</div>
+                    <div class="font-mono text-[10px] opacity-65">PARBHANI</div>
+                  </div>
+                  <div class="flex-1 flex items-center gap-2">
+                    <div class="h-0.5 flex-1 border-b-2 border-dashed border-slate-300"></div>
+                    <span class="text-signal text-lg">🚂</span>
+                    <div class="h-0.5 flex-1 border-b-2 border-dashed border-slate-300"></div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl">NEXT</div>
+                    <div class="font-mono text-[10px] opacity-65">AI FUTURE</div>
+                  </div>
+                </div>
+
+                <!-- Metadata Grid -->
+                <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-200/60 font-mono">
+                  <div>
+                    <div class="text-[9px] opacity-60">TRAIN</div>
+                    <div class="text-xs font-bold">CF26</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] opacity-60">DATE</div>
+                    <div class="text-xs font-bold">30 DEC 26</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] opacity-60">PLATFORM</div>
+                    <div id="previewPlatformBadge" class="text-xs font-bold text-devblue">EXPLORE</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] opacity-60">BERTH</div>
+                    <div id="previewSeatNumber" class="text-xs font-bold">26A</div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                  <span class="text-[11px] font-semibold text-devgreen">🎁 1-Yr Free Domain via Namefi</span>
+                  <span class="font-mono text-[9px] font-bold text-signal">TAG @CODEFEST_PARBHANI</span>
+                </div>
+              </div>
+
+              <!-- Right Tear-Off Stub -->
+              <div class="md:col-span-4 p-6 flex flex-col justify-between bg-slate-50/70" id="ticketRightStub">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between font-mono text-xs font-bold">
+                    <span class="text-devblue">CF26</span>
+                    <span id="previewStubPlatform" class="text-[10px] uppercase opacity-70">EXPLORE</span>
+                  </div>
+                  <div>
+                    <div class="font-mono text-[9px] opacity-60">PASSENGER</div>
+                    <div id="previewStubName" class="font-display font-bold text-sm uppercase truncate">SYED ASIF</div>
+                  </div>
+                  <div class="font-display font-extrabold text-sm">PBN JN ➔ NEXT</div>
+                  <div class="grid grid-cols-2 gap-2 font-mono">
+                    <div>
+                      <div class="text-[9px] opacity-60">COACH</div>
+                      <div id="previewStubCoach" class="text-xs font-bold">CF-01</div>
+                    </div>
+                    <div>
+                      <div class="text-[9px] opacity-60">CLASS</div>
+                      <div id="previewStubClass" class="text-xs font-bold text-signal">STUDENT</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Barcode SVG -->
+                <div class="pt-4">
+                  <svg class="w-full h-10" viewBox="0 0 160 40" fill="currentColor">
+                    <rect x="2" y="0" width="3" height="40"/><rect x="8" y="0" width="1" height="40"/>
+                    <rect x="13" y="0" width="4" height="40"/><rect x="21" y="0" width="2" height="40"/>
+                    <rect x="27" y="0" width="1" height="40"/><rect x="32" y="0" width="5" height="40"/>
+                    <rect x="41" y="0" width="2" height="40"/><rect x="47" y="0" width="3" height="40"/>
+                    <rect x="54" y="0" width="1" height="40"/><rect x="59" y="0" width="4" height="40"/>
+                    <rect x="67" y="0" width="2" height="40"/><rect x="73" y="0" width="3" height="40"/>
+                    <rect x="80" y="0" width="1" height="40"/><rect x="85" y="0" width="5" height="40"/>
+                    <rect x="94" y="0" width="2" height="40"/><rect x="100" y="0" width="3" height="40"/>
+                    <rect x="107" y="0" width="1" height="40"/><rect x="112" y="0" width="4" height="40"/>
+                    <rect x="120" y="0" width="2" height="40"/><rect x="126" y="0" width="3" height="40"/>
+                    <rect x="133" y="0" width="2" height="40"/><rect x="139" y="0" width="4" height="40"/>
+                    <rect x="147" y="0" width="1" height="40"/><rect x="152" y="0" width="5" height="40"/>
+                  </svg>
+                  <div class="font-mono text-[9px] text-center tracking-widest mt-1 text-signal font-bold">BOARDING 30 DEC</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE STATION MAP & DEPARTURE INDICATOR FILTER ==================== -->
+  <section class="py-16 sm:py-24 bg-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8 reveal">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+            THE STATION MAP
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+            Eight zones, one junction, and a map you’ll actually use.
+          </h2>
+          <p class="text-slate-600 text-base">
+            Every zone has a name and sits on a platform, so you always know where you are and what is happening next on 30 December 2026.
+          </p>
+        </div>
+        <button type="button" id="openStationModalBtn2"
+                class="inline-flex items-center gap-2 bg-white hover:bg-navy hover:text-white text-navy border border-slate-300 font-bold text-sm px-5 py-2.5 rounded-full transition-colors">
+          <span>View Parbhani venue info</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div id="zoneFilterPills" class="flex flex-wrap gap-2 mb-6 reveal"></div>
+
+      <div class="bg-navy text-white rounded-3xl overflow-hidden shadow-2xl border border-slate-800 reveal">
+        <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between font-mono text-xs">
+          <span class="text-signal font-bold flex items-center gap-2">🚂 STATION INDICATOR BOARD</span>
+          <span class="text-slate-400">PARBHANI JN · 30 DEC 2026</span>
+        </div>
+        <div class="divide-y divide-slate-800/80" id="stationZonesList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PASSES SECTION: TWO WAYS TO BOARD ==================== -->
+  <section id="passes" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl space-y-3 mb-12 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+          PASSES
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+          Two ways to board.
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Reserve your seat for Marathwada’s biggest AI &amp; coding festival on <strong>30 December 2026</strong>. Every pass includes hands-on workshops, official certification, and a complimentary 1-year custom domain from Namefi.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto reveal">
+        <!-- Card 1: Student Express Pass -->
+        <div class="relative bg-white rounded-[2rem] border-2 border-slate-200 shadow-xl overflow-hidden flex flex-col justify-between">
+          <div class="p-7 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold text-slate-400">
+              <span>CODEFEST PARBHANI 2026: 1ST EDITION</span>
+              <span class="text-navy">RESERVED PASS 🚂</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono text-xs font-bold text-navy uppercase tracking-wider">SECOND SITTING · STUDENT</div>
+                <div class="font-display font-extrabold text-4xl sm:text-5xl text-signal mt-1">FREE</div>
+                <div class="text-xs text-slate-500 mt-1">30 December 2026 | Full-Day Workshop</div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-devgreen/10 text-devgreen font-mono text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-devgreen animate-signal"></span> Open Now
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between py-2">
+              <div>
+                <div class="font-display font-extrabold text-2xl text-navy">PBN JN</div>
+                <div class="font-mono text-[10px] text-slate-400">PARBHANI</div>
+              </div>
+              <div class="flex-1 flex items-center gap-2 px-4">
+                <div class="h-0.5 flex-1 border-b-2 border-dashed border-slate-300"></div>
+                <span class="text-signal">🚂</span>
+                <div class="h-0.5 flex-1 border-b-2 border-dashed border-slate-300"></div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-extrabold text-2xl text-navy">NEXT</div>
+                <div class="font-mono text-[10px] text-slate-400">AI FUTURE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative border-t-2 border-dashed border-slate-200 my-1">
+            <div class="ticket-notch-left bg-white border-r-2 border-slate-200"></div>
+            <div class="ticket-notch-right bg-white border-l-2 border-slate-200"></div>
+          </div>
+
+          <div class="p-7 sm:p-8 pt-5 space-y-6">
+            <div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">WHAT YOUR PASS INCLUDES</div>
+              <ul class="space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-signal/15 text-signal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span>Full-day access to CODEFEST Parbhani 2026 (11 AM – 5 PM)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-signal/15 text-signal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span>Hands-on AI-powered coding &amp; prompt engineering labs</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-devgreen/15 text-devgreen flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span class="font-semibold text-navy">1 Complimentary Custom Domain (1 Year) via Namefi</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-signal/15 text-signal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span>Official verified participation certificate &amp; networking</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="https://konfhub.com/codefest" target="_blank" rel="noopener noreferrer"
+               class="block w-full text-center py-3.5 px-6 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold text-sm transition-colors">
+              Reserve Student Pass on KonfHub →
+            </a>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-mono text-[10px] font-bold text-slate-400">TRAIN CF26</span>
+              <div class="w-24 h-5 bg-slate-800/80 rounded-xs opacity-75"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: First AC VIP Builder Pass -->
+        <div class="relative bg-navy text-white rounded-[2rem] border-2 border-navy shadow-2xl overflow-hidden flex flex-col justify-between">
+          <div class="p-7 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold text-slate-400">
+              <span>CODEFEST PARBHANI 2026: 1ST EDITION</span>
+              <span class="text-signal">FIRST AC PASS 🚂</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono text-xs font-bold text-slate-300 uppercase tracking-wider">FIRST AC · VIP BUILDER</div>
+                <div class="font-display font-extrabold text-4xl sm:text-5xl text-signal mt-1">VIP</div>
+                <div class="text-xs text-slate-400 mt-1">30 December 2026 | Priority All-Access Experience</div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-signal/20 text-signal font-mono text-xs font-bold">
+                ● Limited Seats
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between py-2">
+              <div>
+                <div class="font-display font-extrabold text-2xl text-white">PBN JN</div>
+                <div class="font-mono text-[10px] text-slate-400">PARBHANI</div>
+              </div>
+              <div class="flex-1 flex items-center gap-2 px-4">
+                <div class="h-0.5 flex-1 border-b-2 border-dashed border-slate-700"></div>
+                <span class="text-signal">🚂</span>
+                <div class="h-0.5 flex-1 border-b-2 border-dashed border-slate-700"></div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-extrabold text-2xl text-white">PRO</div>
+                <div class="font-mono text-[10px] text-slate-400">BUILDER TIER</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative border-t-2 border-dashed border-slate-700 my-1">
+            <div class="ticket-notch-left bg-white"></div>
+            <div class="ticket-notch-right bg-white"></div>
+          </div>
+
+          <div class="p-7 sm:p-8 pt-5 space-y-6">
+            <div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">WHAT YOUR PASS INCLUDES</div>
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-signal text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span>All Student Express Pass benefits included</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-signal text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span>Priority front-row seating for live AI coding demos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-devgreen text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span class="font-semibold text-white">1 Complimentary Custom Domain (1 Year) via Namefi</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-signal text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span>Direct speaker Q&amp;A, mentorship circle &amp; swag pack</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="https://konfhub.com/codefest" target="_blank" rel="noopener noreferrer"
+               class="block w-full text-center py-3.5 px-6 rounded-full bg-signal hover:bg-[#e04810] text-white font-bold text-sm shadow-lg shadow-signal/25 transition-colors">
+              Claim VIP Builder Berth →
+            </a>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-mono text-[10px] font-bold text-slate-500">TRAIN CF26</span>
+              <div class="w-24 h-5 bg-white/30 rounded-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TIMETABLE & SPEAKERS ==================== -->
+  <section id="timetable" class="py-16 sm:py-24 bg-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Timetable Header -->
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8 reveal">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+            STATION TIMETABLE · 30 DEC 2026
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+            One full day, zero filler.
+          </h2>
+          <p class="text-slate-600 text-base">
+            Wednesday, 30 December 2026 (11:00 AM – 5:00 PM IST). Filter sessions by track below.
+          </p>
+        </div>
+
+        <!-- Timetable Filter Pills -->
+        <div id="timetableFilterPills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Interactive Filterable Timetable Grid -->
+      <div id="timetableSessionsGrid" class="grid md:grid-cols-2 gap-4 mb-16 reveal"></div>
+
+      <!-- Speakers Grid -->
+      <div id="speakers" class="pt-6 reveal">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+              TAKE THE STAGE
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+              Platform 01 is open for speakers.
+            </h2>
+            <p class="text-slate-600 text-base">
+              Talks, lightning demos, and hands-on codelabs. If you have built something worth sharing with Marathwada’s tech youth, we want to hear it.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-modal-topic="Apply to Speak at CodeFest 2026"
+                    class="open-contact-modal inline-flex items-center gap-2 bg-signal hover:bg-[#e04810] text-white font-bold text-sm px-5 py-3 rounded-full shadow-md shadow-signal/20 transition-all">
+              <span>Apply to speak</span>
+              <span>→</span>
+            </button>
+            <button type="button" data-modal-topic="Join as Workshop Mentor"
+                    class="open-contact-modal inline-flex items-center gap-2 bg-white hover:bg-navy hover:text-white text-navy border border-slate-300 font-bold text-sm px-5 py-3 rounded-full transition-colors">
+              <span>Become a mentor</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-md text-center flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div>
+              <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-navy via-devblue to-signal p-1 mb-4 shadow-md">
+                <div class="w-full h-full rounded-full bg-navy text-white flex items-center justify-center font-display font-extrabold text-2xl">
+                  SA
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-navy">Syed Asif</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Founder, The Asif Talks · Keynote: <em>Walk with AI</em>
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-5 mt-5 border-t border-slate-100 font-mono text-[10px] font-bold">
+              <span class="text-signal">PLATFORM 01</span>
+              <span class="text-navy">KEYNOTE HOST</span>
+            </div>
+          </div>
+
+          <div class="bg-white/85 rounded-3xl p-6 border border-dashed border-slate-300 text-center flex flex-col justify-between">
+            <div>
+              <div class="w-24 h-24 mx-auto rounded-full bg-mist border border-slate-200 flex items-center justify-center text-slate-400 mb-4">
+                <i data-lucide="mic" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-navy">GDG Community Lead</h3>
+              <p class="text-xs text-slate-500 mt-1">Speaker Reveal Coming Soon · Generative AI &amp; Cloud</p>
+            </div>
+            <div class="flex items-center justify-between pt-5 mt-5 border-t border-slate-100 font-mono text-[10px] font-bold">
+              <span class="text-devblue">PLATFORM 01</span>
+              <span class="text-slate-400">ANNOUNCING SOON</span>
+            </div>
+          </div>
+
+          <div class="bg-white/85 rounded-3xl p-6 border border-dashed border-slate-300 text-center flex flex-col justify-between">
+            <div>
+              <div class="w-24 h-24 mx-auto rounded-full bg-mist border border-slate-200 flex items-center justify-center text-slate-400 mb-4">
+                <i data-lucide="cpu" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-navy">AI Engineer &amp; Builder</h3>
+              <p class="text-xs text-slate-500 mt-1">Speaker Reveal Coming Soon · Autonomous Agents</p>
+            </div>
+            <div class="flex items-center justify-between pt-5 mt-5 border-t border-slate-100 font-mono text-[10px] font-bold">
+              <span class="text-devgreen">PLATFORM 02</span>
+              <span class="text-slate-400">ANNOUNCING SOON</span>
+            </div>
+          </div>
+
+          <div class="bg-white/85 rounded-3xl p-6 border border-dashed border-slate-300 text-center flex flex-col justify-between">
+            <div>
+              <div class="w-24 h-24 mx-auto rounded-full bg-mist border border-slate-200 flex items-center justify-center text-slate-400 mb-4">
+                <i data-lucide="sparkles" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-navy">Open Speaker Slot</h3>
+              <p class="text-xs text-slate-500 mt-1">Built an exciting AI tool or workflow? Submit your proposal!</p>
+            </div>
+            <div class="pt-5 mt-5 border-t border-slate-100">
+              <button type="button" data-modal-topic="Speaker CFP Submission" class="open-contact-modal font-mono text-xs font-bold text-signal hover:underline">
+                Submit CFP →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FIVE REASONS + 6-CARD BENTO GRID ==================== -->
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-20 reveal">
+        <div class="max-w-2xl space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+            WHY BOARD
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+            Five reasons to catch this train.
+          </h2>
+          <p class="text-slate-600 text-base">
+            This is not a passive seminar you sit through. The entire day on <strong>30 December 2026</strong> is engineered so you leave with running code and your own live domain.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-signal/10 text-signal flex items-center justify-center font-mono font-bold">&lt;/&gt;</div>
+            <h3 class="font-display font-bold text-lg text-navy">You leave with something running</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Laptops open, code on screen, mentors walking the coach. You build and deploy live—not just watch slides.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-devblue/10 text-devblue flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy">Built for Parbhani’s youth</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">World-class AI tooling and developer culture right at Parbhani Junction—no outstation travel needed.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-devgreen/10 text-devgreen flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy">The people are the point</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">300+ student coders, builders, and tech enthusiasts from across Marathwada in one hall.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-devamber/15 text-amber-600 flex items-center justify-center">
+              <i data-lucide="globe" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy">Your own custom domain</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Every passenger walks away with a complimentary 1-year domain powered by Namefi.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-signal/10 text-signal flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy">A tech festival, not a lecture</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Live coding, demos, station selfie walls, swag, and high energy from 11:00 AM to 5:00 PM.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Card Bento Grid -->
+      <div class="reveal">
+        <div class="max-w-2xl space-y-3 mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+            ON THE RAILS
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+            The small details along the route.
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-mist/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-signal/15 text-signal flex items-center justify-center mb-4">
+              <i data-lucide="ticket" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-1.5">Your Reserved Railway Pass</h3>
+            <p class="text-sm text-slate-600">Reads <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded">PBN JN ➔ AI FUTURE</code>, with stamp spots for each platform—the souvenir you keep.</p>
+          </div>
+
+          <div class="bg-mist/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-devblue/15 text-devblue flex items-center justify-center mb-4">
+              <i data-lucide="monitor" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-1.5">The Live Departures Board</h3>
+            <p class="text-sm text-slate-600">Hall screens display live session timings, AI prompts, and platform status just like a real terminal.</p>
+          </div>
+
+          <div class="bg-mist/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-devamber/20 text-amber-700 flex items-center justify-center mb-4">
+              <i data-lucide="camera" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-1.5">The Junction Selfie Wall</h3>
+            <p class="text-sm text-slate-600">An iconic yellow-and-black Indian Railway station sign reading <strong>PARBHANI TECH JUNCTION · 30 DEC 2026</strong>.</p>
+          </div>
+
+          <div class="bg-mist/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-devgreen/15 text-devgreen flex items-center justify-center mb-4">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-1.5">The Idea Wall</h3>
+            <p class="text-sm text-slate-600">One question on sticky notes: <em>“What should Parbhani build next?”</em> Best ideas get shouted out at closing.</p>
+          </div>
+
+          <div class="bg-mist/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-signal/15 text-signal flex items-center justify-center mb-4">
+              <i data-lucide="hammer" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-1.5">Build for Parbhani</h3>
+            <p class="text-sm text-slate-600">Practical problem statements inspired by local businesses, students, and civic needs across Marathwada.</p>
+          </div>
+
+          <div class="bg-mist/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-devblue/15 text-devblue flex items-center justify-center mb-4">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-1.5">Namefi Domain Activation</h3>
+            <p class="text-sm text-slate-600">Guided 10-minute live setup so every attendee claims their free custom domain and deploys live before 5 PM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PARTNERS & SPONSORS ==================== -->
+  <section id="partners" class="py-16 sm:py-24 bg-gradient-to-b from-[#EAF4FF] to-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+            PARTNER WITH US
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+            Put your brand on a platform.
+          </h2>
+          <p class="text-slate-600 text-base">
+            CodeFest is community-run, and partners keep it accessible for every student in Marathwada. Feature your brand in front of 300+ young developers.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" data-modal-topic="Request Sponsorship Deck"
+                  class="open-contact-modal inline-flex items-center gap-2 bg-signal hover:bg-[#e04810] text-white font-bold text-sm px-6 py-3 rounded-full shadow-md shadow-signal/20 transition-all">
+            <span>Become a sponsor</span>
+            <span>→</span>
+          </button>
+          <a href="tel:+918788740090"
+             class="inline-flex items-center gap-2 bg-white hover:bg-navy hover:text-white text-navy border border-slate-300 font-bold text-sm px-5 py-3 rounded-full transition-colors">
+            <span>Talk to us</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Namefi Official Domain Partner Spotlight -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-devgreen/30 shadow-lg mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-[#16A34A] text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-md shrink-0">
+            Nfi
+          </div>
+          <div>
+            <div class="font-mono text-[11px] font-bold text-devgreen uppercase tracking-wider">★ OFFICIAL DOMAIN PARTNER</div>
+            <h3 class="font-display font-extrabold text-2xl text-navy">Namefi (<span class="text-devgreen">namefi.io</span>)</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Empowering every CODEFEST Parbhani 2026 participant and organizer with <strong>1 complimentary custom domain (valid for 1 year)</strong> with no cap!
+            </p>
+          </div>
+        </div>
+        <a href="https://namefi.io" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mist hover:bg-navy hover:text-white text-navy font-bold text-xs transition-colors">
+          <span>Explore Namefi.io</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-devblue/10 text-devblue flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-navy">Title Express Partner</div>
+            <div class="text-xs text-slate-500">Main stage &amp; backdrop</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-signal/10 text-signal flex items-center justify-center shrink-0">
+            <i data-lucide="train-front" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-navy">Sponsor a Platform</div>
+            <div class="text-xs text-slate-500">Workshop &amp; badge branding</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-devgreen/10 text-devgreen flex items-center justify-center shrink-0">
+            <i data-lucide="store" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-navy">A Stall for Every Size</div>
+            <div class="text-xs text-slate-500">Live demo &amp; startup booth</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-devamber/15 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-navy">Swag &amp; Student Perks</div>
+            <div class="text-xs text-slate-500">In-kind &amp; community kits</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE CREW: LANYARD ID CARDS ==================== -->
+  <section id="crew" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl space-y-3 mb-6 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+          THE CREW
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+          Meet the crew behind CodeFest.
+        </h2>
+        <p class="text-slate-600 text-base">
+          CodeFest Parbhani 2026 is planned and run by passionate student leaders and volunteers from Parbhani.
+        </p>
+      </div>
+
+      <div class="inline-flex items-center gap-3 bg-navy text-white px-4 py-2 rounded-2xl font-mono text-xs font-bold mb-8 shadow-md reveal">
+        <span class="text-slate-400">CREW MANIFEST · TRAIN CF26</span>
+        <span class="bg-slate-800 text-amber-300 px-2 py-0.5 rounded tracking-widest">O N &nbsp; B O A R D</span>
+        <span class="text-signal">🚂</span>
+      </div>
+
+      <!-- Station Master / Organiser Card -->
+      <div class="bg-navy text-white rounded-[2rem] p-6 sm:p-8 shadow-xl mb-14 flex flex-col sm:flex-row items-center gap-6 reveal">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-signal via-amber-400 to-devblue p-1 shrink-0 shadow-lg">
+          <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center font-display font-extrabold text-3xl text-white">
+            SA
+          </div>
+        </div>
+        <div class="text-center sm:text-left space-y-2 flex-1">
+          <div class="font-mono text-xs font-bold text-signal uppercase tracking-widest">STATION MASTER &amp; ORGANISER</div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl">Syed Asif</h3>
+          <p class="text-sm text-slate-300">Organiser, The Asif Talks · Vertex Institute of Technology, Parbhani</p>
+          <div class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2.5">
+            <a href="tel:+918788740090" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-navy font-bold text-xs hover:bg-signal hover:text-white transition-colors">
+              <span>📞 +91 8788740090</span>
+            </a>
+            <a href="https://instagram.com/codefest_parbhani" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors">
+              <span>@codefest_parbhani</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Department Leads Lanyard Cards -->
+      <div class="mb-14 reveal">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-1 h-7 bg-signal rounded-full"></div>
+          <div>
+            <h3 class="font-display font-extrabold text-2xl text-navy">Department Leads</h3>
+            <p class="text-xs text-slate-500">Leading operations, media, outreach, sponsorships, and technical execution.</p>
+          </div>
+        </div>
+        <div id="leadsLanyardGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+
+      <!-- 11 Core Volunteers -->
+      <div class="reveal">
+        <div class="font-mono text-xs font-bold text-slate-400 uppercase tracking-widest mb-5">
+          CORE VOLUNTEERS · STATION CREW (11)
+        </div>
+        <div id="volunteersLanyardGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMMUNITY LOUNGE & FAQ ACCORDION ==================== -->
+  <section id="faq" class="py-16 sm:py-24 bg-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Community Cards -->
+      <div class="mb-20 reveal">
+        <div class="max-w-2xl space-y-3 mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+            PASSENGER LOUNGE · COMMUNITY
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+            The chat doesn’t close when the day does.
+          </h2>
+          <p class="text-slate-600 text-base">
+            All channels are free and open before and after CodeFest. Stay connected for pass drops, workshop setup, and builder meetups in Parbhani.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <a href="https://wa.me/918788740090?text=Hi%20Team%20CodeFest!%20I%20want%20to%20join%20the%20CodeFest%20Parbhani%202026%20community." target="_blank" rel="noopener noreferrer"
+             class="group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <span class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-navy group-hover:text-white transition-colors">→</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-navy">WhatsApp</h3>
+              <div class="text-xs font-semibold text-devblue mb-2">CodeFest Parbhani Updates</div>
+              <p class="text-xs text-slate-500">Pass drops, venue alerts, and last-minute workshop prerequisites.</p>
+            </div>
+          </a>
+
+          <a href="https://instagram.com/codefest_parbhani" target="_blank" rel="noopener noreferrer"
+             class="group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </div>
+              <span class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-navy group-hover:text-white transition-colors">→</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-navy">Instagram</h3>
+              <div class="text-xs font-semibold text-signal mb-2">@codefest_parbhani</div>
+              <p class="text-xs text-slate-500">Daily reels, Story Challenge winners, speaker reveals, and highlights.</p>
+            </div>
+          </a>
+
+          <a href="https://konfhub.com/codefest" target="_blank" rel="noopener noreferrer"
+             class="group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center">
+                <i data-lucide="ticket" class="w-5 h-5"></i>
+              </div>
+              <span class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-navy group-hover:text-white transition-colors">→</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-navy">KonfHub Portal</h3>
+              <div class="text-xs font-semibold text-devgreen mb-2">konfhub.com/codefest</div>
+              <p class="text-xs text-slate-500">Official event registration, QR pass verification, and updates.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2-Column FAQ Accordion -->
+      <div class="reveal">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div class="space-y-2">
+            <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
+              ENQUIRY / FAQ
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <button type="button" data-modal-topic="General Event Enquiry"
+                  class="open-contact-modal inline-flex items-center gap-2 bg-white hover:bg-navy hover:text-white text-navy border border-slate-300 font-bold text-sm px-5 py-2.5 rounded-full transition-colors">
+            <span>Write to us</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div id="faqAccordionGrid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DARK NAVY SUNSET PRE-FOOTER & VENUE FOOTER ==================== -->
+  <footer class="bg-navy text-white overflow-hidden">
+    <div class="relative bg-gradient-to-r from-[#0B192C] via-[#132A4A] to-[#D97724] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <svg class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" viewBox="0 0 1200 320" preserveAspectRatio="none">
+        <path d="M0 260 L180 260 L180 180 L260 180 L260 260 L480 260 L480 140 L540 120 L600 140 L600 260 L850 260 L850 190 L980 190 L980 260 L1200 260 L1200 320 L0 320 Z" fill="#0B192C"/>
+        <line x1="0" y1="285" x2="1200" y2="285" stroke="#FF5A1F" stroke-width="3" stroke-dasharray="12 8"/>
+      </svg>
+
+      <div class="max-w-7xl mx-auto relative z-10 max-w-xl">
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight mb-3">
+          Get told the moment passes drop.
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base mb-6">
+          One alert when final 30 December 2026 seats open, and one reminder before workshop day. Nothing else, ever.
+        </p>
+
+        <form id="notifyEmailForm" class="flex items-center bg-white rounded-full p-1.5 shadow-xl max-w-md">
+          <input id="notifyEmailInput" type="email" required placeholder="Email address"
+                 class="flex-1 px-4 py-2.5 text-sm text-navy placeholder-slate-400 bg-transparent focus:outline-none" />
+          <button type="submit"
+                  class="inline-flex items-center gap-1.5 bg-signal hover:bg-[#e04810] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-colors shrink-0">
+            <span>Notify me</span>
+            <span>🚂</span>
+          </button>
+        </form>
+        <p id="notifyFeedbackMsg" class="hidden text-xs font-mono font-bold text-amber-300 mt-3">
+          ✅ You're on the Parbhani Tech Junction alert list!
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <span class="font-display font-extrabold text-xl tracking-tight">
+            &lt;CODE<span class="text-signal">FEST</span>/&gt; <span class="text-slate-400 font-normal text-sm">Parbhani 2026</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="https://instagram.com/codefest_parbhani" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+             class="w-9 h-9 rounded-full border border-slate-700 hover:border-signal hover:text-signal flex items-center justify-center transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/918788740090" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+             class="w-9 h-9 rounded-full border border-slate-700 hover:border-devgreen hover:text-devgreen flex items-center justify-center transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+          <a href="mailto:codefestparbhani@gmail.com" aria-label="Email"
+             class="w-9 h-9 rounded-full border border-slate-700 hover:border-devblue hover:text-devblue flex items-center justify-center transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="text-xs text-slate-400">
+          Built with <span class="text-signal">♥</span> by <strong class="text-white">The Asif Talks &amp; DDSC</strong>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <div class="font-mono text-[10px] font-bold text-signal uppercase tracking-widest">STATION / VENUE · 30 DECEMBER 2026</div>
+          <div class="font-display font-bold text-base sm:text-lg text-white mt-0.5">Parbhani, Maharashtra, India</div>
+          <div class="text-xs text-slate-400 mt-0.5">
+            Enquiry: +91 8788740090 · codefestparbhani@gmail.com
+          </div>
+        </div>
+        <button type="button" id="openStationModalBtn3"
+                class="px-5 py-2.5 rounded-full border border-slate-700 hover:border-white text-xs font-bold transition-colors">
+          Get directions
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 text-[11px] text-slate-500">
+        <div>© 2026 CodeFest Parbhani · Parbhani Tech Junction · Walk with AI</div>
+        <div>Domain Partner: Namefi · Community Partner: DDSC</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PERSISTENT FLOATING CORNER PILLS ==================== -->
+  <button type="button" id="floatingMapBtn"
+          class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2.5 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-4 py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
+    <span class="w-6 h-6 rounded-full bg-devblue/20 text-devblue flex items-center justify-center">
+      <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+    </span>
+    <span class="text-xs font-bold">Station Map</span>
+  </button>
+
+  <button type="button" id="floatingPassBtn"
+          class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2.5 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-4 py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
+    <span class="w-6 h-6 rounded-full bg-signal text-white flex items-center justify-center">
+      <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+    </span>
+    <span class="text-xs font-bold">Railway Pass</span>
+    <span id="floatingPassCounter" class="font-mono text-xs font-extrabold bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full transition-transform">0/5</span>
+  </button>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- 1. Station Map Modal -->
+  <div id="stationMapModal" class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs font-bold text-signal uppercase tracking-wider">🚉 PARBHANI TECH JUNCTION</span>
+        <button type="button" class="close-all-modals p-2 rounded-full hover:bg-mist text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-navy">Parbhani, Maharashtra, India</h3>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Easily accessible from Parbhani Junction Railway Station and Central Bus Stand, connecting builders from Parbhani, Nanded, Hingoli, Jalna, and Latur.
+      </p>
+      <div class="bg-mist rounded-2xl p-4 space-y-2 font-mono text-xs">
+        <div class="flex justify-between"><span class="text-slate-500">DATE:</span><span class="font-bold text-navy">Wednesday, 30 December 2026</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">TIMING:</span><span class="font-bold text-navy">11:00 AM – 05:00 PM IST</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">HELPLINE:</span><span class="font-bold text-navy">+91 8788740090</span></div>
+      </div>
+      <div class="flex gap-3">
+        <a href="https://maps.google.com/?q=Parbhani,Maharashtra" target="_blank" rel="noopener noreferrer"
+           class="flex-1 text-center py-3 rounded-full bg-signal text-white font-bold text-sm hover:bg-[#e04810] transition-colors">
+          Open in Google Maps ↗
+        </a>
+        <button type="button" class="close-all-modals px-5 py-3 rounded-full border border-slate-300 font-bold text-sm text-navy">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Railway Pass Progress Drawer Modal -->
+  <div id="passProgressModal" class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs font-bold text-signal uppercase tracking-wider">🎫 YOUR RAILWAY PASS STAMPS</span>
+        <button type="button" class="close-all-modals p-2 rounded-full hover:bg-mist text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-navy">Platform Stamp Progress</h3>
+      <p class="text-xs text-slate-600">
+        Collect all 5 platform stamps by completing the Five Platforms quiz or clicking parcel tags on the Luggage Van belt!
+      </p>
+      <div id="modalStampChecklist" class="space-y-2"></div>
+      <div class="flex gap-3 pt-2">
+        <a href="#checkin" class="close-all-modals flex-1 text-center py-3 rounded-full bg-navy text-white font-bold text-sm">
+          Go to Ticket Kiosk →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Contact / Speaker / Sponsor Enquiry Modal -->
+  <div id="contactEnquiryModal" class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs font-bold text-signal uppercase tracking-wider">CODEFEST PARBHANI 2026</span>
+        <button type="button" class="close-all-modals p-2 rounded-full hover:bg-mist text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <h3 id="contactModalTitle" class="font-display font-extrabold text-2xl text-navy">Connect with Our Crew</h3>
+      <p class="text-xs text-slate-600">
+        Reach out directly to our organising team on WhatsApp or Email for quick coordination.
+      </p>
+      <div class="space-y-2.5 pt-1">
+        <a id="modalWhatsAppLink" href="https://wa.me/918788740090" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-between w-full px-5 py-3.5 rounded-2xl bg-devgreen text-white font-bold text-sm hover:opacity-95 transition-opacity">
+          <span>Message on WhatsApp (+91 8788740090)</span>
+          <span>↗</span>
+        </a>
+        <a href="mailto:codefestparbhani@gmail.com?subject=CODEFEST%20Parbhani%202026%20Enquiry"
+           class="flex items-center justify-between w-full px-5 py-3.5 rounded-2xl bg-mist text-navy border border-slate-200 font-bold text-sm hover:bg-slate-100 transition-colors">
+          <span>Email: codefestparbhani@gmail.com</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Instagram Story Challenge Modal (Triggered on Ticket Download) -->
+  <div id="storyChallengeModal" class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-signal/30 space-y-5 relative">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-signal uppercase tracking-wider">
+          <span>🏆 STORY CHALLENGE UNLOCKED</span>
+        </span>
+        <button type="button" class="close-all-modals p-2 rounded-full hover:bg-mist text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-display font-extrabold text-2xl text-navy">Ticket Downloaded! Win Front-Row VIP Seats 🎟️</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Your <strong class="text-navy">Parbhani Tech Junction</strong> pass is saved! Post it on your Instagram Story tagging <strong class="text-signal">@codefest_parbhani</strong> to enter the draw for <strong>front-row VIP seating &amp; live stage shoutouts</strong> on <strong>30 December 2026</strong>.
+        </p>
+      </div>
+
+      <div class="bg-mist rounded-2xl p-3.5 border border-slate-200 space-y-2">
+        <div class="font-mono text-[10px] font-bold text-slate-400 uppercase">READY-TO-PASTE STORY CAPTION</div>
+        <p class="text-xs font-medium text-navy select-all">
+          🚂 All aboard the AI Express at Parbhani Tech Junction on 30 Dec 2026! Ready to Walk with AI at @codefest_parbhani ⚡ #CodeFestParbhani #WalkWithAI #ParbhaniTechJunction
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" id="modalCopyCaptionBtn"
+                class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-navy hover:bg-slate-800 text-white font-bold text-xs transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span id="modalCopyCaptionLabel">Copy Story Caption</span>
+        </button>
+        <a href="https://instagram.com/codefest_parbhani" target="_blank" rel="noopener noreferrer"
+           class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-signal hover:bg-[#e04810] text-white font-bold text-xs transition-colors">
+          <span>Open Instagram</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: WEB AUDIO SYNTHESIZER, CONFETTI & INTERACTIVITY ==================== -->
+  <script>
+    lucide.createIcons();
+
+    // ==================== 1. PURE WEB AUDIO API RAILWAY SOUND SYNTHESIZER ====================
+    let audioEnabled = false;
+    let audioCtx = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Subtle mechanical click sound
+    function playClickSound() {
+      if (!audioEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.05);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    }
+
+    // Nostalgic Indian Railway Station "Ding-Dong" Chime
+    function playStationChime() {
+      if (!audioEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const notes = [659.25, 523.25]; // E5 -> C5 classic railway chime
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.28);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.28);
+        gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.28 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.28 + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.28);
+        osc.stop(now + idx * 0.28 + 0.58);
+      });
+    }
+
+    // Celebratory Major Chord Fanfare
+    function playCelebrationFanfare() {
+      if (!audioEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const chord = [523.25, 659.25, 783.99, 1046.5];
+      chord.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+        gain.gain.setValueAtTime(0.1, now + idx * 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.65);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.07);
+        osc.stop(now + idx * 0.07 + 0.68);
+      });
+    }
+
+    document.getElementById('stationAudioBtn')?.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      document.getElementById('audioIcon').textContent = audioEnabled ? '🔊' : '🔇';
+      document.getElementById('audioLabel').textContent = audioEnabled ? 'Audio On' : 'Station Audio';
+      if (audioEnabled) playStationChime();
+    });
+
+    // ==================== 2. CELEBRATORY CONFETTI BURST ENGINE ====================
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FF5A1F', '#1A73E8', '#16A34A', '#F59E0B', '#0B192C'];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: canvas.width * (0.2 + Math.random() * 0.6),
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 14 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        alpha: 1
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.42; // gravity
+          p.rot += p.vrot;
+          p.alpha = Math.max(0, 1 - frame / 95);
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 100) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    // ==================== 3. LIVE COUNTDOWN TO 30 DECEMBER 2026, 11:00 AM IST ====================
+    function updateEventCountdown() {
+      const eventDate = new Date('2026-12-30T11:00:00+05:30').getTime();
+      const diff = Math.max(0, eventDate - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+    updateEventCountdown();
+    setInterval(updateEventCountdown, 1000);
+
+    // ==================== 4. SCROLL-LINKED BULLET TRAIN & MAGNETIC BUTTONS ====================
+    const scrollTrackFill = document.getElementById('scrollTrackFill');
+    const scrollTrainIcon = document.getElementById('scrollTrainIcon');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (scrollTrackFill) scrollTrackFill.style.width = `${pct}%`;
+      if (scrollTrainIcon) scrollTrainIcon.style.left = `${Math.max(4, Math.min(96, pct))}%`;
+    }, { passive: true });
+
+    // Magnetic Button Hover Effect
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ==================== 5. SCROLL REVEAL & STAT COUNTERS ====================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.stat-counter').forEach(counter => {
+            if (counter.dataset.animated) return;
+            counter.dataset.animated = 'true';
+            const target = parseInt(counter.dataset.target, 10);
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 35));
+            const timer = setInterval(() => {
+              current += step;
+              if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+              } else {
+                counter.textContent = current;
+              }
+            }, 28);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ==================== 6. LIVE NAMEFI DOMAIN AVAILABILITY CHECKER ====================
+    document.getElementById('domainCheckerForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      playClickSound();
+      const raw = document.getElementById('domainNameInput').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || 'yourproject';
+      const tld = document.getElementById('domainTldSelect').value;
+      const fullDomain = `${raw}${tld}`;
+      const resBox = document.getElementById('domainResultBox');
+      resBox.innerHTML = `
+        <span>🎉 <strong class="text-devgreen font-mono">${fullDomain}</strong> is <strong>AVAILABLE</strong> — 100% FREE for 1 Year with your CodeFest Pass!</span>
+        <a href="https://konfhub.com/codefest" target="_blank" rel="noopener noreferrer" class="font-bold text-navy underline hover:text-signal">Lock It on KonfHub →</a>
+      `;
+    });
+
+    // ==================== 7. STAMP COLLECTION & FLYING SPARK PARTICLE ====================
+    const collectedStamps = new Set();
+
+    function spawnFlyingSpark(sourceEl) {
+      const targetEl = document.getElementById('floatingPassBtn');
+      if (!sourceEl || !targetEl) return;
+      const sRect = sourceEl.getBoundingClientRect();
+      const tRect = targetEl.getBoundingClientRect();
+      const spark = document.createElement('div');
+      spark.className = 'flying-spark bg-signal text-white font-mono text-xs font-extrabold px-2.5 py-1 rounded-full shadow-lg';
+      spark.textContent = '+1 🎫';
+      spark.style.left = `${sRect.left + sRect.width / 2}px`;
+      spark.style.top = `${sRect.top + sRect.height / 2}px`;
+      spark.style.setProperty('--dx', `${tRect.left - sRect.left}px`);
+      spark.style.setProperty('--dy', `${tRect.top - sRect.top}px`);
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 720);
+    }
+
+    function updateStampProgressUI() {
+      const count = collectedStamps.size;
+      const counterBadge = document.getElementById('floatingPassCounter');
+      const platformCounter = document.getElementById('platformStampCounterPill');
+      if (counterBadge) {
+        counterBadge.textContent = `${count}/5`;
+        counterBadge.classList.add('scale-125');
+        setTimeout(() => counterBadge.classList.remove('scale-125'), 250);
+      }
+      if (platformCounter) {
+        platformCounter.textContent = count === 5 ? `5/5 stamps · BONUS UNLOCKED! 🎉` : `${count}/5 stamps`;
+      }
+      if (count === 5) {
+        playCelebrationFanfare();
+        launchConfetti();
+      } else {
+        playClickSound();
+      }
+      renderModalStampChecklist();
+    }
+
+    // Luggage & Parcel Van Conveyor Belt
+    const parcelTags = [
+      { id: 'explore', label: 'Generative AI', color: 'bg-devblue', icon: '🤖' },
+      { id: 'learn', label: 'AI Agents', color: 'bg-devred', icon: '⚡' },
+      { id: 'build', label: 'Prompt Engineering', color: 'bg-devamber', icon: '✍️' },
+      { id: 'connect', label: 'Vibe Coding', color: 'bg-devgreen', icon: '💻' },
+      { id: 'celebrate', label: 'Free Namefi Domain', color: 'bg-signal', icon: '🌐' },
+      { id: 'explore', label: 'Web Deployment', color: 'bg-navy', icon: '🚀' },
+      { id: 'learn', label: 'Open Source', color: 'bg-devblue', icon: '🧩' },
+      { id: 'build', label: 'Career Roadmap', color: 'bg-devgreen', icon: '📈' },
+    ];
+
+    const conveyorTrack = document.getElementById('conveyorTrack');
+    function renderConveyor() {
+      if (!conveyorTrack) return;
+      const doubled = [...parcelTags, ...parcelTags];
+      conveyorTrack.innerHTML = doubled.map(tag => {
+        const isStamped = collectedStamps.has(tag.id);
+        return `
+          <button type="button" data-stamp-id="${tag.id}"
+                  class="parcel-tag-btn inline-flex items-center gap-3 ${tag.color} text-white px-5 py-3 rounded-2xl shadow-md hover:scale-105 transition-transform cursor-pointer border-2 border-white/20">
+            <span class="text-base">${tag.icon}</span>
+            <span class="bg-white text-navy font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-full flex items-center gap-1.5">
+              <span>${tag.label}</span>
+              <span class="text-signal font-mono font-extrabold">${isStamped ? '✓' : '+'}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.parcel-tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.stampId;
+          if (!collectedStamps.has(id)) {
+            spawnFlyingSpark(btn);
+            collectedStamps.add(id);
+            updateStampProgressUI();
+            renderConveyor();
+            renderPlatformCards();
+            renderActivePlatformDetail();
+          } else {
+            playClickSound();
+          }
+        });
+      });
+    }
+    renderConveyor();
+
+    // ==================== 8. FIVE PLATFORMS INTERACTIVE SELECTOR + QUIZ ====================
+    const platformsData = [
+      {
+        id: 'explore',
+        number: '01',
+        title: 'Explore',
+        subtitle: 'Demos & AI tools',
+        colorClass: 'border-devblue text-devblue bg-devblue/10',
+        activeBorder: 'border-devblue',
+        description: 'New AI tools, live coding demos, and real-world workflows you haven’t tried yet. Built for anyone curious about what AI can ship today.',
+        zones: ['Main Stage', 'AI Demo Zone'],
+        question: 'What complimentary perk does every attendee receive from Namefi?',
+        options: ['1-Year Free Custom Domain', 'Free Train Pass', 'Only Stickers'],
+        correctIndex: 0
+      },
+      {
+        id: 'learn',
+        number: '02',
+        title: 'Learn',
+        subtitle: 'Talks & codelabs',
+        colorClass: 'border-devgreen text-devgreen bg-devgreen/10',
+        activeBorder: 'border-devgreen',
+        description: 'Keynotes, practical talks, and guided hands-on codelabs where you follow along on your laptop—pitched from beginner to deep-end.',
+        zones: ['Platform 01', 'Codelab Hall'],
+        question: 'On which date is CODEFEST Parbhani 2026 taking place?',
+        options: ['15 August 2026', '30 December 2026', '01 January 2027'],
+        correctIndex: 1
+      },
+      {
+        id: 'build',
+        number: '03',
+        title: 'Build',
+        subtitle: 'The live build sprint',
+        colorClass: 'border-devred text-devred bg-devred/10',
+        activeBorder: 'border-devred',
+        description: 'A hands-on build challenge solving real problems from Parbhani and Marathwada. Build solo or with peers and deploy live.',
+        zones: ['Build Arena', 'Namefi Desk'],
+        question: 'What is the theme of CODEFEST Parbhani 2026?',
+        options: ['Walk with AI', 'Gaming Only', 'Hardware Robotics'],
+        correctIndex: 0
+      },
+      {
+        id: 'connect',
+        number: '04',
+        title: 'Connect',
+        subtitle: 'Mentors & community',
+        colorClass: 'border-devamber text-amber-700 bg-devamber/15',
+        activeBorder: 'border-devamber',
+        description: 'Meet GDG community leaders, student builders, speakers, and mentors from across Parbhani, Nanded, Hingoli, and Jalna.',
+        zones: ['Networking Lounge', 'Idea Wall'],
+        question: 'Which community is organising CODEFEST Parbhani 2026?',
+        options: ['The Asif Talks & DDSC', 'Random Agency', 'Foreign Club'],
+        correctIndex: 0
+      },
+      {
+        id: 'celebrate',
+        number: '05',
+        title: 'Celebrate',
+        subtitle: 'Demos, swag & finale',
+        colorClass: 'border-signal text-signal bg-signal/10',
+        activeBorder: 'border-signal',
+        description: 'Live stage showcases, selfies at the Parbhani Tech Junction wall, verified certificates, and the grand closing finale.',
+        zones: ['Junction Selfie Wall', 'Closing Stage'],
+        question: 'What happens at the Final Destination session at 4:30 PM?',
+        options: ['Silent Reading', 'Project Demos & Certificates', 'Event Cancelled'],
+        correctIndex: 1
+      }
+    ];
+
+    let activePlatformId = 'explore';
+    const platformCardsGrid = document.getElementById('platformCardsGrid');
+    const activePlatformDetailCard = document.getElementById('activePlatformDetailCard');
+
+    function renderPlatformCards() {
+      if (!platformCardsGrid) return;
+      platformCardsGrid.innerHTML = platformsData.map(p => {
+        const isActive = p.id === activePlatformId;
+        const isStamped = collectedStamps.has(p.id);
+        return `
+          <button type="button" data-platform-select="${p.id}"
+                  class="text-left bg-white rounded-3xl p-5 border-2 transition-all flex flex-col justify-between ${isActive ? `${p.activeBorder} shadow-lg -translate-y-1` : 'border-slate-200/80 hover:border-slate-300'}">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl ${p.colorClass} flex items-center justify-center font-mono font-extrabold text-xs">
+                PF-${p.number}
+              </div>
+              ${isStamped ? '<span class="text-[10px] bg-devgreen text-white font-mono font-bold px-2 py-0.5 rounded-full">✓ STAMPED</span>' : ''}
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-lg text-navy">${p.title}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${p.subtitle}</div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full ${isActive ? 'bg-navy text-white' : 'bg-mist text-navy'} flex items-center justify-center text-xs font-bold">→</span>
+              <span class="font-mono text-[10px] text-slate-400">PLATFORM ${p.number}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-platform-select]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playClickSound();
+          activePlatformId = btn.dataset.platformSelect;
+          renderPlatformCards();
+          renderActivePlatformDetail();
+        });
+      });
+    }
+
+    function renderActivePlatformDetail(quizFeedback = '') {
+      const p = platformsData.find(item => item.id === activePlatformId) || platformsData[0];
+      const isStamped = collectedStamps.has(p.id);
+
+      activePlatformDetailCard.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 font-mono text-xs font-bold">
+          <div class="flex items-center gap-2 text-navy">
+            <span class="w-2.5 h-2.5 rounded-full bg-signal"></span>
+            <span>PLATFORM ${p.number} · ${p.title.toUpperCase()}</span>
+          </div>
+          <span class="text-slate-400">PARBHANI TECH JUNCTION · 30 DEC 2026</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <p class="text-slate-700 text-base leading-relaxed">${p.description}</p>
+            <div class="bg-mist rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="font-mono text-[11px] font-bold text-signal uppercase tracking-wider">
+                ${isStamped ? '✅ STAMP COLLECTED FOR THIS PLATFORM!' : 'ANSWER TO COLLECT THIS STAMP'}
+              </div>
+              <div class="font-display font-bold text-base text-navy">${p.question}</div>
+              <div class="flex flex-wrap gap-2.5">
+                ${p.options.map((opt, i) => `
+                  <button type="button" data-quiz-idx="${i}"
+                          class="quiz-opt-btn px-4 py-2 rounded-xl text-xs font-bold border transition-all ${isStamped && i === p.correctIndex ? 'bg-devgreen text-white border-devgreen' : 'bg-white text-navy border-slate-200 hover:border-navy'}">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              ${quizFeedback ? `<div class="text-xs font-bold text-devred pt-1">${quizFeedback}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-mist/70 rounded-2xl p-5 space-y-3">
+            <div class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-widest">WHERE IT HAPPENS</div>
+            <div class="flex flex-wrap gap-2">
+              ${p.zones.map(z => `
+                <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold text-navy">
+                  <span class="text-signal">🚉</span> ${z}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = parseInt(btn.dataset.quizIdx, 10);
+          if (chosen === p.correctIndex) {
+            if (!collectedStamps.has(p.id)) {
+              spawnFlyingSpark(btn);
+              collectedStamps.add(p.id);
+              updateStampProgressUI();
+            }
+            renderPlatformCards();
+            renderActivePlatformDetail('');
+            renderConveyor();
+          } else {
+            playClickSound();
+            renderActivePlatformDetail('Not quite! Try another option to unlock this platform stamp.');
+          }
+        });
+      });
+    }
+    renderPlatformCards();
+    renderActivePlatformDetail();
+
+    // ==================== 9. 3D HOLOGRAPHIC SELF-TICKETING KIOSK & PNG DOWNLOAD ====================
+    let ticketState = {
+      name: 'SYED ASIF',
+      platform: 'Explore',
+      coach: 'Student',
+      seat: '26A',
+      coachNo: 'CF-01'
+    };
+
+    const passengerNameInput = document.getElementById('passengerNameInput');
+    const ticketPlatformPills = document.getElementById('ticketPlatformPills');
+    const coachStudentBtn = document.getElementById('coachStudentBtn');
+    const coachVipBtn = document.getElementById('coachVipBtn');
+    const liveTicketCard = document.getElementById('liveTicketCard');
+    const ticketRightStub = document.getElementById('ticketRightStub');
+
+    function updateTicketPreview() {
+      const displayName = (ticketState.name.trim() || 'FUTURE BUILDER').toUpperCase();
+      document.getElementById('previewPassengerName').textContent = displayName;
+      document.getElementById('previewStubName').textContent = displayName;
+      document.getElementById('previewPlatformBadge').textContent = ticketState.platform.toUpperCase();
+      document.getElementById('previewStubPlatform').textContent = ticketState.platform.toUpperCase();
+      document.getElementById('previewSeatNumber').textContent = ticketState.seat;
+      document.getElementById('previewStubCoach').textContent = ticketState.coachNo;
+      document.getElementById('previewStubClass').textContent = ticketState.coach === 'VIP' ? 'FIRST AC' : 'STUDENT';
+
+      if (ticketState.coach === 'VIP') {
+        liveTicketCard.classList.remove('bg-white', 'text-navy');
+        liveTicketCard.classList.add('bg-navy', 'text-white');
+        ticketRightStub.classList.remove('bg-slate-50/70');
+        ticketRightStub.classList.add('bg-slate-900/70');
+        coachVipBtn.className = 'py-2 px-2 rounded-lg text-xs font-bold bg-navy text-white shadow-xs transition-all';
+        coachStudentBtn.className = 'py-2 px-2 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all';
+      } else {
+        liveTicketCard.classList.remove('bg-navy', 'text-white');
+        liveTicketCard.classList.add('bg-white', 'text-navy');
+        ticketRightStub.classList.remove('bg-slate-900/70');
+        ticketRightStub.classList.add('bg-slate-50/70');
+        coachStudentBtn.className = 'py-2 px-2 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all';
+        coachVipBtn.className = 'py-2 px-2 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all';
+      }
+    }
+
+    function renderTicketPlatformPills() {
+      const dotColors = {
+        Explore: 'bg-devblue',
+        Learn: 'bg-devgreen',
+        Build: 'bg-devred',
+        Connect: 'bg-devamber',
+        Celebrate: 'bg-signal'
+      };
+      ticketPlatformPills.innerHTML = Object.keys(dotColors).map(plat => {
+        const active = ticketState.platform === plat;
+        return `
+          <button type="button" data-ticket-plat="${plat}"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${active ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-slate-200 hover:border-navy'}">
+            <span class="w-2 h-2 rounded-full ${dotColors[plat]}"></span>
+            <span>${plat}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-ticket-plat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playClickSound();
+          ticketState.platform = btn.dataset.ticketPlat;
+          renderTicketPlatformPills();
+          updateTicketPreview();
+        });
+      });
+    }
+
+    passengerNameInput?.addEventListener('input', (e) => {
+      ticketState.name = e.target.value;
+      updateTicketPreview();
+    });
+    coachStudentBtn?.addEventListener('click', () => {
+      playClickSound();
+      ticketState.coach = 'Student';
+      updateTicketPreview();
+    });
+    coachVipBtn?.addEventListener('click', () => {
+      playClickSound();
+      ticketState.coach = 'VIP';
+      updateTicketPreview();
+    });
+    document.getElementById('shuffleSeatBtn')?.addEventListener('click', () => {
+      playClickSound();
+      const rows = ['01', '07', '12', '18', '26', '30', '42'];
+      const letters = ['A', 'B', 'W'];
+      const coaches = ['CF-01', 'CF-02', 'AI-01', 'PBN-1'];
+      ticketState.seat = rows[Math.floor(Math.random() * rows.length)] + letters[Math.floor(Math.random() * letters.length)];
+      ticketState.coachNo = coaches[Math.floor(Math.random() * coaches.length)];
+      updateTicketPreview();
+    });
+
+    renderTicketPlatformPills();
+    updateTicketPreview();
+
+    // 3D Tilt + Holographic Foil Sheen Tracking
+    liveTicketCard?.addEventListener('mousemove', (e) => {
+      const rect = liveTicketCard.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      liveTicketCard.style.setProperty('--mx', `${px * 100}%`);
+      liveTicketCard.style.setProperty('--my', `${py * 100}%`);
+      liveTicketCard.style.transform = `rotateY(${(px - 0.5) * 8}deg) rotateX(${-(py - 0.5) * 8}deg)`;
+    });
+    liveTicketCard?.addEventListener('mouseleave', () => {
+      liveTicketCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // Download High-Res PNG Ticket + Station Chime + Confetti + Instagram Story Challenge Modal
+    document.getElementById('downloadTicketBtn')?.addEventListener('click', () => {
+      playStationChime();
+      launchConfetti();
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1000;
+      canvas.height = 460;
+      const ctx = canvas.getContext('2d');
+
+      const isVip = ticketState.coach === 'VIP';
+      const bg = isVip ? '#0B192C' : '#FFFFFF';
+      const fg = isVip ? '#FFFFFF' : '#0B192C';
+      const sub = isVip ? '#94A3B8' : '#64748B';
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1000, 460);
+
+      ctx.fillStyle = isVip ? '#162944' : '#0B192C';
+      ctx.fillRect(0, 0, 1000, 74);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText('RESERVED RAILWAY TICKET  |  CODEFEST PARBHANI 2026', 36, 45);
+      ctx.fillStyle = '#FFD60A';
+      ctx.fillText('PNR: CF2026PBN', 760, 45);
+
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText('PASSENGER NAME', 40, 125);
+      ctx.fillStyle = fg;
+      ctx.font = '800 42px sans-serif';
+      ctx.fillText((ticketState.name.trim() || 'FUTURE BUILDER').toUpperCase(), 40, 172);
+
+      ctx.fillStyle = fg;
+      ctx.font = '800 44px sans-serif';
+      ctx.fillText('PBN JN', 40, 265);
+      ctx.fillText('AI FUTURE', 415, 265);
+
+      ctx.strokeStyle = '#FF5A1F';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath();
+      ctx.moveTo(215, 250);
+      ctx.lineTo(395, 250);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText(`TRAIN: CF26   |   DATE: 30 DEC 2026   |   PLATFORM: ${ticketState.platform.toUpperCase()}   |   CLASS: ${isVip ? 'FIRST AC' : 'STUDENT'}`, 40, 345);
+
+      ctx.fillStyle = '#16A34A';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('🎁 Free 1-Yr Namefi Domain Included  |  🏆 Tag @codefest_parbhani on IG Story to win VIP seats!', 40, 405);
+
+      ctx.strokeStyle = isVip ? '#334155' : '#CBD5E1';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(695, 74);
+      ctx.lineTo(695, 460);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#FF5A1F';
+      ctx.font = '800 28px monospace';
+      ctx.fillText('PARBHANI', 730, 145);
+      ctx.fillText('JUNCTION', 730, 180);
+
+      ctx.fillStyle = fg;
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText(`COACH: ${ticketState.coachNo}`, 730, 235);
+      ctx.fillText(`BERTH: ${ticketState.seat}`, 730, 265);
+      ctx.fillText('DATE: 30 DEC 26', 730, 295);
+
+      ctx.fillStyle = fg;
+      for (let i = 0; i < 28; i++) {
+        const w = (i % 3 === 0) ? 5 : 2;
+        ctx.fillRect(730 + i * 8, 330, w, 65);
+      }
+
+      const link = document.createElement('a');
+      link.download = `CodeFest-Parbhani-30Dec2026-${(ticketState.name || 'Pass').replace(/\s+/g, '-')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      openModal(document.getElementById('storyChallengeModal'));
+    });
+
+    function copyStoryChallengeCaption(buttonLabelEl) {
+      const caption = '🚂 All aboard the AI Express at Parbhani Tech Junction on 30 Dec 2026! Ready to Walk with AI at @codefest_parbhani ⚡ #CodeFestParbhani #WalkWithAI #ParbhaniTechJunction';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = caption;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      if (buttonLabelEl) {
+        const original = buttonLabelEl.textContent;
+        buttonLabelEl.textContent = 'Copied! ✓';
+        setTimeout(() => { buttonLabelEl.textContent = original; }, 2000);
+      }
+    }
+
+    document.getElementById('copyStoryCaptionBannerBtn')?.addEventListener('click', (e) => {
+      playClickSound();
+      copyStoryChallengeCaption(e.currentTarget.querySelector('span'));
+    });
+    document.getElementById('modalCopyCaptionBtn')?.addEventListener('click', () => {
+      playClickSound();
+      copyStoryChallengeCaption(document.getElementById('modalCopyCaptionLabel'));
+    });
+
+    document.getElementById('shareTicketBtn')?.addEventListener('click', () => {
+      playClickSound();
+      const shareText = `🚂 I just printed my Reserved Railway Ticket for CODEFEST PARBHANI 2026: Walk with AI on 30 Dec 2026! Join me at Parbhani Tech Junction: https://konfhub.com/codefest @codefest_parbhani`;
+      if (navigator.share) {
+        navigator.share({ title: 'CODEFEST Parbhani 2026 Pass', text: shareText }).catch(() => {});
+      } else {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        const btn = document.getElementById('shareTicketBtn');
+        btn.innerHTML = '<span>Copied!</span> <span>✓</span>';
+        setTimeout(() => { btn.innerHTML = '<span>Share</span> <span>↗</span>'; }, 2000);
+      }
+    });
+
+    // ==================== 10. STATION MAP & ZONE FILTER TABLE ====================
+    const stationZones = [
+      { no: '01', name: 'C H E C K - I N   G A T E', desc: 'Registration, Express Pass lanyard and welcome badge', route: 'Connect', dot: 'bg-devamber' },
+      { no: '02', name: 'M A I N   S T A G E', desc: 'Opening keynote & flag-off at Platform 01', route: 'Learn', dot: 'bg-devgreen' },
+      { no: '03', name: 'C O D E L A B   A R E N A', desc: 'Hands-on AI workshops and prompt labs', route: 'Learn', dot: 'bg-devgreen' },
+      { no: '04', name: 'A I   D E M O   Z O N E', desc: 'Live AI tools and student project showcases', route: 'Explore', dot: 'bg-devblue' },
+      { no: '05', name: 'B U I L D   C O A C H', desc: 'Rapid prototyping sprint for Parbhani challenges', route: 'Build', dot: 'bg-devred' },
+      { no: '06', name: 'N A M E F I   D E S K', desc: 'Claim your 1-year free custom domain & deploy live', route: 'Build', dot: 'bg-devred' },
+      { no: '07', name: 'T H E   I D E A   W A L L', desc: 'Sticky-note board: What should Parbhani build next?', route: 'Connect', dot: 'bg-devamber' },
+      { no: '08', name: 'J U N C T I O N   W A L L', desc: 'Selfie backdrop, certificates, and closing celebration', route: 'Celebrate', dot: 'bg-signal' },
+    ];
+
+    let selectedZoneFilter = 'All zones';
+    const zoneFilterPills = document.getElementById('zoneFilterPills');
+    const stationZonesList = document.getElementById('stationZonesList');
+
+    function renderStationZones() {
+      const filters = ['All zones', 'Explore', 'Learn', 'Build', 'Connect', 'Celebrate'];
+      zoneFilterPills.innerHTML = filters.map(f => {
+        const active = selectedZoneFilter === f;
+        return `
+          <button type="button" data-zone-filter="${f}"
+                  class="px-4 py-2 rounded-full text-xs font-bold border transition-all ${active ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-slate-200 hover:border-navy'}">
+            ${f}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-zone-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playClickSound();
+          selectedZoneFilter = btn.dataset.zoneFilter;
+          renderStationZones();
+        });
+      });
+
+      const filtered = selectedZoneFilter === 'All zones'
+        ? stationZones
+        : stationZones.filter(z => z.route === selectedZoneFilter);
+
+      stationZonesList.innerHTML = filtered.map(z => `
+        <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors">
+          <div class="flex items-center gap-4 sm:gap-8">
+            <span class="font-mono text-xs text-slate-400 font-bold">${z.no}</span>
+            <span class="font-mono text-xs sm:text-sm font-extrabold tracking-widest text-white">${z.name}</span>
+          </div>
+          <div class="flex items-center gap-6 ml-auto">
+            <span class="text-xs text-slate-400 hidden sm:inline">${z.desc}</span>
+            <span class="inline-flex items-center gap-2 font-mono text-xs font-bold text-slate-200 min-w-[95px] justify-end">
+              <span class="w-2 h-2 rounded-full ${z.dot}"></span>
+              <span>${z.route}</span>
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderStationZones();
+
+    // ==================== 11. FILTERABLE STATION TIMETABLE (30 DEC 2026) ====================
+    const timetableSessions = [
+      { time: '10:15 AM – 11:00 AM', title: 'Gate Check-In & Express Pass Pickup', speaker: 'Station Crew · Parbhani Junction', tag: 'All Platforms', badgeColor: 'bg-slate-100 text-slate-600' },
+      { time: '11:00 AM – 11:30 AM', title: 'Opening Keynote: Walk with AI — The New Era', speaker: 'Syed Asif · Founder, The Asif Talks', tag: 'Keynotes', badgeColor: 'bg-signal/15 text-signal' },
+      { time: '11:30 AM – 01:15 PM', title: 'AI-Powered Coding & Prompt Engineering Labs', speaker: 'Hands-On Workshop · Platform 01 & 02', tag: 'Hands-On Labs', badgeColor: 'bg-devblue/15 text-devblue' },
+      { time: '01:15 PM – 02:00 PM', title: 'Lunch & Marathwada Builder Networking Break', speaker: 'Passenger Lounge', tag: 'All Platforms', badgeColor: 'bg-slate-100 text-slate-600' },
+      { time: '02:00 PM – 03:45 PM', title: 'Build Sprint: Idea to Working AI App in 90 Mins', speaker: 'Build Coach · Platform 03', tag: 'Hands-On Labs', badgeColor: 'bg-devblue/15 text-devblue' },
+      { time: '03:45 PM – 04:30 PM', title: 'Namefi Free Domain Activation & Live Web Deploy', speaker: 'Guided Live Setup · Every Passenger Gets 1-Yr Domain', tag: 'Domain Launch', badgeColor: 'bg-devgreen/15 text-devgreen' },
+      { time: '04:30 PM – 05:00 PM', title: 'Stage Showcases, Certificates & Group Photo', speaker: 'Closing Finale · Main Stage', tag: 'Keynotes', badgeColor: 'bg-signal/15 text-signal' },
+    ];
+
+    let selectedTimetableFilter = 'All Platforms';
+    function renderTimetable() {
+      const filters = ['All Platforms', 'Keynotes', 'Hands-On Labs', 'Domain Launch'];
+      const pillsEl = document.getElementById('timetableFilterPills');
+      const gridEl = document.getElementById('timetableSessionsGrid');
+      if (!pillsEl || !gridEl) return;
+
+      pillsEl.innerHTML = filters.map(f => {
+        const active = selectedTimetableFilter === f;
+        return `
+          <button type="button" data-tt-filter="${f}"
+                  class="px-4 py-2 rounded-full text-xs font-bold border transition-all ${active ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-slate-200 hover:border-navy'}">
+            ${f}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-tt-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playClickSound();
+          selectedTimetableFilter = btn.dataset.ttFilter;
+          renderTimetable();
+        });
+      });
+
+      const list = selectedTimetableFilter === 'All Platforms'
+        ? timetableSessions
+        : timetableSessions.filter(s => s.tag === selectedTimetableFilter);
+
+      gridEl.innerHTML = list.map(s => `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-extrabold text-signal">${s.time}</span>
+            <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full ${s.badgeColor}">${s.tag}</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy leading-snug">${s.title}</h3>
+          <div class="text-xs text-slate-500 font-medium">${s.speaker}</div>
+        </div>
+      `).join('');
+    }
+    renderTimetable();
+
+    // ==================== 12. LANYARD ID CARDS FOR LEADS & VOLUNTEERS ====================
+    const departmentLeads = [
+      { name: 'Arpita Mukund Jondhale', role: 'Media, Scripts & Content Lead', badgeId: 'CF26-L01', headerBg: 'bg-devblue', initials: 'AJ' },
+      { name: 'Supriya Satish Shahane', role: 'Outreach & Sponsorship Lead', badgeId: 'CF26-L02', headerBg: 'bg-devgreen', initials: 'SS' },
+      { name: 'Rajesh Dattatray Kumbhar', role: 'Registration & Outreach Lead', badgeId: 'CF26-L03', headerBg: 'bg-signal', initials: 'RK' },
+      { name: 'Sanjivani Jaiprakash Jadhav', role: 'Digital Reach & Tech Lead', badgeId: 'CF26-L04', headerBg: 'bg-devamber', initials: 'SJ' }
+    ];
+
+    const coreVolunteers = [
+      { name: 'Sandip Balasaheb Ayewar', role: 'Core Crew', id: 'CF26-005', color: 'bg-devblue', initials: 'SA' },
+      { name: 'Vaishnavi Ganesh Udawant', role: 'Media & Content', id: 'CF26-006', color: 'bg-signal', initials: 'VU' },
+      { name: 'Radhika Deshmukh', role: 'Design & Promo', id: 'CF26-007', color: 'bg-devgreen', initials: 'RD' },
+      { name: 'Samruddhi Chandajkar', role: 'Tech & Codelabs', id: 'CF26-008', color: 'bg-devamber', initials: 'SC' },
+      { name: 'Siddi Yaseen Hussain', role: 'Campus Outreach', id: 'CF26-009', color: 'bg-devblue', initials: 'SH' },
+      { name: 'Sayyed Rehan Hashmi', role: 'Sponsorships', id: 'CF26-010', color: 'bg-signal', initials: 'RH' },
+      { name: 'Tanmay Ilag', role: 'Stage & Operations', id: 'CF26-011', color: 'bg-devgreen', initials: 'TI' },
+      { name: 'Gausiya Fatema', role: 'Tech & Helpdesk', id: 'CF26-012', color: 'bg-devamber', initials: 'GF' },
+      { name: 'Shaikh Fayyaz Ali', role: 'Outreach Crew', id: 'CF26-013', color: 'bg-devblue', initials: 'FA' },
+      { name: 'Rohini Arjun Suryawanshi', role: 'Registration Desk', id: 'CF26-014', color: 'bg-signal', initials: 'RS' },
+      { name: 'Sarvadnya Kshirsagar', role: 'Campus Promo', id: 'CF26-015', color: 'bg-devgreen', initials: 'SK' }
+    ];
+
+    function buildLanyardCardHTML(person, isLead = false) {
+      return `
+        <div class="relative pt-3 group">
+          <div class="w-4 h-5 bg-slate-300 rounded-t-md mx-auto -mb-1 border border-slate-400"></div>
+          <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-md group-hover:-translate-y-1.5 group-hover:shadow-xl transition-all">
+            <div class="${person.headerBg || person.color} text-white px-4 py-2.5 flex items-center justify-between font-mono text-[10px] font-bold">
+              <span>CODEFEST 2026</span>
+              <span class="bg-white/20 px-2 py-0.5 rounded">${isLead ? 'TEAM LEAD' : 'CREW'}</span>
+            </div>
+            <div class="w-12 h-2 bg-mist border border-slate-200 rounded-full mx-auto mt-3"></div>
+            <div class="p-5 text-center space-y-3">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full bg-navy text-white flex items-center justify-center font-display font-extrabold text-xl shadow-inner border-4 border-mist">
+                ${person.initials}
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-sm sm:text-base text-navy leading-snug">${person.name}</h4>
+                <span class="inline-block mt-1.5 px-3 py-1 rounded-full bg-mist text-slate-600 font-semibold text-[11px]">
+                  ${person.role}
+                </span>
+              </div>
+            </div>
+            <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between font-mono text-[10px] text-slate-400">
+              <span>${person.badgeId || person.id}</span>
+              <div class="w-16 h-3.5 bg-slate-800/70 rounded-xs"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('leadsLanyardGrid').innerHTML = departmentLeads.map(l => buildLanyardCardHTML(l, true)).join('');
+    document.getElementById('volunteersLanyardGrid').innerHTML = coreVolunteers.map(v => buildLanyardCardHTML(v, false)).join('');
+
+    // ==================== 13. FAQ ACCORDION & MODALS ====================
+    const faqs = [
+      {
+        q: 'Where and when is CodeFest Parbhani 2026 happening?',
+        a: 'CODEFEST 2026 takes place in-person on Wednesday, 30 December 2026 (11:00 AM – 5:00 PM IST) in Parbhani, Maharashtra—easily accessible from Parbhani Junction Railway Station.'
+      },
+      {
+        q: 'I’m coming alone. Is that awkward?',
+        a: 'Not at all! Most students arrive solo and team up during our morning icebreaker and hands-on AI build sprints.'
+      },
+      {
+        q: 'Do I need to be an experienced developer?',
+        a: 'No! Whether you are a 1st-year BCA/BCS/B.Sc/Diploma student or an experienced coder, our step-by-step AI workshops guide you from basics to deploying live.'
+      },
+      {
+        q: 'How do I claim my free 1-year Namefi domain?',
+        a: 'Every verified attendee receives an exclusive Namefi coupon code during the afternoon Domain Launch session, redeemable on namefi.io for a complimentary 1-year custom domain.'
+      },
+      {
+        q: 'How does the Instagram Story Challenge work?',
+        a: 'Print and download your Reserved Railway Ticket in the Ticket Kiosk section above, post it on your Instagram Story tagging @codefest_parbhani, and you enter the draw for front-row VIP seating and live stage shoutouts!'
+      },
+      {
+        q: 'Do I need to bring a laptop?',
+        a: 'Bringing a laptop is strongly recommended so you can build and deploy your AI project hands-on. Smartphone-friendly AI workflows will also be demonstrated.'
+      },
+      {
+        q: 'Will every participant receive a certificate?',
+        a: 'Yes! Every checked-in participant receives an official CODEFEST PARBHANI 2026: Walk with AI certificate from The Asif Talks.'
+      },
+      {
+        q: 'How can my college or company sponsor CodeFest?',
+        a: 'Click "Become a sponsor" above or contact our team directly at +91 8788740090 / codefestparbhani@gmail.com for our partnership deck.'
+      }
+    ];
+
+    const faqAccordionGrid = document.getElementById('faqAccordionGrid');
+    if (faqAccordionGrid) {
+      faqAccordionGrid.innerHTML = faqs.map((item, index) => `
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+          <button type="button" data-faq-toggle="${index}"
+                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm text-navy hover:text-signal transition-colors">
+            <span>${item.q}</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" id="faq-icon-${index}"></i>
+          </button>
+          <div id="faq-body-${index}" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+
+      document.querySelectorAll('[data-faq-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playClickSound();
+          const idx = btn.dataset.faqToggle;
+          const body = document.getElementById(`faq-body-${idx}`);
+          const icon = document.getElementById(`faq-icon-${idx}`);
+          const isHidden = body.classList.toggle('hidden');
+          icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      });
+    }
+
+    const stationMapModal = document.getElementById('stationMapModal');
+    const passProgressModal = document.getElementById('passProgressModal');
+    const contactEnquiryModal = document.getElementById('contactEnquiryModal');
+    const storyChallengeModal = document.getElementById('storyChallengeModal');
+
+    function openModal(modal) { modal?.classList.remove('hidden'); }
+    function closeAllModals() {
+      [stationMapModal, passProgressModal, contactEnquiryModal, storyChallengeModal].forEach(m => m?.classList.add('hidden'));
+    }
+
+    document.getElementById('floatingMapBtn')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
+    document.getElementById('openStationModalBtn2')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
+    document.getElementById('openStationModalBtn3')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
+    document.getElementById('floatingPassBtn')?.addEventListener('click', () => {
+      playClickSound();
+      renderModalStampChecklist();
+      openModal(passProgressModal);
+    });
+
+    document.querySelectorAll('.open-contact-modal').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playClickSound();
+        const topic = btn.dataset.modalTopic || 'Connect with Our Crew';
+        document.getElementById('contactModalTitle').textContent = topic;
+        document.getElementById('modalWhatsAppLink').href = `https://wa.me/918788740090?text=${encodeURIComponent('Hi Team CodeFest Parbhani! Interested in: ' + topic)}`;
+        openModal(contactEnquiryModal);
+      });
+    });
+
+    document.querySelectorAll('.close-all-modals').forEach(btn => btn.addEventListener('click', closeAllModals));
+
+    function renderModalStampChecklist() {
+      const container = document.getElementById('modalStampChecklist');
+      if (!container) return;
+      container.innerHTML = platformsData.map(p => {
+        const done = collectedStamps.has(p.id);
+        return `
+          <div class="flex items-center justify-between px-4 py-2.5 rounded-xl border ${done ? 'bg-devgreen/10 border-devgreen/30 text-navy' : 'bg-mist border-slate-200 text-slate-500'}">
+            <span class="text-xs font-bold">Platform ${p.number}: ${p.title}</span>
+            <span class="font-mono text-xs font-extrabold ${done ? 'text-devgreen' : 'text-slate-400'}">${done ? '✓ STAMPED' : 'PENDING'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('notifyEmailForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      playStationChime();
+      const input = document.getElementById('notifyEmailInput');
+      const feedback = document.getElementById('notifyFeedbackMsg');
+      if (input.value.trim()) {
+        input.value = '';
+        feedback.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
