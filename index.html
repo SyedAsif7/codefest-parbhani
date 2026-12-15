@@ -1191,9 +1191,7 @@
           <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-md text-center flex flex-col justify-between hover:-translate-y-1 transition-transform">
             <div>
               <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-navy via-devblue to-signal p-1 mb-4 shadow-md">
-                <div class="w-full h-full rounded-full bg-navy text-white flex items-center justify-center font-display font-extrabold text-2xl">
-                  SA
-                </div>
+                <img src="/team/Syed Asif.jpg" alt="Syed Asif" class="w-full h-full rounded-full object-cover object-top" />
               </div>
               <h3 class="font-display font-extrabold text-lg text-navy">Syed Asif</h3>
               <p class="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -1491,9 +1489,7 @@
       <!-- Station Master / Organiser Card -->
       <div class="bg-navy text-white rounded-[2rem] p-6 sm:p-8 shadow-xl mb-14 flex flex-col sm:flex-row items-center gap-6 reveal">
         <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-signal via-amber-400 to-devblue p-1 shrink-0 shadow-lg">
-          <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center font-display font-extrabold text-3xl text-white">
-            SA
-          </div>
+          <img src="/team/Syed Asif.jpg" alt="Syed Asif" class="w-full h-full rounded-full object-cover object-top" />
         </div>
         <div class="text-center sm:text-left space-y-2 flex-1">
           <div class="font-mono text-xs font-bold text-signal uppercase tracking-widest">STATION MASTER &amp; ORGANISER</div>
@@ -2682,27 +2678,30 @@
 
     // ==================== 12. LANYARD ID CARDS FOR LEADS & VOLUNTEERS ====================
     const departmentLeads = [
-      { name: 'Arpita Mukund Jondhale', role: 'Media, Scripts & Content Lead', badgeId: 'CF26-L01', headerBg: 'bg-devblue', initials: 'AJ' },
-      { name: 'Supriya Satish Shahane', role: 'Outreach & Sponsorship Lead', badgeId: 'CF26-L02', headerBg: 'bg-devgreen', initials: 'SS' },
-      { name: 'Rajesh Dattatray Kumbhar', role: 'Registration & Outreach Lead', badgeId: 'CF26-L03', headerBg: 'bg-signal', initials: 'RK' },
-      { name: 'Sanjivani Jaiprakash Jadhav', role: 'Digital Reach & Tech Lead', badgeId: 'CF26-L04', headerBg: 'bg-devamber', initials: 'SJ' }
+      { name: 'Arpita Mukund Jondhale', role: 'Media, Scripts & Content Lead', badgeId: 'CF26-L01', headerBg: 'bg-devblue', initials: 'AJ', image: '/team/Arpita Jondhale.png' },
+      { name: 'Supriya Satish Shahane', role: 'Outreach & Sponsorship Lead', badgeId: 'CF26-L02', headerBg: 'bg-devgreen', initials: 'SS', image: '/team/Supriya Shahane.jpg' },
+      { name: 'Rajesh Dattatray Kumbhar', role: 'Registration & Outreach Lead', badgeId: 'CF26-L03', headerBg: 'bg-signal', initials: 'RK', image: '/team/Rajesh Kumbhar.jpg' },
+      { name: 'Sanjivani Jaiprakash Jadhav', role: 'Digital Reach & Tech Lead', badgeId: 'CF26-L04', headerBg: 'bg-devamber', initials: 'SJ', image: '/team/Sanjivani Jadhav.png' }
     ];
 
     const coreVolunteers = [
-      { name: 'Sandip Balasaheb Ayewar', role: 'Core Crew', id: 'CF26-005', color: 'bg-devblue', initials: 'SA' },
-      { name: 'Vaishnavi Ganesh Udawant', role: 'Media & Content', id: 'CF26-006', color: 'bg-signal', initials: 'VU' },
-      { name: 'Radhika Deshmukh', role: 'Design & Promo', id: 'CF26-007', color: 'bg-devgreen', initials: 'RD' },
-      { name: 'Samruddhi Chandajkar', role: 'Tech & Codelabs', id: 'CF26-008', color: 'bg-devamber', initials: 'SC' },
-      { name: 'Siddi Yaseen Hussain', role: 'Campus Outreach', id: 'CF26-009', color: 'bg-devblue', initials: 'SH' },
-      { name: 'Sayyed Rehan Hashmi', role: 'Sponsorships', id: 'CF26-010', color: 'bg-signal', initials: 'RH' },
-      { name: 'Tanmay Ilag', role: 'Stage & Operations', id: 'CF26-011', color: 'bg-devgreen', initials: 'TI' },
-      { name: 'Gausiya Fatema', role: 'Tech & Helpdesk', id: 'CF26-012', color: 'bg-devamber', initials: 'GF' },
-      { name: 'Shaikh Fayyaz Ali', role: 'Outreach Crew', id: 'CF26-013', color: 'bg-devblue', initials: 'FA' },
-      { name: 'Rohini Arjun Suryawanshi', role: 'Registration Desk', id: 'CF26-014', color: 'bg-signal', initials: 'RS' },
-      { name: 'Sarvadnya Kshirsagar', role: 'Campus Promo', id: 'CF26-015', color: 'bg-devgreen', initials: 'SK' }
+      { name: 'Sandip Balasaheb Ayewar', role: 'Core Crew', id: 'CF26-005', color: 'bg-devblue', initials: 'SA', image: '/team/Sandip Ayewar.jpeg' },
+      { name: 'Vaishnavi Ganesh Udawant', role: 'Media & Content', id: 'CF26-006', color: 'bg-signal', initials: 'VU', image: '/team/VAISHNAVI UDAVANT.png' },
+      { name: 'Radhika Deshmukh', role: 'Design & Promo', id: 'CF26-007', color: 'bg-devgreen', initials: 'RD', image: '/team/Radhika Deshmukh.png' },
+      { name: 'Samruddhi Chandajkar', role: 'Tech & Codelabs', id: 'CF26-008', color: 'bg-devamber', initials: 'SC', image: '/team/Samruddhi Chandajkar.jpg' },
+      { name: 'Siddi Yaseen Hussain', role: 'Campus Outreach', id: 'CF26-009', color: 'bg-devblue', initials: 'SH', image: '/team/Yaseen Hussain.png' },
+      { name: 'Sayyed Rehan Hashmi', role: 'Sponsorships', id: 'CF26-010', color: 'bg-signal', initials: 'RH', image: '/team/Rehan Hashmi.jpg' },
+      { name: 'Tanmay Ilag', role: 'Stage & Operations', id: 'CF26-011', color: 'bg-devgreen', initials: 'TI', image: '/team/Tanmay Ilag.png' },
+      { name: 'Gausiya Fatema', role: 'Tech & Helpdesk', id: 'CF26-012', color: 'bg-devamber', initials: 'GF', image: '' },
+      { name: 'Shaikh Fayyaz Ali', role: 'Outreach Crew', id: 'CF26-013', color: 'bg-devblue', initials: 'FA', image: '' },
+      { name: 'Rohini Arjun Suryawanshi', role: 'Registration Desk', id: 'CF26-014', color: 'bg-signal', initials: 'RS', image: '/team/Rohini Suryawanshi.jpg' },
+      { name: 'Sarvadnya Kshirsagar', role: 'Campus Promo', id: 'CF26-015', color: 'bg-devgreen', initials: 'SK', image: '/team/Sarvadnya Kshirsagar.jpg' }
     ];
 
     function buildLanyardCardHTML(person, isLead = false) {
+      const avatarHTML = person.image
+        ? `<img src="${person.image}" alt="${person.name}" class="w-full h-full object-cover object-top" loading="lazy" />`
+        : `<span>${person.initials}</span>`;
       return `
         <div class="relative pt-3 group">
           <div class="w-4 h-5 bg-slate-300 rounded-t-md mx-auto -mb-1 border border-slate-400"></div>
@@ -2713,8 +2712,8 @@
             </div>
             <div class="w-12 h-2 bg-mist border border-slate-200 rounded-full mx-auto mt-3"></div>
             <div class="p-5 text-center space-y-3">
-              <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full bg-navy text-white flex items-center justify-center font-display font-extrabold text-xl shadow-inner border-4 border-mist">
-                ${person.initials}
+              <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full overflow-hidden bg-navy text-white flex items-center justify-center font-display font-extrabold text-xl shadow-inner border-4 border-mist">
+                ${avatarHTML}
               </div>
               <div>
                 <h4 class="font-display font-bold text-sm sm:text-base text-navy leading-snug">${person.name}</h4>
