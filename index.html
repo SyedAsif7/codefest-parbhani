@@ -3058,33 +3058,60 @@
       ctx.arc(cx, cy, 80, 0, Math.PI * 2);
       ctx.fill();
 
-      // Circular Stamp on right
+      // Circular Stamp on right with curved arc text
+      const drawCurvedText = (text, radius, startAngle, isBottom = false) => {
+        ctx.save();
+        ctx.font = 'bold 10px monospace';
+        ctx.fillStyle = '#EF4444';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const totalAngle = text.length * 0.14;
+        for (let i = 0; i < text.length; i++) {
+          const angle = isBottom
+            ? startAngle - (i - (text.length - 1) / 2) * 0.14
+            : startAngle + (i - (text.length - 1) / 2) * 0.14;
+          ctx.save();
+          ctx.rotate(angle);
+          ctx.translate(0, isBottom ? radius : -radius);
+          if (isBottom) ctx.rotate(Math.PI);
+          ctx.fillText(text[i], 0, 0);
+          ctx.restore();
+        }
+        ctx.restore();
+      };
+
       ctx.save();
       ctx.translate(780, 320);
-      ctx.rotate(-0.2);
+      ctx.rotate(-0.18);
       ctx.strokeStyle = '#EF4444';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.arc(0, 0, 72, 0, Math.PI * 2);
+      ctx.arc(0, 0, 74, 0, Math.PI * 2);
       ctx.stroke();
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(0, 0, 64, 0, Math.PI * 2);
+      ctx.arc(0, 0, 66, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(0, 0, 40, 0, Math.PI * 2);
+      ctx.arc(0, 0, 42, 0, Math.PI * 2);
       ctx.stroke();
+
+      drawCurvedText('CODEFEST PARBHANI', 54, 0, false);
+      drawCurvedText('OFFICIAL ATTENDEE', 54, Math.PI, true);
+
       ctx.fillStyle = '#EF4444';
-      ctx.font = 'bold 10px monospace';
+      ctx.font = '12px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('CODEFEST PARBHANI', 0, -48);
-      ctx.fillText('OFFICIAL ATTENDEE', 0, 56);
+      ctx.textBaseline = 'middle';
+      ctx.fillText('★', -54, 0);
+      ctx.fillText('★', 54, 0);
       ctx.font = '800 13px sans-serif';
-      ctx.fillText('ATTENDEE', 0, -2);
+      ctx.fillText('ATTENDEE', 0, -6);
       ctx.font = 'bold 12px monospace';
-      ctx.fillText('2026', 0, 16);
+      ctx.fillText('2026', 0, 12);
       ctx.restore();
       ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
 
       // 4-color bottom bar
       ringColors.forEach((c, i) => {
@@ -3103,7 +3130,9 @@
         const logo = new Image();
         logo.crossOrigin = 'anonymous';
         logo.onload = () => {
-          ctx.drawImage(logo, 48, 36, 175, 42);
+          const targetH = 38;
+          const targetW = (logo.naturalWidth / logo.naturalHeight) * targetH;
+          ctx.drawImage(logo, 48, 36, targetW, targetH);
           finishCardDownload();
         };
         logo.onerror = () => {
