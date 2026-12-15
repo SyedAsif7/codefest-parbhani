@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion, use
 import confetti from 'canvas-confetti';
 import {
   Train,
-  MapPin,
   Ticket,
   Menu,
   X,
@@ -12,7 +11,6 @@ import {
   Users,
   Layers,
   Clock,
-  Sparkles,
   Check,
   ChevronDown,
   Globe,
