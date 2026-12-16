@@ -3115,7 +3115,6 @@
           ctx.save();
           ctx.rotate(angle);
           ctx.translate(0, isBottom ? radius : -radius);
-          if (isBottom) ctx.rotate(Math.PI);
           ctx.fillText(text[i], 0, 0);
           ctx.restore();
         }
