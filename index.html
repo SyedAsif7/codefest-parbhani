@@ -3039,75 +3039,75 @@
     document.getElementById('downloadAttendeeCardBtn')?.addEventListener('click', () => {
       playStationChime();
       const canvas = document.createElement('canvas');
-      canvas.width = 960;
-      canvas.height = 540;
+      canvas.width = 1080;
+      canvas.height = 1350;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, 960, 540);
+      ctx.fillRect(0, 0, 1080, 1350);
 
       // Header right
       ctx.fillStyle = '#0B192C';
-      ctx.font = 'bold 14px monospace';
+      ctx.font = 'bold 20px monospace';
       ctx.textAlign = 'right';
-      ctx.fillText('ATTENDEE PASS', 912, 54);
+      ctx.fillText('ATTENDEE PASS', 1000, 82);
       ctx.fillStyle = '#64748B';
-      ctx.font = '14px sans-serif';
-      ctx.fillText('CodeFest Parbhani 2026', 912, 74);
+      ctx.font = '18px sans-serif';
+      ctx.fillText('CodeFest Parbhani 2026', 1000, 110);
       ctx.textAlign = 'left';
 
       ctx.strokeStyle = '#E2E8F0';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(48, 102);
-      ctx.lineTo(912, 102);
+      ctx.moveTo(80, 150);
+      ctx.lineTo(1000, 150);
       ctx.stroke();
 
-      // Name & Station
-      const name = attendeeNameInput?.value.trim() || 'Your Name';
-      const role = attendeeRoleInput?.value.trim() || 'Attendee 2026';
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = 'bold 13px monospace';
-      ctx.fillText('NAME', 295, 215);
-      ctx.fillStyle = '#0B192C';
-      ctx.font = '800 40px sans-serif';
-      ctx.fillText(name, 295, 263);
-
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = 'bold 13px monospace';
-      ctx.fillText('STATION', 295, 335);
-      ctx.fillStyle = '#0B192C';
-      ctx.font = 'bold 24px sans-serif';
-      ctx.fillText('Parbhani Tech Junction', 295, 370);
-      ctx.fillStyle = '#64748B';
-      ctx.font = '18px sans-serif';
-      ctx.fillText(role, 295, 400);
-
-      // 4-color ring around avatar
-      const cx = 160;
-      const cy = 300;
+      // 4-color ring around centered avatar
+      const cx = 540;
+      const cy = 410;
       const ringColors = ['#1A73E8', '#EF4444', '#F59E0B', '#16A34A'];
       ringColors.forEach((c, i) => {
         ctx.beginPath();
-        ctx.arc(cx, cy, 88, (i * Math.PI) / 2 - Math.PI / 2, ((i + 1) * Math.PI) / 2 - Math.PI / 2);
+        ctx.arc(cx, cy, 165, (i * Math.PI) / 2 - Math.PI / 2, ((i + 1) * Math.PI) / 2 - Math.PI / 2);
         ctx.strokeStyle = c;
-        ctx.lineWidth = 10;
+        ctx.lineWidth = 16;
         ctx.stroke();
       });
 
       // Avatar circle
       ctx.fillStyle = '#DCE8FC';
       ctx.beginPath();
-      ctx.arc(cx, cy, 80, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 150, 0, Math.PI * 2);
       ctx.fill();
 
-      // Circular Stamp on right with curved arc text
+      // Name & Station centered
+      const name = attendeeNameInput?.value.trim() || 'Your Name';
+      const role = attendeeRoleInput?.value.trim() || 'Attendee 2026';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('NAME', cx, 660);
+      ctx.fillStyle = '#0B192C';
+      ctx.font = '800 58px sans-serif';
+      ctx.fillText(name, cx, 725);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('STATION', cx, 820);
+      ctx.fillStyle = '#0B192C';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.fillText('Parbhani Tech Junction', cx, 868);
+      ctx.fillStyle = '#64748B';
+      ctx.font = '24px sans-serif';
+      ctx.fillText(role, cx, 908);
+
+      // Circular Stamp with curved arc text
       const drawCurvedText = (text, radius, startAngle, isBottom = false) => {
         ctx.save();
-        ctx.font = 'bold 10px monospace';
+        ctx.font = 'bold 13px monospace';
         ctx.fillStyle = '#EF4444';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        const totalAngle = text.length * 0.14;
         for (let i = 0; i < text.length; i++) {
           const angle = isBottom
             ? startAngle - (i - (text.length - 1) / 2) * 0.14
@@ -3123,34 +3123,34 @@
       };
 
       ctx.save();
-      ctx.translate(780, 320);
-      ctx.rotate(-0.18);
+      ctx.translate(540, 1110);
+      ctx.rotate(-0.14);
       ctx.strokeStyle = '#EF4444';
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(0, 0, 74, 0, Math.PI * 2);
+      ctx.arc(0, 0, 96, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(0, 0, 66, 0, Math.PI * 2);
+      ctx.arc(0, 0, 86, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(0, 0, 42, 0, Math.PI * 2);
+      ctx.arc(0, 0, 54, 0, Math.PI * 2);
       ctx.stroke();
 
-      drawCurvedText('CODEFEST PARBHANI', 54, 0, false);
-      drawCurvedText('OFFICIAL ATTENDEE', 54, Math.PI, true);
+      drawCurvedText('CODEFEST PARBHANI', 70, 0, false);
+      drawCurvedText('OFFICIAL ATTENDEE', 70, Math.PI, true);
 
       ctx.fillStyle = '#EF4444';
-      ctx.font = '12px sans-serif';
+      ctx.font = '16px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('★', -54, 0);
-      ctx.fillText('★', 54, 0);
-      ctx.font = '800 13px sans-serif';
-      ctx.fillText('ATTENDEE', 0, -6);
-      ctx.font = 'bold 12px monospace';
-      ctx.fillText('2026', 0, 12);
+      ctx.fillText('★', -70, 0);
+      ctx.fillText('★', 70, 0);
+      ctx.font = '800 18px sans-serif';
+      ctx.fillText('ATTENDEE', 0, -8);
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText('2026', 0, 16);
       ctx.restore();
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
@@ -3158,7 +3158,7 @@
       // 4-color bottom bar
       ringColors.forEach((c, i) => {
         ctx.fillStyle = c;
-        ctx.fillRect(i * 240, 522, 240, 18);
+        ctx.fillRect(i * 270, 1326, 270, 24);
       });
 
       const finishCardDownload = () => {
@@ -3172,15 +3172,15 @@
         const logo = new Image();
         logo.crossOrigin = 'anonymous';
         logo.onload = () => {
-          const targetH = 38;
+          const targetH = 52;
           const targetW = (logo.naturalWidth / logo.naturalHeight) * targetH;
-          ctx.drawImage(logo, 48, 36, targetW, targetH);
+          ctx.drawImage(logo, 80, 56, targetW, targetH);
           finishCardDownload();
         };
         logo.onerror = () => {
           ctx.fillStyle = '#0B192C';
-          ctx.font = '800 22px sans-serif';
-          ctx.fillText('CODEFEST PARBHANI', 48, 66);
+          ctx.font = '800 28px sans-serif';
+          ctx.fillText('CODEFEST PARBHANI', 80, 95);
           finishCardDownload();
         };
         logo.src = '/codefest-logo.png';
@@ -3191,9 +3191,9 @@
         photo.onload = () => {
           ctx.save();
           ctx.beginPath();
-          ctx.arc(cx, cy, 80, 0, Math.PI * 2);
+          ctx.arc(cx, cy, 150, 0, Math.PI * 2);
           ctx.clip();
-          ctx.drawImage(photo, cx - 80, cy - 80, 160, 160);
+          ctx.drawImage(photo, cx - 150, cy - 150, 300, 300);
           ctx.restore();
           drawLogoAndFinish();
         };
@@ -3202,9 +3202,9 @@
       } else {
         const initials = name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'YN';
         ctx.fillStyle = '#0B192C';
-        ctx.font = '800 44px sans-serif';
+        ctx.font = '800 84px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(initials, cx, cy + 15);
+        ctx.fillText(initials, cx, cy + 28);
         ctx.textAlign = 'left';
         drawLogoAndFinish();
       }
