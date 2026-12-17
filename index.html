@@ -2012,7 +2012,7 @@
 
   <!-- ==================== JAVASCRIPT: WEB AUDIO SYNTHESIZER, CONFETTI & INTERACTIVITY ==================== -->
   <script>
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
 
     // ==================== 1. PURE WEB AUDIO API RAILWAY SOUND SYNTHESIZER ====================
     let audioEnabled = false;
@@ -3058,7 +3058,7 @@
           </div>
         </div>
       `).join('');
-      if (typeof lucide !== 'undefined') lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
 
       document.querySelectorAll('[data-faq-toggle]').forEach(btn => {
         btn.addEventListener('click', () => {
