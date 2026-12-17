@@ -53,7 +53,7 @@ export const EVENT_CONFIG = {
     trainNo: '2026',
     trainName: 'CodeFest AI Express',
     organisers: 'CodeFest Parbhani Crew',
-    registrationUrl: 'https://konfhub.com/codefest',
+    registrationUrl: 'https://konfhub.com/codefest-parbhani',
     whatsappUrl: 'https://wa.me/918788740090',
     instagramHandle: '@codefest_parbhani',
     instagramUrl: 'https://instagram.com/codefest_parbhani',
