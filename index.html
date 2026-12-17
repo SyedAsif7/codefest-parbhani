@@ -54,14 +54,14 @@
 
       <!-- Desktop Navigation Links -->
       <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
-        <a href="#home" class="hover:text-navy transition-colors py-1 border-b-2 border-signal text-navy">Home</a>
-        <a href="#platforms" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Platforms</a>
-        <a href="#checkin" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Ticket Kiosk</a>
-        <a href="#speakers" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Speakers</a>
-        <a href="#timetable" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Timetable</a>
-        <a href="#partners" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Partners</a>
-        <a href="#crew" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Crew</a>
-        <a href="#faq" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">FAQ</a>
+        <a href="#home" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-signal text-navy">Home</a>
+        <a href="#platforms" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Platforms</a>
+        <a href="#checkin" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Ticket Kiosk</a>
+        <a href="#speakers" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Speakers</a>
+        <a href="#timetable" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Timetable</a>
+        <a href="#partners" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Partners</a>
+        <a href="#crew" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Crew</a>
+        <a href="#faq" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">FAQ</a>
       </nav>
 
       <!-- Right Controls: Station Audio Synthesizer Toggle + Get Ticket CTA -->
@@ -1666,7 +1666,14 @@
 
       <div class="flex flex-wrap items-center justify-between gap-4 text-[11px] text-slate-500">
         <div>© 2026 CodeFest Parbhani · Parbhani Tech Junction · Walk with AI</div>
-        <div>Domain Partner: Namefi · Parbhani, Maharashtra</div>
+        <div class="flex items-center gap-4">
+          <span>Domain Partner: Namefi · Parbhani, Maharashtra</span>
+          <button type="button" id="backToTopBtn"
+                  class="inline-flex items-center gap-1 rounded-full border border-slate-700 px-3 py-1 text-[11px] font-semibold text-slate-300 hover:border-white hover:text-white transition-colors">
+            <span>Back to top</span>
+            <span>↑</span>
+          </button>
+        </div>
       </div>
     </div>
   </footer>
@@ -1959,16 +1966,55 @@
     updateEventCountdown();
     setInterval(updateEventCountdown, 1000);
 
-    // ==================== 4. SCROLL-LINKED BULLET TRAIN & MAGNETIC BUTTONS ====================
+    // ==================== 4. SCROLL-LINKED BULLET TRAIN, SCROLLSPY & MAGNETIC BUTTONS ====================
     const scrollTrackFill = document.getElementById('scrollTrackFill');
     const scrollTrainIcon = document.getElementById('scrollTrainIcon');
-    window.addEventListener('scroll', () => {
+    const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav-link'));
+    const mobileNavLinks = Array.from(document.querySelectorAll('.mobile-nav-link'));
+    const spyIds = ['home', 'platforms', 'checkin', 'timetable', 'speakers', 'partners', 'crew', 'faq'];
+
+    function updateScrollspy() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       if (scrollTrackFill) scrollTrackFill.style.width = `${pct}%`;
       if (scrollTrainIcon) scrollTrainIcon.style.left = `${Math.max(4, Math.min(96, pct))}%`;
-    }, { passive: true });
+
+      const probeY = scrollTop + 160;
+      let activeId = 'home';
+      const positioned = spyIds
+        .map(id => {
+          const el = document.getElementById(id);
+          return el ? { id, top: el.getBoundingClientRect().top + scrollTop } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.top - b.top);
+
+      for (const item of positioned) {
+        if (probeY >= item.top) activeId = item.id;
+      }
+
+      desktopNavLinks.forEach(link => {
+        const isCurrent = link.getAttribute('href') === `#${activeId}`;
+        link.classList.toggle('border-signal', isCurrent);
+        link.classList.toggle('text-navy', isCurrent);
+        link.classList.toggle('border-transparent', !isCurrent);
+      });
+
+      mobileNavLinks.forEach(link => {
+        const isCurrent = link.getAttribute('href') === `#${activeId}`;
+        link.classList.toggle('bg-signal/10', isCurrent);
+        link.classList.toggle('text-signal', isCurrent);
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollspy, { passive: true });
+    updateScrollspy();
+
+    document.getElementById('backToTopBtn')?.addEventListener('click', () => {
+      playClickSound();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     // Magnetic Button Hover Effect
     document.querySelectorAll('.magnetic-btn').forEach(btn => {
@@ -2791,13 +2837,17 @@
     if (faqAccordionGrid) {
       faqAccordionGrid.innerHTML = faqs.map((item, index) => `
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-          <button type="button" data-faq-toggle="${index}"
+          <button type="button" data-faq-toggle="${index}" aria-expanded="false"
                   class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm text-navy hover:text-signal transition-colors">
             <span>${item.q}</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" id="faq-icon-${index}"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-300" id="faq-icon-${index}"></i>
           </button>
-          <div id="faq-body-${index}" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-            ${item.a}
+          <div id="faq-body-${index}" class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out">
+            <div class="overflow-hidden">
+              <div class="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                ${item.a}
+              </div>
+            </div>
           </div>
         </div>
       `).join('');
@@ -2809,8 +2859,13 @@
           const idx = btn.dataset.faqToggle;
           const body = document.getElementById(`faq-body-${idx}`);
           const icon = document.getElementById(`faq-icon-${idx}`);
-          const isHidden = body.classList.toggle('hidden');
-          icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+          const isOpen = body.classList.contains('grid-rows-[1fr]');
+          body.classList.toggle('grid-rows-[1fr]', !isOpen);
+          body.classList.toggle('opacity-100', !isOpen);
+          body.classList.toggle('grid-rows-[0fr]', isOpen);
+          body.classList.toggle('opacity-0', isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
         });
       });
     }
