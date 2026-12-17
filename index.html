@@ -44,41 +44,6 @@
         },
       },
     };
-    // ==================== 15. UNIFIED KIOSK TAB SWITCHER & NAME SYNC ====================
-    const tabTicketBtn = document.getElementById('tabTicketBtn');
-    const tabCardBtn = document.getElementById('tabCardBtn');
-    const ticketTabPanel = document.getElementById('ticketTabPanel');
-    const cardTabPanel = document.getElementById('cardTabPanel');
-
-    tabTicketBtn?.addEventListener('click', () => {
-      playClickSound();
-      ticketTabPanel?.classList.remove('hidden');
-      cardTabPanel?.classList.add('hidden');
-      tabTicketBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all';
-      tabCardBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
-    });
-
-    tabCardBtn?.addEventListener('click', () => {
-      playClickSound();
-      cardTabPanel?.classList.remove('hidden');
-      ticketTabPanel?.classList.add('hidden');
-      tabCardBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all';
-      tabTicketBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
-    });
-
-    passengerNameInput?.addEventListener('input', (e) => {
-      if (attendeeNameInput && attendeeNameInput.value !== e.target.value) {
-        attendeeNameInput.value = e.target.value;
-        updateAttendeeCard();
-      }
-    });
-    attendeeNameInput?.addEventListener('input', (e) => {
-      if (passengerNameInput && passengerNameInput.value !== e.target.value) {
-        passengerNameInput.value = e.target.value;
-        ticketState.name = e.target.value;
-        updateTicketPreview();
-      }
-    });
   </script>
   <style>
     /* Base Editorial Typography & Smooth Scroll */
