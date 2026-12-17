@@ -44,6 +44,41 @@
         },
       },
     };
+    // ==================== 15. UNIFIED KIOSK TAB SWITCHER & NAME SYNC ====================
+    const tabTicketBtn = document.getElementById('tabTicketBtn');
+    const tabCardBtn = document.getElementById('tabCardBtn');
+    const ticketTabPanel = document.getElementById('ticketTabPanel');
+    const cardTabPanel = document.getElementById('cardTabPanel');
+
+    tabTicketBtn?.addEventListener('click', () => {
+      playClickSound();
+      ticketTabPanel?.classList.remove('hidden');
+      cardTabPanel?.classList.add('hidden');
+      tabTicketBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all';
+      tabCardBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
+    });
+
+    tabCardBtn?.addEventListener('click', () => {
+      playClickSound();
+      cardTabPanel?.classList.remove('hidden');
+      ticketTabPanel?.classList.add('hidden');
+      tabCardBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all';
+      tabTicketBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
+    });
+
+    passengerNameInput?.addEventListener('input', (e) => {
+      if (attendeeNameInput && attendeeNameInput.value !== e.target.value) {
+        attendeeNameInput.value = e.target.value;
+        updateAttendeeCard();
+      }
+    });
+    attendeeNameInput?.addEventListener('input', (e) => {
+      if (passengerNameInput && passengerNameInput.value !== e.target.value) {
+        passengerNameInput.value = e.target.value;
+        ticketState.name = e.target.value;
+        updateTicketPreview();
+      }
+    });
   </script>
   <style>
     /* Base Editorial Typography & Smooth Scroll */
@@ -705,11 +740,21 @@
           SELF TICKETING KIOSK
         </span>
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
-          Print your Reserved Railway Ticket.
+          Print your Ticket &amp; Attendee Card.
         </h2>
         <p class="text-slate-600 text-base sm:text-lg">
-          Type your name, pick your platform and coach class, and download a CodeFest Parbhani 2026 souvenir pass for <strong class="text-navy">30 December 2026</strong>.
+          Type your name once, switch between your <strong>Reserved Railway Ticket</strong> and <strong>1080×1350 Attendee Card</strong>, and download both for <strong class="text-navy">30 December 2026</strong>.
         </p>
+      </div>
+
+      <!-- Unified 2-Tab Switcher -->
+      <div class="inline-flex p-1.5 rounded-full bg-mist border border-slate-200 mb-8">
+        <button type="button" id="tabTicketBtn" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all">
+          🎫 Railway Ticket
+        </button>
+        <button type="button" id="tabCardBtn" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all">
+          🪪 Attendee Card
+        </button>
       </div>
 
       <!-- Downloadable Ticket Instagram Story Challenge Banner -->
@@ -734,7 +779,7 @@
         </button>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-center">
+      <div id="ticketTabPanel" class="grid lg:grid-cols-12 gap-8 items-center">
         <!-- Left Kiosk Controls Card -->
         <div class="lg:col-span-5 bg-white rounded-[2rem] p-6 sm:p-7 border-2 border-navy shadow-xl space-y-5">
           <div class="flex items-center justify-between font-mono text-xs font-bold border-b border-slate-100 pb-3">
@@ -912,20 +957,8 @@
     </div>
   </section>
 
-  <!-- ==================== CODEFEST ATTENDEE CARD GENERATOR ==================== -->
-  <section id="attendee-card" class="py-10 sm:py-24 bg-[#FAF9F6] border-t border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl space-y-3 mb-10 reveal">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-devblue">ATTENDEE BADGE</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
-          Get your CodeFest attendee card.
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
-          Create a shareable CodeFest Parbhani 2026 attendee card with our official station stamp on it.
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
+  <!-- ==================== ATTENDEE CARD TAB PANEL (MERGED) ==================== -->
+      <div id="cardTabPanel" class="hidden grid lg:grid-cols-12 gap-10 items-center">
         <!-- Left Controls -->
         <div class="lg:col-span-5 space-y-6">
           <div class="space-y-4">
@@ -1028,7 +1061,6 @@
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- ==================== THE STATION MAP & DEPARTURE INDICATOR FILTER ==================== -->
@@ -3323,6 +3355,41 @@
         ctx.fillText(initials, cx, cy + 28);
         ctx.textAlign = 'left';
         drawLogoAndFinish();
+      }
+    });
+    // ==================== 15. UNIFIED KIOSK TAB SWITCHER & NAME SYNC ====================
+    const tabTicketBtn = document.getElementById('tabTicketBtn');
+    const tabCardBtn = document.getElementById('tabCardBtn');
+    const ticketTabPanel = document.getElementById('ticketTabPanel');
+    const cardTabPanel = document.getElementById('cardTabPanel');
+
+    tabTicketBtn?.addEventListener('click', () => {
+      playClickSound();
+      ticketTabPanel?.classList.remove('hidden');
+      cardTabPanel?.classList.add('hidden');
+      tabTicketBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all';
+      tabCardBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
+    });
+
+    tabCardBtn?.addEventListener('click', () => {
+      playClickSound();
+      cardTabPanel?.classList.remove('hidden');
+      ticketTabPanel?.classList.add('hidden');
+      tabCardBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all';
+      tabTicketBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
+    });
+
+    passengerNameInput?.addEventListener('input', (e) => {
+      if (attendeeNameInput && attendeeNameInput.value !== e.target.value) {
+        attendeeNameInput.value = e.target.value;
+        updateAttendeeCard();
+      }
+    });
+    attendeeNameInput?.addEventListener('input', (e) => {
+      if (passengerNameInput && passengerNameInput.value !== e.target.value) {
+        passengerNameInput.value = e.target.value;
+        ticketState.name = e.target.value;
+        updateTicketPreview();
       }
     });
   </script>
