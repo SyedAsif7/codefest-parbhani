@@ -2604,6 +2604,9 @@
       const platColor = platColors[ticketState.platform] || '#1A73E8';
 
       ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 1000, 460, 24);
+      ctx.clip();
       ctx.fillRect(0, 0, 1000, 460);
 
       // Top Header (Left Navy + Right Platform-Colored Stub Header)
@@ -2683,7 +2686,7 @@
       ctx.fillText('SOUVENIR · NOT VALID FOR TRAVEL', 660, 415);
       ctx.textAlign = 'left';
 
-      // Dashed Perforation
+      // Dashed Perforation + Semicircle Notches
       ctx.strokeStyle = isVip ? '#334155' : '#CBD5E1';
       ctx.lineWidth = 2.5;
       ctx.setLineDash([8, 8]);
@@ -2692,6 +2695,12 @@
       ctx.lineTo(695, 460);
       ctx.stroke();
       ctx.setLineDash([]);
+
+      ctx.fillStyle = isVip ? '#07111E' : '#F3F6FA';
+      ctx.beginPath();
+      ctx.arc(695, 72, 12, 0, Math.PI * 2);
+      ctx.arc(695, 460, 14, 0, Math.PI * 2);
+      ctx.fill();
 
       // Right Stub
       ctx.fillStyle = sub;
