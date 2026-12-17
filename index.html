@@ -19,187 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS (Compiled via Vite) -->
+  <link rel="stylesheet" href="/src/index.css" />
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sans: ['"Inter"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            navy: '#0B192C',
-            signal: '#FF5A1F',
-            mist: '#F3F6FA',
-            devblue: '#1A73E8',
-            devgreen: '#16A34A',
-            devamber: '#F59E0B',
-            devred: '#EF4444',
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    /* Base Editorial Typography & Smooth Scroll */
-    html, body {
-      font-family: 'Inter', sans-serif;
-      color: #0B192C;
-      background-color: #FFFFFF;
-      overflow-x: hidden;
-      max-width: 100%;
-    }
-    h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.03em;
-    }
-
-    /* Infinite Luggage & Parcel Conveyor Belt */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-conveyor {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 30s linear infinite;
-    }
-    .animate-conveyor:hover {
-      animation-play-state: paused;
-    }
-
-    /* Hero Parallax Clouds, Signal Blink & High-Speed Train Motion */
-    @keyframes floatCloud {
-      0%, 100% { transform: translateX(0px) translateY(0px); }
-      50% { transform: translateX(14px) translateY(-5px); }
-    }
-    @keyframes pulseSignal {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.25); }
-    }
-    @keyframes trainHover {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(10px); }
-    }
-    @keyframes energyPulse {
-      0% { stroke-dashoffset: 120; }
-      100% { stroke-dashoffset: 0; }
-    }
-    @keyframes passingScenery {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-200px); }
-    }
-    .animate-cloud-1 { animation: floatCloud 6s ease-in-out infinite; }
-    .animate-cloud-2 { animation: floatCloud 8s ease-in-out infinite reverse; }
-    .animate-signal { animation: pulseSignal 1.6s ease-in-out infinite; }
-    .animate-train-hero { animation: trainHover 4.8s ease-in-out infinite; }
-    .animate-catenary {
-      stroke-dasharray: 14 10;
-      animation: energyPulse 1.8s linear infinite;
-    }
-    .animate-window-landscape {
-      animation: passingScenery 4s linear infinite;
-    }
-
-    /* Scroll-Triggered Stagger Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Split-Flap Mechanical Card Styling */
-    .split-flap {
-      position: relative;
-      background: linear-gradient(180deg, #1E293B 0%, #0F172A 49%, #020617 51%, #1E293B 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.35);
-    }
-    .split-flap::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 1px;
-      background: rgba(0, 0, 0, 0.75);
-    }
-
-    /* Ticket Perforation Cutouts */
-    .ticket-notch-left, .ticket-notch-right {
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      border-radius: 9999px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 10;
-    }
-    .ticket-notch-left { left: -13px; }
-    .ticket-notch-right { right: -13px; }
-
-    /* 3D Holographic Ticket Card */
-    .ticket-3d-wrapper { perspective: 1200px; }
-    .ticket-3d-card {
-      position: relative;
-      transition: transform 0.2s ease-out, box-shadow 0.3s ease, background-color 0.3s ease;
-      transform-style: preserve-3d;
-    }
-    .ticket-holo-sheen {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      z-index: 20;
-    }
-    .ticket-3d-card:hover .ticket-holo-sheen {
-      opacity: 1;
-    }
-
-    /* Flying Spark Particle for Stamp Collection */
-    @keyframes flyToCorner {
-      0% { transform: translate(0, 0) scale(1); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
-    }
-    .flying-spark {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      animation: flyToCorner 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Railway Track Divider */
-    .railway-divider {
-      background-image: repeating-linear-gradient(
-        90deg,
-        #CBD5E1 0px,
-        #CBD5E1 10px,
-        transparent 10px,
-        transparent 20px
-      );
-      height: 3px;
-    }
-
-    /* Magnetic Button Smoothness */
-    .magnetic-btn {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #F3F6FA; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
-  </style>
 </head>
 <body class="antialiased selection:bg-signal selection:text-white">
 
@@ -1688,7 +1511,7 @@
         </div>
 
         <div class="grid md:grid-cols-3 gap-3 sm:gap-6">
-          <a href="https://wa.me/918788740090?text=Hi%20Team%20CodeFest!%20I%20want%20to%20join%20the%20CodeFest%20Parbhani%202026%20community." target="_blank" rel="noopener noreferrer"
+          <a href="https://wa.me/918788740090?text=Hi%20Team%20CodeFest.%20I%20want%20to%20join%20the%20CodeFest%20Parbhani%202026%20community." target="_blank" rel="noopener noreferrer"
              class="group bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
             <div class="flex items-center justify-between mb-4 sm:mb-6">
               <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-navy text-white flex items-center justify-center">
@@ -2192,21 +2015,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // ==================== 6. LIVE NAMEFI DOMAIN AVAILABILITY CHECKER ====================
-    document.getElementById('domainCheckerForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      playClickSound();
-      const raw = document.getElementById('domainNameInput').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || 'yourproject';
-      const tld = document.getElementById('domainTldSelect').value;
-      const fullDomain = `${raw}${tld}`;
-      const resBox = document.getElementById('domainResultBox');
-      resBox.innerHTML = `
-        <span>🎉 <strong class="text-devgreen font-mono">${fullDomain}</strong> is <strong>AVAILABLE</strong> — 100% FREE for 1 Year with your CodeFest Pass.</span>
-        <a href="https://konfhub.com/codefest-parbhani" target="_blank" rel="noopener noreferrer" class="font-bold text-navy underline hover:text-signal">Lock It on KonfHub →</a>
-      `;
-    });
-
-    // ==================== 7. STAMP COLLECTION & FLYING SPARK PARTICLE ====================
+    // ==================== 6. STAMP COLLECTION & FLYING SPARK PARTICLE ====================
     const collectedStamps = new Set();
 
     function spawnFlyingSpark(sourceEl) {
@@ -2773,14 +2582,28 @@
       }
     });
 
-    function copyStoryChallengeCaption(buttonLabelEl) {
-      const caption = '🚂 All aboard the AI Express at Parbhani Tech Junction on 30 Dec 2026. Ready to Walk with AI at @codefest_parbhani ⚡ #CodeFestParbhani #WalkWithAI #ParbhaniTechJunction';
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch {
+          // Fallback below
+        }
+      }
       const tempInput = document.createElement('textarea');
-      tempInput.value = caption;
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
       document.body.appendChild(tempInput);
       tempInput.select();
       document.execCommand('copy');
       document.body.removeChild(tempInput);
+    }
+
+    function copyStoryChallengeCaption(buttonLabelEl) {
+      const caption = '🚂 All aboard the AI Express at Parbhani Tech Junction on 30 Dec 2026. Ready to Walk with AI at @codefest_parbhani ⚡ #CodeFestParbhani #WalkWithAI #ParbhaniTechJunction';
+      copyToClipboard(caption);
       if (buttonLabelEl) {
         const original = buttonLabelEl.textContent;
         buttonLabelEl.textContent = 'Copied ✓';
@@ -2803,12 +2626,7 @@
       if (navigator.share) {
         navigator.share({ title: 'CODEFEST Parbhani 2026 Pass', text: shareText }).catch(() => {});
       } else {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = shareText;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
+        copyToClipboard(shareText);
         const btn = document.getElementById('shareTicketBtn');
         btn.innerHTML = '<span>Copied</span> <span>✓</span>';
         setTimeout(() => { btn.innerHTML = '<span>Share</span> <span>↗</span>'; }, 2000);
@@ -2873,60 +2691,7 @@
     }
     renderStationZones();
 
-    // ==================== 11. FILTERABLE STATION TIMETABLE (30 DEC 2026) ====================
-    const timetableSessions = [
-      { time: '10:15 AM – 11:00 AM', title: 'Gate Check-In & Express Pass Pickup', speaker: 'Station Crew · Parbhani Junction', tag: 'All Platforms', badgeColor: 'bg-slate-100 text-slate-600' },
-      { time: '11:00 AM – 11:30 AM', title: 'Opening Keynote: Walk with AI — The New Era', speaker: 'Syed Asif · Organiser, CodeFest Parbhani', tag: 'Keynotes', badgeColor: 'bg-signal/15 text-signal' },
-      { time: '11:30 AM – 01:15 PM', title: 'AI-Powered Coding & Prompt Engineering Labs', speaker: 'Hands-On Workshop · Platform 01 & 02', tag: 'Hands-On Labs', badgeColor: 'bg-devblue/15 text-devblue' },
-      { time: '01:15 PM – 02:00 PM', title: 'Lunch & Marathwada Builder Networking Break', speaker: 'Passenger Lounge', tag: 'All Platforms', badgeColor: 'bg-slate-100 text-slate-600' },
-      { time: '02:00 PM – 03:45 PM', title: 'Build Sprint: Idea to Working AI App in 90 Mins', speaker: 'Build Coach · Platform 03', tag: 'Hands-On Labs', badgeColor: 'bg-devblue/15 text-devblue' },
-      { time: '03:45 PM – 04:30 PM', title: 'Namefi Free Domain Activation & Live Web Deploy', speaker: 'Guided Live Setup · Every Passenger Gets 1-Yr Domain', tag: 'Domain Launch', badgeColor: 'bg-devgreen/15 text-devgreen' },
-      { time: '04:30 PM – 05:00 PM', title: 'Stage Showcases, Certificates & Group Photo', speaker: 'Closing Finale · Main Stage', tag: 'Keynotes', badgeColor: 'bg-signal/15 text-signal' },
-    ];
-
-    let selectedTimetableFilter = 'All Platforms';
-    function renderTimetable() {
-      const filters = ['All Platforms', 'Keynotes', 'Hands-On Labs', 'Domain Launch'];
-      const pillsEl = document.getElementById('timetableFilterPills');
-      const gridEl = document.getElementById('timetableSessionsGrid');
-      if (!pillsEl || !gridEl) return;
-
-      pillsEl.innerHTML = filters.map(f => {
-        const active = selectedTimetableFilter === f;
-        return `
-          <button type="button" data-tt-filter="${f}"
-                  class="px-4 py-2 rounded-full text-xs font-bold border transition-all ${active ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-slate-200 hover:border-navy'}">
-            ${f}
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('[data-tt-filter]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          playClickSound();
-          selectedTimetableFilter = btn.dataset.ttFilter;
-          renderTimetable();
-        });
-      });
-
-      const list = selectedTimetableFilter === 'All Platforms'
-        ? timetableSessions
-        : timetableSessions.filter(s => s.tag === selectedTimetableFilter);
-
-      gridEl.innerHTML = list.map(s => `
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-extrabold text-signal">${s.time}</span>
-            <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full ${s.badgeColor}">${s.tag}</span>
-          </div>
-          <h3 class="font-display font-bold text-lg text-navy leading-snug">${s.title}</h3>
-          <div class="text-xs text-slate-500 font-medium">${s.speaker}</div>
-        </div>
-      `).join('');
-    }
-    renderTimetable();
-
-    // ==================== 12. LANYARD ID CARDS FOR LEADS & VOLUNTEERS ====================
+    // ==================== 11. LANYARD ID CARDS FOR LEADS & VOLUNTEERS ====================
     const departmentLeads = [
       { name: 'Arpita Mukund Jondhale', role: 'Media, Scripts & Content Lead', badgeId: 'CF26-L01', headerBg: 'bg-devblue', initials: 'AJ', image: '/team/Arpita Jondhale.png' },
       { name: 'Supriya Satish Shahane', role: 'Outreach & Sponsorship Lead', badgeId: 'CF26-L02', headerBg: 'bg-devgreen', initials: 'SS', image: '/team/Supriya Shahane.jpg' },
@@ -3058,6 +2823,15 @@
       [stationMapModal, passProgressModal, contactEnquiryModal, storyChallengeModal].forEach(m => m?.classList.add('hidden'));
     }
 
+    [stationMapModal, passProgressModal, contactEnquiryModal, storyChallengeModal].forEach(modal => {
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeAllModals();
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
     document.getElementById('floatingMapBtn')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
     document.getElementById('openStationModalBtn2')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
     document.getElementById('openStationModalBtn3')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
@@ -3072,7 +2846,7 @@
         playClickSound();
         const topic = btn.dataset.modalTopic || 'Connect with Our Crew';
         document.getElementById('contactModalTitle').textContent = topic;
-        document.getElementById('modalWhatsAppLink').href = `https://wa.me/918788740090?text=${encodeURIComponent('Hi Team CodeFest Parbhani! Interested in: ' + topic)}`;
+        document.getElementById('modalWhatsAppLink').href = `https://wa.me/918788740090?text=${encodeURIComponent('Hi Team CodeFest Parbhani. Interested in: ' + topic)}`;
         openModal(contactEnquiryModal);
       });
     });
@@ -3185,12 +2959,7 @@
       if (navigator.share) {
         navigator.share({ title: 'CodeFest Parbhani 2026 Attendee Card', text: shareText }).catch(() => {});
       } else {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = shareText;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
+        copyToClipboard(shareText);
         const btn = document.getElementById('shareCardBtn');
         btn.innerHTML = '<span>Copied</span> <span>✓</span>';
         setTimeout(() => { btn.innerHTML = '<span>Share</span> <span>↗</span>'; }, 2000);

@@ -4,59 +4,185 @@
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-hand: "Caveat", cursive;
+  --color-navy: #0B192C;
+  --color-signal: #FF5A1F;
+  --color-mist: #F3F6FA;
+  --color-devblue: #1A73E8;
+  --color-devgreen: #16A34A;
+  --color-devamber: #F59E0B;
+  --color-devred: #EF4444;
 }
 
 @layer base {
-  html {
+  html, body {
     font-family: var(--font-sans);
-    scroll-padding-top: 84px;
+    color: #0B192C;
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+    max-width: 100%;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2, h3, .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.03em;
   }
 }
 
-/* Custom subtle editorial card shadow */
-.card-editorial {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 28px;
-  box-shadow:
-    0 1px 2px rgba(11, 25, 44, 0.04),
-    0 8px 24px -4px rgba(11, 25, 44, 0.06);
+/* Infinite Luggage & Parcel Conveyor Belt */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
-
-/* Perforated ticket notches */
-.ticket-notch-left {
-  clip-path: circle(14px at 0% 50%);
-}
-
-/* Marquee animation */
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
+.animate-conveyor {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marqueeScroll 30s linear infinite;
 }
-
-.marquee-wrapper:hover .animate-marquee {
+.animate-conveyor:hover {
   animation-play-state: paused;
 }
 
+/* Hero Parallax Clouds, Signal Blink & High-Speed Train Motion */
+@keyframes floatCloud {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(14px) translateY(-5px); }
+}
+@keyframes pulseSignal {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.25); }
+}
+@keyframes trainHover {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(10px); }
+}
+@keyframes energyPulse {
+  0% { stroke-dashoffset: 120; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes passingScenery {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-200px); }
+}
+.animate-cloud-1 { animation: floatCloud 6s ease-in-out infinite; }
+.animate-cloud-2 { animation: floatCloud 8s ease-in-out infinite reverse; }
+.animate-signal { animation: pulseSignal 1.6s ease-in-out infinite; }
+.animate-train-hero { animation: trainHover 4.8s ease-in-out infinite; }
+.animate-catenary {
+  stroke-dasharray: 14 10;
+  animation: energyPulse 1.8s linear infinite;
+}
+.animate-window-landscape {
+  animation: passingScenery 4s linear infinite;
+}
+
+/* Scroll-Triggered Stagger Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Split-Flap Mechanical Card Styling */
+.split-flap {
+  position: relative;
+  background: linear-gradient(180deg, #1E293B 0%, #0F172A 49%, #020617 51%, #1E293B 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.35);
+}
+.split-flap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Ticket Perforation Cutouts */
+.ticket-notch-left, .ticket-notch-right {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.ticket-notch-left { left: -13px; }
+.ticket-notch-right { right: -13px; }
+
+/* 3D Holographic Ticket Card */
+.ticket-3d-wrapper { perspective: 1200px; }
+.ticket-3d-card {
+  position: relative;
+  transition: transform 0.2s ease-out, box-shadow 0.3s ease, background-color 0.3s ease;
+  transform-style: preserve-3d;
+}
+.ticket-holo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 20;
+}
+.ticket-3d-card:hover .ticket-holo-sheen {
+  opacity: 1;
+}
+
+/* Flying Spark Particle for Stamp Collection */
+@keyframes flyToCorner {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+}
+.flying-spark {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  animation: flyToCorner 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Railway Track Divider */
+.railway-divider {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #CBD5E1 0px,
+    #CBD5E1 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  height: 3px;
+}
+
+/* Magnetic Button Smoothness */
+.magnetic-btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #F3F6FA; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-conveyor,
+  .animate-cloud-1,
+  .animate-cloud-2,
+  .animate-signal,
+  .animate-train-hero,
+  .animate-catenary,
+  .animate-window-landscape {
     animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
   * {
     scroll-behavior: auto !important;
