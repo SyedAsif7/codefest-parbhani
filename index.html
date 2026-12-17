@@ -2589,79 +2589,165 @@
       const bg = isVip ? '#0B192C' : '#FFFFFF';
       const fg = isVip ? '#FFFFFF' : '#0B192C';
       const sub = isVip ? '#94A3B8' : '#64748B';
+      const platColors = {
+        Explore: '#1A73E8',
+        Learn: '#16A34A',
+        Build: '#EF4444',
+        Connect: '#F59E0B',
+        Celebrate: '#FF5A1F',
+      };
+      const platColor = platColors[ticketState.platform] || '#1A73E8';
 
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 1000, 460);
 
+      // Top Header (Left Navy + Right Platform-Colored Stub Header)
       ctx.fillStyle = isVip ? '#162944' : '#0B192C';
-      ctx.fillRect(0, 0, 1000, 74);
+      ctx.fillRect(0, 0, 695, 72);
+      ctx.fillStyle = platColor;
+      ctx.fillRect(695, 0, 305, 72);
+
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 20px monospace';
-      ctx.fillText('RESERVED RAILWAY TICKET  |  CODEFEST PARBHANI 2026', 36, 45);
-      ctx.fillStyle = '#FFD60A';
-      ctx.fillText('PNR: CF2026PBN', 760, 45);
-
-      ctx.fillStyle = sub;
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('TRAIN TICKET 🚂', 36, 44);
+      ctx.fillStyle = '#CBD5E1';
       ctx.font = 'bold 14px monospace';
-      ctx.fillText('PASSENGER NAME', 40, 125);
-      ctx.fillStyle = fg;
-      ctx.font = '800 42px sans-serif';
-      ctx.fillText((ticketState.name.trim() || 'FUTURE BUILDER').toUpperCase(), 40, 172);
+      ctx.fillText('CODEFEST PARBHANI 2026', 440, 44);
 
-      ctx.fillStyle = fg;
-      ctx.font = '800 44px sans-serif';
-      ctx.fillText('PBN JN', 40, 265);
-      ctx.fillText('AI FUTURE', 415, 265);
-
-      ctx.strokeStyle = '#FF5A1F';
-      ctx.lineWidth = 4;
-      ctx.setLineDash([10, 8]);
-      ctx.beginPath();
-      ctx.moveTo(215, 250);
-      ctx.lineTo(395, 250);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = sub;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 20px monospace';
+      ctx.fillText('CF26', 725, 44);
       ctx.font = 'bold 13px monospace';
-      ctx.fillText(`TRAIN: CF26   |   DATE: 30 DEC 2026   |   PLATFORM: ${ticketState.platform.toUpperCase()}   |   CLASS: ${isVip ? 'FIRST AC' : 'STUDENT'}`, 40, 345);
+      ctx.textAlign = 'right';
+      ctx.fillText(ticketState.platform.toUpperCase(), 965, 44);
+      ctx.textAlign = 'left';
 
-      ctx.fillStyle = '#16A34A';
-      ctx.font = 'bold 14px sans-serif';
-      ctx.fillText('🎁 Free 1-Yr Namefi Domain Included  |  🏆 Tag @codefest_parbhani on IG Story to win VIP seats!', 40, 405);
+      // Passenger Name
+      const passengerUpper = (ticketState.name.trim() || 'FUTURE BUILDER').toUpperCase();
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 12px monospace';
+      ctx.fillText('PASSENGER', 36, 118);
+      ctx.fillStyle = fg;
+      ctx.font = '800 34px sans-serif';
+      ctx.fillText(passengerUpper.slice(0, 24), 36, 158);
+
+      // Route: PBN ---- 🚂 ---- NEXT
+      ctx.font = '800 44px sans-serif';
+      ctx.fillText('PBN', 36, 238);
+      ctx.fillText('NEXT', 530, 238);
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('PARBHANI JN', 36, 260);
+      ctx.fillText("WHAT'S NEXT", 530, 260);
 
       ctx.strokeStyle = isVip ? '#334155' : '#CBD5E1';
       ctx.lineWidth = 3;
       ctx.setLineDash([8, 8]);
       ctx.beginPath();
-      ctx.moveTo(695, 74);
+      ctx.moveTo(155, 224);
+      ctx.lineTo(505, 224);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = '22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🚂', 330, 232);
+      ctx.textAlign = 'left';
+
+      // Metadata Row
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('TRAIN', 36, 315);
+      ctx.fillText('DATE', 130, 315);
+      ctx.fillText('PLATFORM', 260, 315);
+      ctx.fillText('COACH', 420, 315);
+      ctx.fillText('BERTH', 560, 315);
+
+      ctx.fillStyle = fg;
+      ctx.font = 'bold 17px monospace';
+      ctx.fillText('CF26', 36, 340);
+      ctx.fillText('30 DEC', 130, 340);
+      ctx.fillStyle = platColor;
+      ctx.fillText(ticketState.platform.toUpperCase(), 260, 340);
+      ctx.fillStyle = fg;
+      ctx.fillText(ticketState.coachNo, 420, 340);
+      ctx.fillText(ticketState.seat, 560, 340);
+
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('SOUVENIR PASS · NOT A TICKET', 660, 415);
+      ctx.textAlign = 'left';
+
+      // Dashed Perforation
+      ctx.strokeStyle = isVip ? '#334155' : '#CBD5E1';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(695, 72);
       ctx.lineTo(695, 460);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = '#FF5A1F';
-      ctx.font = '800 28px monospace';
-      ctx.fillText('PARBHANI', 730, 145);
-      ctx.fillText('JUNCTION', 730, 180);
-
+      // Right Stub
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('PASSENGER', 725, 118);
       ctx.fillStyle = fg;
-      ctx.font = 'bold 16px monospace';
-      ctx.fillText(`COACH: ${ticketState.coachNo}`, 730, 235);
-      ctx.fillText(`BERTH: ${ticketState.seat}`, 730, 265);
-      ctx.fillText('DATE: 30 DEC 26', 730, 295);
+      ctx.font = '800 18px sans-serif';
+      ctx.fillText(passengerUpper.slice(0, 18), 725, 144);
 
+      ctx.font = '800 20px sans-serif';
+      ctx.fillText('PBN ➔ NEXT', 725, 188);
+
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('SEAT', 725, 228);
+      ctx.fillText('CLASS', 835, 228);
       ctx.fillStyle = fg;
-      for (let i = 0; i < 28; i++) {
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText(ticketState.seat, 725, 252);
+      ctx.fillText(isVip ? 'FIRST AC' : 'STUDENT', 835, 252);
+
+      // Barcode
+      ctx.fillStyle = fg;
+      for (let i = 0; i < 30; i++) {
         const w = (i % 3 === 0) ? 5 : 2;
-        ctx.fillRect(730 + i * 8, 330, w, 65);
+        ctx.fillRect(725 + i * 8, 285, w, 62);
       }
 
-      const link = document.createElement('a');
-      link.download = `CodeFest-Parbhani-30Dec2026-${(ticketState.name || 'Pass').replace(/\s+/g, '-')}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      ctx.fillStyle = sub;
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('CF26 · 30 DEC 2026', 725, 375);
+      ctx.fillStyle = '#FF5A1F';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText('BOARDING SOON', 725, 415);
 
-      openModal(document.getElementById('storyChallengeModal'));
+      const finishTicketDownload = () => {
+        const slug = (ticketState.name.trim() || 'attendee')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+        const link = document.createElement('a');
+        link.download = `codefest-parbhani-2026-train-ticket-${slug}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        openModal(document.getElementById('storyChallengeModal'));
+      };
+
+      const logo = new Image();
+      logo.crossOrigin = 'anonymous';
+      logo.onload = () => {
+        const targetH = 34;
+        const targetW = (logo.naturalWidth / logo.naturalHeight) * targetH;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(36, 384, targetW + 16, targetH + 10, 8);
+        ctx.fill();
+        ctx.drawImage(logo, 44, 389, targetW, targetH);
+        finishTicketDownload();
+      };
+      logo.onerror = finishTicketDownload;
+      logo.src = '/codefest-logo.png';
     });
 
     function copyStoryChallengeCaption(buttonLabelEl) {
