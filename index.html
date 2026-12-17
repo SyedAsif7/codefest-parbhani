@@ -2575,6 +2575,11 @@
       liveTicketCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
     });
 
+    // Preload logo synchronously for instant canvas export
+    window._cachedCodefestLogo = new Image();
+    window._cachedCodefestLogo.crossOrigin = 'anonymous';
+    window._cachedCodefestLogo.src = '/codefest-logo.png';
+
     // Download High-Res PNG Ticket + Station Chime + Confetti + Instagram Story Challenge Modal
     document.getElementById('downloadTicketBtn')?.addEventListener('click', () => {
       playStationChime();
@@ -2730,13 +2735,14 @@
         const link = document.createElement('a');
         link.download = `codefest-parbhani-2026-train-ticket-${slug}.png`;
         link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
         link.click();
+        document.body.removeChild(link);
         openModal(document.getElementById('storyChallengeModal'));
       };
 
-      const logo = new Image();
-      logo.crossOrigin = 'anonymous';
-      logo.onload = () => {
+      if (window._cachedCodefestLogo && window._cachedCodefestLogo.complete && window._cachedCodefestLogo.naturalWidth > 0) {
+        const logo = window._cachedCodefestLogo;
         const targetH = 34;
         const targetW = (logo.naturalWidth / logo.naturalHeight) * targetH;
         ctx.fillStyle = '#FFFFFF';
@@ -2745,9 +2751,9 @@
         ctx.fill();
         ctx.drawImage(logo, 44, 389, targetW, targetH);
         finishTicketDownload();
-      };
-      logo.onerror = finishTicketDownload;
-      logo.src = '/codefest-logo.png';
+      } else {
+        finishTicketDownload();
+      }
     });
 
     function copyStoryChallengeCaption(buttonLabelEl) {
