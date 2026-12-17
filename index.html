@@ -825,7 +825,7 @@
                 <div>
                   <div class="font-mono text-[10px] font-bold uppercase tracking-widest opacity-60">PASSENGER</div>
                   <div id="previewPassengerName" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase mt-0.5 truncate">
-                    SYED ASIF
+                    YOUR NAME
                   </div>
                 </div>
 
@@ -881,7 +881,7 @@
                   </div>
                   <div>
                     <div class="font-mono text-[9px] opacity-60">PASSENGER</div>
-                    <div id="previewStubName" class="font-display font-bold text-sm uppercase truncate">SYED ASIF</div>
+                    <div id="previewStubName" class="font-display font-bold text-sm uppercase truncate">YOUR NAME</div>
                   </div>
                   <div class="font-display font-extrabold text-sm">PBN JN ➔ NEXT</div>
                   <div class="grid grid-cols-2 gap-2 font-mono">
@@ -919,46 +919,56 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ==================== ATTENDEE CARD TAB PANEL (MERGED) ==================== -->
-      <div id="cardTabPanel" class="hidden grid lg:grid-cols-12 gap-10 items-center">
-        <!-- Left Controls -->
-        <div class="lg:col-span-5 space-y-6">
+      <!-- ==================== ATTENDEE CARD TAB PANEL (MERGED) ==================== -->
+      <div id="cardTabPanel" class="hidden grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Controls Card (Matching Ticket Kiosk Style) -->
+        <div class="lg:col-span-5 bg-white rounded-[2rem] p-6 sm:p-7 border-2 border-navy shadow-xl space-y-5">
+          <div class="flex items-center justify-between font-mono text-xs font-bold border-b border-slate-100 pb-3">
+            <span class="text-slate-500">ATTENDEE BADGE · CF26</span>
+            <span class="text-devgreen flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-devgreen animate-signal"></span> 1080×1350 PNG
+            </span>
+          </div>
+
           <div class="space-y-4">
-            <h3 class="font-display font-bold text-base text-navy">1. Make your card</h3>
             <div>
-              <label for="attendeeNameInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Full name</label>
-              <input id="attendeeNameInput" type="text" maxlength="28" placeholder="Your Name"
-                     class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-medium text-navy focus:outline-none focus:border-navy" />
+              <label for="attendeeNameInput" class="block text-xs font-bold text-navy mb-2">1. Full name</label>
+              <input id="attendeeNameInput" type="text" maxlength="28" placeholder="Enter your full name"
+                     class="w-full px-4 py-3 rounded-xl bg-mist border border-slate-200 font-display font-bold text-navy focus:outline-none focus:border-signal focus:bg-white transition-colors" />
             </div>
             <div>
-              <label for="attendeeRoleInput" class="block text-xs font-semibold text-slate-600 mb-1.5">College or role (optional)</label>
+              <label for="attendeeRoleInput" class="block text-xs font-bold text-navy mb-2">2. College or role (optional)</label>
               <input id="attendeeRoleInput" type="text" maxlength="36" placeholder="Student / AI Builder"
-                     class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-medium text-navy focus:outline-none focus:border-navy" />
+                     class="w-full px-4 py-3 rounded-xl bg-mist border border-slate-200 text-sm font-medium text-navy focus:outline-none focus:border-signal focus:bg-white transition-colors" />
             </div>
             <div>
-              <label for="attendeePhotoInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Photo (optional)</label>
+              <label for="attendeePhotoInput" class="block text-xs font-bold text-navy mb-2">3. Photo (optional)</label>
               <input id="attendeePhotoInput" type="file" accept="image/*"
-                     class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-devblue/10 file:text-devblue hover:file:bg-devblue/20 cursor-pointer" />
+                     class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-devblue/10 file:text-devblue hover:file:bg-devblue/20 cursor-pointer" />
               <p class="mt-1.5 text-[11px] text-slate-500">Your photo and name stay in your browser. Nothing is uploaded.</p>
             </div>
           </div>
 
-          <div class="space-y-2 pt-2">
-            <h3 class="font-display font-bold text-base text-navy">2. Save and share</h3>
+          <div class="flex items-center gap-3 pt-1">
             <button type="button" id="downloadAttendeeCardBtn"
-                    class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-slate-800 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md transition-colors">
-              Download card (PNG)
+                    class="magnetic-btn flex-1 inline-flex items-center justify-center gap-2 bg-signal hover:bg-[#e04810] text-white font-bold text-sm py-3.5 px-5 rounded-full shadow-md shadow-signal/25">
+              <span>Download card</span>
+              <span>↓</span>
             </button>
-            <p class="text-xs text-slate-500">Post it with <strong>#CodeFestParbhani</strong></p>
+            <button type="button" id="shareCardBtn"
+                    class="inline-flex items-center justify-center gap-2 bg-white hover:bg-mist text-navy border border-slate-300 font-bold text-sm py-3.5 px-5 rounded-full transition-all">
+              <span>Share</span>
+              <span>↗</span>
+            </button>
           </div>
+          <p class="text-[11px] text-slate-500 text-center">Post it on Instagram or LinkedIn with <strong class="text-navy">#CodeFestParbhani</strong></p>
         </div>
 
         <!-- Right Live Attendee Card -->
-        <div class="lg:col-span-7">
-          <div class="relative overflow-hidden rounded-3xl bg-white border border-slate-200 shadow-2xl">
+        <div class="lg:col-span-7 ticket-3d-wrapper">
+          <div id="liveAttendeeCard" class="ticket-3d-card relative overflow-hidden rounded-[2rem] bg-white border-2 border-slate-200 shadow-2xl">
+            <div class="ticket-holo-sheen"></div>
             <div class="p-6 sm:p-8 space-y-6">
               <!-- Card Header -->
               <div class="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
@@ -970,7 +980,7 @@
               </div>
 
               <!-- Card Body -->
-              <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 py-2">
+              <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-8 py-2">
                 <!-- 4-Color Ring Avatar -->
                 <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 shrink-0"
                      style="background: conic-gradient(#1A73E8 0deg 90deg, #EF4444 90deg 180deg, #F59E0B 180deg 270deg, #16A34A 270deg 360deg);">
@@ -979,32 +989,32 @@
                   </div>
                 </div>
 
-                <div class="flex-1 text-center sm:text-left space-y-3">
+                <div class="flex-1 text-center sm:text-left space-y-3 min-w-0">
                   <div>
                     <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">NAME</div>
-                    <div id="attendeeCardName" class="font-display font-extrabold text-2xl sm:text-3xl text-navy">Your Name</div>
+                    <div id="attendeeCardName" class="font-display font-extrabold text-2xl sm:text-3xl text-navy truncate">Your Name</div>
                   </div>
                   <div>
                     <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">STATION</div>
                     <div class="font-display font-bold text-sm sm:text-base text-navy">Parbhani Tech Junction</div>
-                    <div id="attendeeCardRole" class="text-xs text-slate-500">Attendee 2026</div>
+                    <div id="attendeeCardRole" class="text-xs text-slate-500 truncate">Attendee 2026</div>
                   </div>
                 </div>
 
-                <!-- Circular SVG Stamp -->
-                <div class="hidden sm:flex shrink-0 -rotate-12">
-                  <svg viewBox="0 0 140 140" class="w-28 h-28" aria-label="CodeFest Parbhani Official Attendee 2026 Stamp">
+                <!-- Circular SVG Stamp (upright bottom arc, visible on mobile & desktop) -->
+                <div class="flex shrink-0 -rotate-12">
+                  <svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28" aria-label="CodeFest Parbhani Official Attendee 2026 Stamp">
                     <defs>
-                      <path id="stampTopArc" d="M 24,70 A 46,46 0 1,1 116,70" />
-                      <path id="stampBottomArc" d="M 118,74 A 48,48 0 1,1 22,74" />
+                      <path id="stampTopArc" d="M 22,70 A 48,48 0 1,1 118,70" />
+                      <path id="stampBottomArc" d="M 20,74 A 50,50 0 0,0 120,74" />
                     </defs>
                     <circle cx="70" cy="70" r="64" fill="none" stroke="#EF4444" stroke-width="2.5" />
                     <circle cx="70" cy="70" r="58" fill="none" stroke="#EF4444" stroke-width="1" />
                     <circle cx="70" cy="70" r="36" fill="none" stroke="#EF4444" stroke-width="1.2" />
-                    <text fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" letter-spacing="1.2">
+                    <text fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" letter-spacing="1.1">
                       <textPath href="#stampTopArc" startOffset="50%" text-anchor="middle">CODEFEST PARBHANI</textPath>
                     </text>
-                    <text fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" letter-spacing="1.2">
+                    <text fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" letter-spacing="1.1">
                       <textPath href="#stampBottomArc" startOffset="50%" text-anchor="middle">OFFICIAL ATTENDEE</textPath>
                     </text>
                     <text x="19" y="74" fill="#EF4444" font-size="11" text-anchor="middle">★</text>
@@ -1026,6 +1036,7 @@
           </div>
         </div>
       </div>
+    </div>
   </section>
 
   <!-- ==================== THE STATION MAP & DEPARTURE INDICATOR FILTER ==================== -->
@@ -2477,7 +2488,7 @@
     const ticketRightStub = document.getElementById('ticketRightStub');
 
     function updateTicketPreview() {
-      const displayName = (ticketState.name.trim() || 'FUTURE BUILDER').toUpperCase();
+      const displayName = (ticketState.name.trim() || 'YOUR NAME').toUpperCase();
       document.getElementById('previewPassengerName').textContent = displayName;
       document.getElementById('previewStubName').textContent = displayName;
       document.getElementById('previewPlatformBadge').textContent = ticketState.platform.toUpperCase();
@@ -3139,15 +3150,51 @@
 
     attendeeNameInput?.addEventListener('input', updateAttendeeCard);
     attendeeRoleInput?.addEventListener('input', updateAttendeeCard);
+    // 3D Tilt + Holographic Foil Sheen for Attendee Card too
+    const liveAttendeeCard = document.getElementById('liveAttendeeCard');
+    liveAttendeeCard?.addEventListener('mousemove', (e) => {
+      const rect = liveAttendeeCard.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      liveAttendeeCard.style.setProperty('--mx', `${px * 100}%`);
+      liveAttendeeCard.style.setProperty('--my', `${py * 100}%`);
+      liveAttendeeCard.style.transform = `rotateY(${(px - 0.5) * 8}deg) rotateX(${-(py - 0.5) * 8}deg)`;
+    });
+    liveAttendeeCard?.addEventListener('mouseleave', () => {
+      liveAttendeeCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    let attendeePhotoImg = null;
     attendeePhotoInput?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
         attendeePhotoDataUrl = ev.target?.result;
+        const img = new Image();
+        img.onload = () => { attendeePhotoImg = img; };
+        img.src = attendeePhotoDataUrl;
         updateAttendeeCard();
       };
       reader.readAsDataURL(file);
+    });
+
+    document.getElementById('shareCardBtn')?.addEventListener('click', () => {
+      playClickSound();
+      const shareText = `🪪 Just created my CodeFest Parbhani 2026 Attendee Card! Ready to Walk with AI at Parbhani Tech Junction: https://konfhub.com/codefest-parbhani @codefest_parbhani #CodeFestParbhani`;
+      if (navigator.share) {
+        navigator.share({ title: 'CodeFest Parbhani 2026 Attendee Card', text: shareText }).catch(() => {});
+      } else {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        const btn = document.getElementById('shareCardBtn');
+        btn.innerHTML = '<span>Copied!</span> <span>✓</span>';
+        setTimeout(() => { btn.innerHTML = '<span>Share</span> <span>↗</span>'; }, 2000);
+      }
     });
 
     document.getElementById('downloadAttendeeCardBtn')?.addEventListener('click', () => {
@@ -3194,16 +3241,37 @@
       ctx.arc(cx, cy, 150, 0, Math.PI * 2);
       ctx.fill();
 
-      // Name & Station centered
+      // Draw photo (center-cropped object-cover) or initials synchronously
       const name = attendeeNameInput?.value.trim() || 'Your Name';
       const role = attendeeRoleInput?.value.trim() || 'Attendee 2026';
+      if (attendeePhotoImg && attendeePhotoImg.complete && attendeePhotoImg.naturalWidth > 0) {
+        const iw = attendeePhotoImg.naturalWidth;
+        const ih = attendeePhotoImg.naturalHeight;
+        const side = Math.min(iw, ih);
+        const sx = (iw - side) / 2;
+        const sy = (ih - side) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 150, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(attendeePhotoImg, sx, sy, side, side, cx - 150, cy - 150, 300, 300);
+        ctx.restore();
+      } else {
+        const initials = name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'YN';
+        ctx.fillStyle = '#0B192C';
+        ctx.font = '800 84px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(initials, cx, cy + 28);
+      }
+
+      // Name & Station centered
       ctx.textAlign = 'center';
       ctx.fillStyle = '#94A3B8';
       ctx.font = 'bold 18px monospace';
       ctx.fillText('NAME', cx, 660);
       ctx.fillStyle = '#0B192C';
       ctx.font = '800 58px sans-serif';
-      ctx.fillText(name, cx, 725);
+      ctx.fillText(name.slice(0, 26), cx, 725);
 
       ctx.fillStyle = '#94A3B8';
       ctx.font = 'bold 18px monospace';
@@ -3213,7 +3281,7 @@
       ctx.fillText('Parbhani Tech Junction', cx, 868);
       ctx.fillStyle = '#64748B';
       ctx.font = '24px sans-serif';
-      ctx.fillText(role, cx, 908);
+      ctx.fillText(role.slice(0, 36), cx, 908);
 
       // Circular Stamp with curved arc text
       const drawCurvedText = (text, radius, startAngle, isBottom = false) => {
@@ -3274,53 +3342,28 @@
         ctx.fillRect(i * 270, 1326, 270, 24);
       });
 
-      const finishCardDownload = () => {
-        const link = document.createElement('a');
-        link.download = 'CodeFest-Parbhani-Attendee-Card.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      };
-
-      const drawLogoAndFinish = () => {
-        const logo = new Image();
-        logo.crossOrigin = 'anonymous';
-        logo.onload = () => {
-          const targetH = 52;
-          const targetW = (logo.naturalWidth / logo.naturalHeight) * targetH;
-          ctx.drawImage(logo, 80, 56, targetW, targetH);
-          finishCardDownload();
-        };
-        logo.onerror = () => {
-          ctx.fillStyle = '#0B192C';
-          ctx.font = '800 28px sans-serif';
-          ctx.fillText('CODEFEST PARBHANI', 80, 95);
-          finishCardDownload();
-        };
-        logo.src = '/codefest-logo.png';
-      };
-
-      if (attendeePhotoDataUrl) {
-        const photo = new Image();
-        photo.onload = () => {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cx, cy, 150, 0, Math.PI * 2);
-          ctx.clip();
-          ctx.drawImage(photo, cx - 150, cy - 150, 300, 300);
-          ctx.restore();
-          drawLogoAndFinish();
-        };
-        photo.onerror = drawLogoAndFinish;
-        photo.src = attendeePhotoDataUrl;
+      // Draw preloaded logo synchronously so download works on all mobile browsers
+      if (window._cachedCodefestLogo && window._cachedCodefestLogo.complete && window._cachedCodefestLogo.naturalWidth > 0) {
+        const logo = window._cachedCodefestLogo;
+        const targetH = 52;
+        const targetW = (logo.naturalWidth / logo.naturalHeight) * targetH;
+        ctx.drawImage(logo, 80, 56, targetW, targetH);
       } else {
-        const initials = name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'YN';
         ctx.fillStyle = '#0B192C';
-        ctx.font = '800 84px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(initials, cx, cy + 28);
-        ctx.textAlign = 'left';
-        drawLogoAndFinish();
+        ctx.font = '800 28px sans-serif';
+        ctx.fillText('CODEFEST PARBHANI', 80, 95);
       }
+
+      const slug = (name || 'attendee')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'attendee';
+      const link = document.createElement('a');
+      link.download = `codefest-parbhani-2026-attendee-card-${slug}.png`;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     });
     // ==================== 15. UNIFIED KIOSK TAB SWITCHER & NAME SYNC ====================
     const tabTicketBtn = document.getElementById('tabTicketBtn');
