@@ -1440,28 +1440,52 @@
         <span class="text-signal">🚂</span>
       </div>
 
-      <!-- Station Master / Organiser Card -->
-      <div class="bg-navy text-white rounded-[2rem] p-6 sm:p-8 shadow-xl mb-14 flex flex-col sm:flex-row items-center gap-6 reveal">
-        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-signal via-amber-400 to-devblue p-1 shrink-0 shadow-lg">
-          <img src="/team/Syed Asif.jpg" alt="Syed Asif" class="w-full h-full rounded-full object-cover object-top" />
+      <!-- Organiser & Co-Organiser Cards -->
+      <div class="grid md:grid-cols-2 gap-6 mb-14 reveal">
+        <!-- Station Master / Organiser Card -->
+        <div class="bg-navy text-white rounded-[2rem] p-6 sm:p-7 shadow-xl flex flex-col sm:flex-row items-center gap-5 border border-slate-800">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-signal via-amber-400 to-devblue p-1 shrink-0 shadow-lg">
+            <img src="/team/Syed Asif.jpg" alt="Syed Asif" class="w-full h-full rounded-full object-cover object-top bg-white" />
+          </div>
+          <div class="text-center sm:text-left space-y-2 flex-1 min-w-0">
+            <div class="font-mono text-xs font-bold text-signal uppercase tracking-widest">STATION MASTER &amp; ORGANISER</div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl">Syed Asif</h3>
+            <p class="text-sm text-slate-300">Organiser, CodeFest Parbhani 2026 · Parbhani, Maharashtra</p>
+            <div class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2.5">
+              <a href="tel:+918788740090" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-navy font-bold text-xs hover:bg-signal hover:text-white transition-colors">
+                <span>📞 +91 8788740090</span>
+              </a>
+              <a href="https://instagram.com/codefest_parbhani" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors">
+                <span>@codefest_parbhani</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <div class="text-center sm:text-left space-y-2 flex-1">
-          <div class="font-mono text-xs font-bold text-signal uppercase tracking-widest">STATION MASTER &amp; ORGANISER</div>
-          <h3 class="font-display font-extrabold text-2xl sm:text-3xl">Syed Asif</h3>
-          <p class="text-sm text-slate-300">Organiser, CodeFest Parbhani 2026 · Parbhani, Maharashtra</p>
-          <div class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2.5">
-            <a href="tel:+918788740090" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-navy font-bold text-xs hover:bg-signal hover:text-white transition-colors">
-              <span>📞 +91 8788740090</span>
-            </a>
-            <a href="https://instagram.com/codefest_parbhani" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors">
-              <span>@codefest_parbhani</span>
-            </a>
+
+        <!-- Co-Organiser Card -->
+        <div class="bg-navy text-white rounded-[2rem] p-6 sm:p-7 shadow-xl flex flex-col sm:flex-row items-center gap-5 border border-slate-800">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-devblue via-signal to-devgreen p-1 shrink-0 shadow-lg">
+            <img src="/team/Arpita Jondhale.png" alt="Arpita Mukund Jondhale" class="w-full h-full rounded-full object-cover object-top bg-white" />
+          </div>
+          <div class="text-center sm:text-left space-y-2 flex-1 min-w-0">
+            <div class="font-mono text-xs font-bold text-amber-300 uppercase tracking-widest">CO-ORGANISER · CODEFEST 2026</div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl">Arpita Mukund Jondhale</h3>
+            <p class="text-sm text-slate-300">Co-Organiser, CodeFest Parbhani 2026 · Media, Scripts &amp; Content</p>
+            <div class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-amber-300 font-mono font-bold text-xs">
+                CF26-CO · LEADERSHIP
+              </span>
+              <a href="https://instagram.com/codefest_parbhani" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors">
+                <span>@codefest_parbhani</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 4 Department Leads Lanyard Cards -->
+      <!-- 3 Department Leads Lanyard Cards -->
       <div class="mb-14 reveal">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-1 h-7 bg-signal rounded-full"></div>
@@ -1470,7 +1494,7 @@
             <p class="text-xs text-slate-500">Leading operations, media, outreach, sponsorships, and technical execution.</p>
           </div>
         </div>
-        <div id="leadsLanyardGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <div id="leadsLanyardGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
 
       <!-- 9 Core Volunteers -->
@@ -2718,10 +2742,9 @@
 
     // ==================== 11. LANYARD ID CARDS FOR LEADS & VOLUNTEERS ====================
     const departmentLeads = [
-      { name: 'Arpita Mukund Jondhale', role: 'Media, Scripts & Content Lead', badgeId: 'CF26-L01', headerBg: 'bg-devblue', initials: 'AJ', image: '/team/Arpita Jondhale.png' },
-      { name: 'Supriya Satish Shahane', role: 'Outreach & Sponsorship Lead', badgeId: 'CF26-L02', headerBg: 'bg-devgreen', initials: 'SS', image: '/team/Supriya Shahane.jpg' },
-      { name: 'Rajesh Dattatray Kumbhar', role: 'Registration & Outreach Lead', badgeId: 'CF26-L03', headerBg: 'bg-signal', initials: 'RK', image: '/team/Rajesh Kumbhar.jpg' },
-      { name: 'Sanjivani Jaiprakash Jadhav', role: 'Digital Reach & Tech Lead', badgeId: 'CF26-L04', headerBg: 'bg-devamber', initials: 'SJ', image: '/team/Sanjivani Jadhav.png' }
+      { name: 'Supriya Satish Shahane', role: 'Outreach & Sponsorship Lead', badgeId: 'CF26-L01', headerBg: 'bg-devgreen', initials: 'SS', image: '/team/Supriya Shahane.jpg' },
+      { name: 'Rajesh Dattatray Kumbhar', role: 'Registration & Outreach Lead', badgeId: 'CF26-L02', headerBg: 'bg-signal', initials: 'RK', image: '/team/Rajesh Kumbhar.jpg' },
+      { name: 'Sanjivani Jaiprakash Jadhav', role: 'Digital Reach & Tech Lead', badgeId: 'CF26-L03', headerBg: 'bg-devamber', initials: 'SJ', image: '/team/Sanjivani Jadhav.png' }
     ];
 
     const coreVolunteers = [
