@@ -36,6 +36,7 @@
 .animate-conveyor {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marqueeScroll 30s linear infinite;
 }
 .animate-conveyor:hover {
@@ -66,12 +67,13 @@
 .animate-cloud-1 { animation: floatCloud 6s ease-in-out infinite; }
 .animate-cloud-2 { animation: floatCloud 8s ease-in-out infinite reverse; }
 .animate-signal { animation: pulseSignal 1.6s ease-in-out infinite; }
-.animate-train-hero { animation: trainHover 4.8s ease-in-out infinite; }
+.animate-train-hero { will-change: transform; animation: trainHover 4.8s ease-in-out infinite; }
 .animate-catenary {
   stroke-dasharray: 14 10;
   animation: energyPulse 1.8s linear infinite;
 }
 .animate-window-landscape {
+  will-change: transform;
   animation: passingScenery 4s linear infinite;
 }
 

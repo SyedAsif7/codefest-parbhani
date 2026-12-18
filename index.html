@@ -17,14 +17,15 @@
   <meta name="twitter:title" content="CODEFEST PARBHANI 2026: Walk with AI" />
   <meta name="twitter:description" content="Marathwada's student-led AI & developer festival at Parbhani Tech Junction." />
   <meta name="twitter:image" content="https://codefest-parbhani.vercel.app/og-banner.png" />
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <!-- Google Fonts: Non-blocking Load for Fast First Paint -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  </noscript>
   <!-- Tailwind CSS (Compiled via Vite) -->
   <link rel="stylesheet" href="/src/index.css" />
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="antialiased selection:bg-signal selection:text-white">
 
@@ -99,11 +100,11 @@
     </div>
 
     <!-- Scroll-Linked High-Speed Bullet Train & Railway Track Progress Bar -->
-    <div class="relative w-full h-2 bg-slate-100 border-t border-slate-200/70 overflow-visible">
+    <div id="scrollTrackBar" class="relative w-full h-2 bg-slate-100 border-t border-slate-200/70 overflow-visible">
       <div class="absolute inset-x-0 top-0.5 railway-divider opacity-60"></div>
-      <div id="scrollTrackFill" class="h-full bg-gradient-to-r from-devblue via-signal to-devgreen w-0 transition-all duration-75"></div>
+      <div id="scrollTrackFill" class="h-full w-full bg-gradient-to-r from-devblue via-signal to-devgreen origin-left will-change-transform" style="transform: scaleX(0);"></div>
       <!-- Gliding Bullet Train SVG Marker -->
-      <div id="scrollTrainIcon" class="absolute -top-3 left-0 -translate-x-1/2 pointer-events-none transition-all duration-75 flex items-center">
+      <div id="scrollTrainIcon" class="absolute -top-3 left-0 pointer-events-none flex items-center will-change-transform" style="transform: translate3d(0px, 0, 0) translateX(-50%);">
         <div class="bg-navy text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shadow-md border border-signal flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
           <span>🚂 CF26</span>
@@ -793,7 +794,7 @@
             <div class="p-6 sm:p-8 space-y-6">
               <!-- Card Header -->
               <div class="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
-                <img src="/codefest-logo.png" alt="CODEFEST" class="h-7 sm:h-8 w-auto object-contain" />
+                <img src="/codefest-logo.png" alt="CODEFEST" width="160" height="54" loading="lazy" decoding="async" class="h-7 sm:h-8 w-auto object-contain" />
                 <div class="text-right">
                   <div class="font-mono text-[11px] font-extrabold uppercase tracking-wider text-navy">ATTENDEE PASS</div>
                   <div class="text-[11px] text-slate-500">CodeFest Parbhani 2026</div>
@@ -1338,7 +1339,7 @@
       <!-- Title Sponsor: HP World Parbhani (HP Computers) -->
       <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-devblue/30 shadow-lg mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="flex items-center gap-4">
-          <img src="/hp-world-parbhani.jpg" alt="HP World Parbhani" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0" />
+          <img src="/hp-world-parbhani.jpg" alt="HP World Parbhani" width="64" height="64" loading="lazy" decoding="async" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0 bg-slate-100" />
           <div>
             <div class="font-mono text-[11px] font-bold text-devblue uppercase tracking-wider">★ TITLE SPONSOR</div>
             <h3 class="font-display font-extrabold text-2xl text-navy">HP World Parbhani (<span class="text-devblue">HP Computers</span>)</h3>
@@ -1443,7 +1444,7 @@
       <!-- Station Master / Organiser Card -->
       <div class="bg-navy text-white rounded-[2rem] p-6 sm:p-8 shadow-xl mb-14 flex flex-col sm:flex-row items-center gap-6 reveal">
         <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-signal via-amber-400 to-devblue p-1 shrink-0 shadow-lg">
-          <img src="/team/Syed Asif.jpg" alt="Syed Asif" class="w-full h-full rounded-full object-cover object-top" />
+          <img src="/team/Syed Asif.webp" alt="Syed Asif" width="112" height="112" loading="lazy" decoding="async" class="w-full h-full rounded-full object-cover object-top bg-slate-200" />
         </div>
         <div class="text-center sm:text-left space-y-2 flex-1">
           <div class="font-mono text-xs font-bold text-signal uppercase tracking-widest">STATION MASTER &amp; ORGANISER</div>
@@ -1944,48 +1945,84 @@
     }
 
     // ==================== 4. SCROLL-LINKED BULLET TRAIN, SCROLLSPY & MAGNETIC BUTTONS ====================
+    const scrollTrackBar = document.getElementById('scrollTrackBar');
     const scrollTrackFill = document.getElementById('scrollTrackFill');
     const scrollTrainIcon = document.getElementById('scrollTrainIcon');
     const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav-link'));
     const mobileNavLinks = Array.from(document.querySelectorAll('.mobile-nav-link'));
     const spyIds = ['home', 'platforms', 'checkin', 'timetable', 'speakers', 'partners', 'crew', 'faq'];
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    function updateScrollspy() {
+    let cachedDocHeight = 0;
+    let cachedBarWidth = 0;
+    let cachedSections = [];
+    let lastActiveId = 'home';
+    let scrollTicking = false;
+
+    function recomputeLayoutMetrics() {
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      if (scrollTrackFill) scrollTrackFill.style.width = `${pct}%`;
-      if (scrollTrainIcon) scrollTrainIcon.style.left = `${Math.max(4, Math.min(96, pct))}%`;
-
-      const probeY = scrollTop + 160;
-      let activeId = 'home';
-      const positioned = spyIds
+      cachedDocHeight = document.documentElement.scrollHeight - window.innerHeight;
+      cachedBarWidth = scrollTrackBar ? scrollTrackBar.clientWidth : window.innerWidth;
+      cachedSections = spyIds
         .map(id => {
           const el = document.getElementById(id);
           return el ? { id, top: el.getBoundingClientRect().top + scrollTop } : null;
         })
         .filter(Boolean)
         .sort((a, b) => a.top - b.top);
-
-      for (const item of positioned) {
-        if (probeY >= item.top) activeId = item.id;
-      }
-
-      desktopNavLinks.forEach(link => {
-        const isCurrent = link.getAttribute('href') === `#${activeId}`;
-        link.classList.toggle('border-signal', isCurrent);
-        link.classList.toggle('text-navy', isCurrent);
-        link.classList.toggle('border-transparent', !isCurrent);
-      });
-
-      mobileNavLinks.forEach(link => {
-        const isCurrent = link.getAttribute('href') === `#${activeId}`;
-        link.classList.toggle('bg-signal/10', isCurrent);
-        link.classList.toggle('text-signal', isCurrent);
-      });
     }
 
-    window.addEventListener('scroll', updateScrollspy, { passive: true });
+    function updateScrollspy() {
+      scrollTicking = false;
+      const scrollTop = window.scrollY;
+      const ratio = cachedDocHeight > 0 ? Math.min(1, Math.max(0, scrollTop / cachedDocHeight)) : 0;
+      const pct = ratio * 100;
+      const trainPct = Math.max(4, Math.min(96, pct));
+      const trainX = (trainPct / 100) * cachedBarWidth;
+
+      if (scrollTrackFill) scrollTrackFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (scrollTrainIcon) scrollTrainIcon.style.transform = `translate3d(${trainX.toFixed(1)}px, 0, 0) translateX(-50%)`;
+
+      const probeY = scrollTop + 160;
+      let activeId = 'home';
+      for (let i = 0; i < cachedSections.length; i++) {
+        if (probeY >= cachedSections[i].top) activeId = cachedSections[i].id;
+      }
+
+      if (activeId !== lastActiveId) {
+        lastActiveId = activeId;
+        desktopNavLinks.forEach(link => {
+          const isCurrent = link.getAttribute('href') === `#${activeId}`;
+          link.classList.toggle('border-signal', isCurrent);
+          link.classList.toggle('text-navy', isCurrent);
+          link.classList.toggle('border-transparent', !isCurrent);
+        });
+
+        mobileNavLinks.forEach(link => {
+          const isCurrent = link.getAttribute('href') === `#${activeId}`;
+          link.classList.toggle('bg-signal/10', isCurrent);
+          link.classList.toggle('text-signal', isCurrent);
+        });
+      }
+    }
+
+    function onScrollFrame() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollspy);
+      }
+    }
+
+    recomputeLayoutMetrics();
+    window.addEventListener('scroll', onScrollFrame, { passive: true });
+    window.addEventListener('resize', () => {
+      recomputeLayoutMetrics();
+      onScrollFrame();
+    }, { passive: true });
+    window.addEventListener('load', () => {
+      recomputeLayoutMetrics();
+      updateScrollspy();
+    });
     updateScrollspy();
 
     document.getElementById('backToTopBtn')?.addEventListener('click', () => {
@@ -1993,18 +2030,20 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Magnetic Button Hover Effect
-    document.querySelectorAll('.magnetic-btn').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
-        btn.style.transform = `translate(${x}px, ${y}px)`;
+    // Magnetic Button Hover Effect (Desktop fine pointer only)
+    if (hasFinePointer) {
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
+          btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate3d(0px, 0px, 0)';
+        });
       });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = 'translate(0px, 0px)';
-      });
-    });
+    }
 
     // Mobile Menu
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -2404,23 +2443,35 @@
     renderTicketPlatformPills();
     updateTicketPreview();
 
-    // 3D Tilt + Holographic Foil Sheen Tracking
-    liveTicketCard?.addEventListener('mousemove', (e) => {
-      const rect = liveTicketCard.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width;
-      const py = (e.clientY - rect.top) / rect.height;
-      liveTicketCard.style.setProperty('--mx', `${px * 100}%`);
-      liveTicketCard.style.setProperty('--my', `${py * 100}%`);
-      liveTicketCard.style.transform = `rotateY(${(px - 0.5) * 8}deg) rotateX(${-(py - 0.5) * 8}deg)`;
-    });
-    liveTicketCard?.addEventListener('mouseleave', () => {
-      liveTicketCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
-    });
+    // 3D Tilt + Holographic Foil Sheen Tracking (Desktop fine pointer only)
+    if (hasFinePointer) {
+      liveTicketCard?.addEventListener('mousemove', (e) => {
+        const rect = liveTicketCard.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        liveTicketCard.style.setProperty('--mx', `${px * 100}%`);
+        liveTicketCard.style.setProperty('--my', `${py * 100}%`);
+        liveTicketCard.style.transform = `rotateY(${(px - 0.5) * 8}deg) rotateX(${-(py - 0.5) * 8}deg)`;
+      });
+      liveTicketCard?.addEventListener('mouseleave', () => {
+        liveTicketCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
 
-    // Preload logo synchronously for instant canvas export
-    window._cachedCodefestLogo = new Image();
-    window._cachedCodefestLogo.crossOrigin = 'anonymous';
-    window._cachedCodefestLogo.src = '/codefest-logo.png';
+    // Idle-load logo so initial page paint stays uncontended while keeping instant PNG canvas export
+    window._cachedCodefestLogo = null;
+    function preloadCodefestLogo() {
+      if (window._cachedCodefestLogo) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = '/codefest-logo.png';
+      window._cachedCodefestLogo = img;
+    }
+    window.addEventListener('load', () => {
+      if ('requestIdleCallback' in window) requestIdleCallback(preloadCodefestLogo);
+      else setTimeout(preloadCodefestLogo, 400);
+    });
+    passengerNameInput?.addEventListener('focus', preloadCodefestLogo, { once: true });
 
     // Download High-Res PNG Ticket + Station Chime + Confetti + Instagram Story Challenge Modal
     document.getElementById('downloadTicketBtn')?.addEventListener('click', () => {
@@ -2718,27 +2769,27 @@
 
     // ==================== 11. LANYARD ID CARDS FOR LEADS & VOLUNTEERS ====================
     const departmentLeads = [
-      { name: 'Arpita Mukund Jondhale', role: 'Media, Scripts & Content Lead', badgeId: 'CF26-L01', headerBg: 'bg-devblue', initials: 'AJ', image: '/team/Arpita Jondhale.png' },
-      { name: 'Supriya Shahane', role: 'Outreach & Sponsorship Lead', badgeId: 'CF26-L02', headerBg: 'bg-devgreen', initials: 'SS', image: '/team/Supriya Shahane.jpg' },
-      { name: 'Rajesh Kumbhar', role: 'Registration & Outreach Lead', badgeId: 'CF26-L03', headerBg: 'bg-signal', initials: 'RK', image: '/team/Rajesh Kumbhar.jpg' },
-      { name: 'Sanjivani Jadhav', role: 'Digital Reach & Tech Lead', badgeId: 'CF26-L04', headerBg: 'bg-devamber', initials: 'SJ', image: '/team/Sanjivani Jadhav.png' }
+      { name: 'Arpita Mukund Jondhale', role: 'Media, Scripts & Content Lead', badgeId: 'CF26-L01', headerBg: 'bg-devblue', initials: 'AJ', image: '/team/Arpita Jondhale.webp' },
+      { name: 'Supriya Shahane', role: 'Outreach & Sponsorship Lead', badgeId: 'CF26-L02', headerBg: 'bg-devgreen', initials: 'SS', image: '/team/Supriya Shahane.webp' },
+      { name: 'Rajesh Kumbhar', role: 'Registration & Outreach Lead', badgeId: 'CF26-L03', headerBg: 'bg-signal', initials: 'RK', image: '/team/Rajesh Kumbhar.webp' },
+      { name: 'Sanjivani Jadhav', role: 'Digital Reach & Tech Lead', badgeId: 'CF26-L04', headerBg: 'bg-devamber', initials: 'SJ', image: '/team/Sanjivani Jadhav.webp' }
     ];
 
     const coreVolunteers = [
-      { name: 'Sandip Ayewar', role: 'Core Crew', id: 'CF26-005', color: 'bg-devblue', initials: 'SA', image: '/team/Sandip Ayewar.jpeg' },
-      { name: 'Vaishnavi Udawant', role: 'Media & Content', id: 'CF26-006', color: 'bg-signal', initials: 'VU', image: '/team/VAISHNAVI UDAVANT.png' },
-      { name: 'Radhika Deshmukh', role: 'Design & Promo', id: 'CF26-007', color: 'bg-devgreen', initials: 'RD', image: '/team/Radhika Deshmukh.png' },
-      { name: 'Samruddhi Chandajkar', role: 'Tech & Codelabs', id: 'CF26-008', color: 'bg-devamber', initials: 'SC', image: '/team/Samruddhi Chandajkar.jpg' },
-      { name: 'Siddi Yaseen Hussain', role: 'Campus Outreach', id: 'CF26-009', color: 'bg-devblue', initials: 'SH', image: '/team/Yaseen Hussain.png' },
-      { name: 'Sayyed Rehan Hashmi', role: 'Sponsorships', id: 'CF26-010', color: 'bg-signal', initials: 'RH', image: '/team/Rehan Hashmi.jpg' },
-      { name: 'Tanmay Ilag', role: 'Stage & Operations', id: 'CF26-011', color: 'bg-devgreen', initials: 'TI', image: '/team/Tanmay Ilag.png' },
-      { name: 'Rohini Suryawanshi', role: 'Registration Desk', id: 'CF26-014', color: 'bg-signal', initials: 'RS', image: '/team/Rohini Suryawanshi.jpg' },
-      { name: 'Sarvadnya Kshirsagar', role: 'Campus Promo', id: 'CF26-015', color: 'bg-devgreen', initials: 'SK', image: '/team/Sarvadnya Kshirsagar.jpg' }
+      { name: 'Sandip Ayewar', role: 'Core Crew', id: 'CF26-005', color: 'bg-devblue', initials: 'SA', image: '/team/Sandip Ayewar.webp' },
+      { name: 'Vaishnavi Udawant', role: 'Media & Content', id: 'CF26-006', color: 'bg-signal', initials: 'VU', image: '/team/VAISHNAVI UDAVANT.webp' },
+      { name: 'Radhika Deshmukh', role: 'Design & Promo', id: 'CF26-007', color: 'bg-devgreen', initials: 'RD', image: '/team/Radhika Deshmukh.webp' },
+      { name: 'Samruddhi Chandajkar', role: 'Tech & Codelabs', id: 'CF26-008', color: 'bg-devamber', initials: 'SC', image: '/team/Samruddhi Chandajkar.webp' },
+      { name: 'Siddi Yaseen Hussain', role: 'Campus Outreach', id: 'CF26-009', color: 'bg-devblue', initials: 'SH', image: '/team/Yaseen Hussain.webp' },
+      { name: 'Sayyed Rehan Hashmi', role: 'Sponsorships', id: 'CF26-010', color: 'bg-signal', initials: 'RH', image: '/team/Rehan Hashmi.webp' },
+      { name: 'Tanmay Ilag', role: 'Stage & Operations', id: 'CF26-011', color: 'bg-devgreen', initials: 'TI', image: '/team/Tanmay Ilag.webp' },
+      { name: 'Rohini Suryawanshi', role: 'Registration Desk', id: 'CF26-014', color: 'bg-signal', initials: 'RS', image: '/team/Rohini Suryawanshi.webp' },
+      { name: 'Sarvadnya Kshirsagar', role: 'Campus Promo', id: 'CF26-015', color: 'bg-devgreen', initials: 'SK', image: '/team/Sarvadnya Kshirsagar.webp' }
     ];
 
     function buildLanyardCardHTML(person, isLead = false) {
       const avatarHTML = person.image
-        ? `<img src="${person.image}" alt="${person.name}" class="w-full h-full object-cover object-top" loading="lazy" />`
+        ? `<img src="${person.image}" alt="${person.name}" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover object-top bg-slate-200" />`
         : `<span>${person.initials}</span>`;
       return `
         <div class="relative pt-3 group">
@@ -2841,6 +2892,7 @@
           body.classList.toggle('opacity-0', isOpen);
           btn.setAttribute('aria-expanded', String(!isOpen));
           icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+          setTimeout(recomputeLayoutMetrics, 320);
         });
       });
     }
@@ -2956,19 +3008,21 @@
 
     attendeeNameInput?.addEventListener('input', updateAttendeeCard);
     attendeeRoleInput?.addEventListener('input', updateAttendeeCard);
-    // 3D Tilt + Holographic Foil Sheen for Attendee Card too
+    // 3D Tilt + Holographic Foil Sheen for Attendee Card (Desktop fine pointer only)
     const liveAttendeeCard = document.getElementById('liveAttendeeCard');
-    liveAttendeeCard?.addEventListener('mousemove', (e) => {
-      const rect = liveAttendeeCard.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width;
-      const py = (e.clientY - rect.top) / rect.height;
-      liveAttendeeCard.style.setProperty('--mx', `${px * 100}%`);
-      liveAttendeeCard.style.setProperty('--my', `${py * 100}%`);
-      liveAttendeeCard.style.transform = `rotateY(${(px - 0.5) * 8}deg) rotateX(${-(py - 0.5) * 8}deg)`;
-    });
-    liveAttendeeCard?.addEventListener('mouseleave', () => {
-      liveAttendeeCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
-    });
+    if (hasFinePointer) {
+      liveAttendeeCard?.addEventListener('mousemove', (e) => {
+        const rect = liveAttendeeCard.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        liveAttendeeCard.style.setProperty('--mx', `${px * 100}%`);
+        liveAttendeeCard.style.setProperty('--my', `${py * 100}%`);
+        liveAttendeeCard.style.transform = `rotateY(${(px - 0.5) * 8}deg) rotateX(${-(py - 0.5) * 8}deg)`;
+      });
+      liveAttendeeCard?.addEventListener('mouseleave', () => {
+        liveAttendeeCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
 
     let attendeePhotoImg = null;
     attendeePhotoInput?.addEventListener('change', (e) => {
@@ -3178,14 +3232,17 @@
       cardTabPanel?.classList.add('hidden');
       tabTicketBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all';
       tabCardBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
+      recomputeLayoutMetrics();
     });
 
     tabCardBtn?.addEventListener('click', () => {
       playClickSound();
+      preloadCodefestLogo();
       cardTabPanel?.classList.remove('hidden');
       ticketTabPanel?.classList.add('hidden');
       tabCardBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all';
       tabTicketBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
+      recomputeLayoutMetrics();
     });
 
     passengerNameInput?.addEventListener('input', (e) => {
@@ -3203,6 +3260,7 @@
     });
   </script>
   <script type="module">
+    import '/src/icons.js';
     import { inject } from '@vercel/analytics';
     inject();
   </script>
