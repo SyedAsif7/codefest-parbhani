@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call for Sponsors & Partners | CODEFEST PARBHANI 2026 — Parbhani Tech Junction</title>
+  <link rel="icon" type="image/png" href="/codefest-logo.png" />
+  <meta name="description" content="Partner with CODEFEST PARBHANI 2026: Walk with AI. Sponsor Parbhani's first and biggest AI Festival with stage branding, exhibition stalls, and digital reach." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://codefest-parbhani.vercel.app/sponsors" />
+  <meta property="og:title" content="Call for Sponsors & Partners | CODEFEST PARBHANI 2026" />
+  <meta property="og:description" content="Power Parbhani's first and biggest AI Festival. Get direct brand visibility through stage branding, social media reels, and on-ground stalls." />
+  <meta property="og:image" content="https://codefest-parbhani.vercel.app/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Call for Sponsors & Partners | CODEFEST PARBHANI 2026" />
+  <meta name="twitter:description" content="Power Parbhani's first and biggest AI Festival." />
+  <meta name="twitter:image" content="https://codefest-parbhani.vercel.app/og-banner.png" />
+  <!-- Google Fonts: Non-blocking Load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  </noscript>
+  <link rel="stylesheet" href="/src/index.css" />
+</head>
+<body class="antialiased selection:bg-signal selection:text-white bg-gradient-to-b from-[#E3F1FF] via-[#F5FAFF] to-white min-h-screen flex flex-col">
+
+  <!-- ==================== FIXED HEADER ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-navy flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M13 10L6 18L13 26" stroke="#1A73E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23 10L30 18L23 26" stroke="#FF5A1F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="18" r="3.2" fill="#16A34A"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-navy flex items-center gap-1.5 whitespace-nowrap">
+            <span>CODEFEST</span>
+            <span class="text-[10px] sm:text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-signal/10 text-signal whitespace-nowrap">PBN JN</span>
+          </div>
+          <p class="hidden sm:block text-[11px] font-medium text-slate-500 whitespace-nowrap">Parbhani Tech Junction · Train No. CF26</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="/" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Home</a>
+        <a href="/speakers" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">Become a Speaker</a>
+        <a href="/sponsors" class="py-1 border-b-2 border-signal text-navy font-bold">Partner With Us</a>
+        <a href="/#faq" class="hover:text-navy transition-colors py-1 border-b-2 border-transparent">FAQ</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="https://konfhub.com/codefest-parbhani" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-sm whitespace-nowrap shrink-0 transition-colors">
+          <span>Get Ticket</span>
+          <i data-lucide="train-front" class="w-4 h-4 text-signal"></i>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+                class="lg:hidden p-2 rounded-xl border border-slate-200 text-navy hover:bg-slate-100">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-5 py-4 space-y-2">
+      <div class="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700">
+        <a href="/" class="py-2 px-3 rounded-lg hover:bg-mist">Home</a>
+        <a href="/speakers" class="py-2 px-3 rounded-lg hover:bg-mist">Become a Speaker</a>
+        <a href="/sponsors" class="py-2 px-3 rounded-lg bg-signal/10 text-signal font-bold">Partner With Us</a>
+        <a href="/#faq" class="py-2 px-3 rounded-lg hover:bg-mist">FAQ</a>
+      </div>
+    </div>
+
+    <!-- Railway Track Accent Bar -->
+    <div class="relative w-full h-1.5 bg-slate-100 border-t border-slate-200/70">
+      <div class="h-full w-full bg-gradient-to-r from-devblue via-signal to-devgreen opacity-85"></div>
+    </div>
+  </header>
+  <div class="h-[71px] sm:h-[87px]" aria-hidden="true"></div>
+
+  <!-- ==================== MAIN CONTENT: CALL FOR SPONSORS & PARTNERS ==================== -->
+  <main class="flex-1 py-8 sm:py-14 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Top Back Link & Route Indicator -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <a href="/" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-navy hover:text-signal transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Back to Parbhani Tech Junction</span>
+        </a>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 font-mono text-[11px] font-bold text-slate-600 shadow-xs">
+          <i data-lucide="train-front" class="w-3.5 h-3.5 text-signal"></i>
+          <span>TRAIN CF26 · BRAND PARTNERSHIPS</span>
+        </span>
+      </div>
+
+      <!-- Page Header -->
+      <div class="space-y-4 mb-8 sm:mb-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase shadow-xs">
+          <i data-lucide="handshake" class="w-3.5 h-3.5"></i>
+          <span>PARTNER WITH US</span>
+        </span>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-navy leading-tight">
+          Call for Sponsors &amp; Partners
+        </h1>
+
+        <p class="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Power Parbhani's first and biggest AI Festival. Get direct brand visibility through stage branding, social media reels, and on-ground stalls.
+        </p>
+
+        <!-- Quick Value Chips -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy shadow-xs">
+            <i data-lucide="megaphone" class="w-3.5 h-3.5 text-signal"></i>
+            <span>Main Stage &amp; Reels Reach</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy shadow-xs">
+            <i data-lucide="store" class="w-3.5 h-3.5 text-devgreen"></i>
+            <span>Live Demo &amp; Exhibition Stalls</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy shadow-xs">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-devblue"></i>
+            <span>300+ Tech Youth &amp; Builders</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Ticket-Style Sponsor Form Card -->
+      <div id="sponsorFormCard" class="bg-white rounded-[2rem] border-2 border-slate-200/90 shadow-2xl overflow-hidden">
+        <!-- Midnight Navy Railway Banner -->
+        <div class="bg-navy text-white px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 font-mono text-xs font-bold tracking-wider">
+            <i data-lucide="ticket" class="w-4 h-4 text-signal"></i>
+            <span>EXPRESS PARTNER INQUIRY · PBN JN</span>
+          </div>
+          <span class="font-mono text-[11px] font-bold text-amber-300 tracking-wider">2-MIN FAST BOARDING</span>
+        </div>
+
+        <form id="sponsorPartnerForm" novalidate class="p-6 sm:p-8 space-y-6">
+          <!-- Section 1: Business & Contact Info -->
+          <div class="space-y-5">
+            <div class="flex items-center gap-2 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+              <span>01 · BRAND &amp; CONTACT DETAILS</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <!-- Brand / Business Name -->
+              <div>
+                <label for="spnBrandName" class="block text-xs font-bold text-navy mb-2">
+                  Brand / Business Name <span class="text-signal">*</span>
+                </label>
+                <div class="relative">
+                  <i data-lucide="building-2" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="spnBrandName" name="brandName" type="text" required autocomplete="organization"
+                         placeholder="Your company, institute, or brand"
+                         class="w-full pl-10 pr-4 py-3 rounded-xl bg-mist border border-slate-200 text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-signal focus:bg-white transition-colors" />
+                </div>
+                <p data-error-for="brandName" class="hidden mt-1.5 text-xs font-semibold text-devred"></p>
+              </div>
+
+              <!-- Contact Person Name -->
+              <div>
+                <label for="spnContactName" class="block text-xs font-bold text-navy mb-2">
+                  Contact Person Name <span class="text-signal">*</span>
+                </label>
+                <input id="spnContactName" name="contactName" type="text" required autocomplete="name"
+                       placeholder="Full name"
+                       class="w-full px-4 py-3 rounded-xl bg-mist border border-slate-200 text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-signal focus:bg-white transition-colors" />
+                <p data-error-for="contactName" class="hidden mt-1.5 text-xs font-semibold text-devred"></p>
+              </div>
+
+              <!-- Phone / WhatsApp Number -->
+              <div>
+                <label for="spnPhone" class="block text-xs font-bold text-navy mb-2">
+                  Phone / WhatsApp Number <span class="text-signal">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-bold text-slate-500">+91</span>
+                  <input id="spnPhone" name="phone" type="tel" required inputmode="numeric" autocomplete="tel-national"
+                         placeholder="10-digit mobile number"
+                         class="w-full pl-12 pr-4 py-3 rounded-xl bg-mist border border-slate-200 text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-signal focus:bg-white transition-colors" />
+                </div>
+                <p data-error-for="phone" class="hidden mt-1.5 text-xs font-semibold text-devred"></p>
+              </div>
+
+              <!-- Email Address (Optional) -->
+              <div>
+                <label for="spnEmail" class="block text-xs font-bold text-navy mb-2">
+                  Email Address <span class="text-slate-400 font-normal">(Optional)</span>
+                </label>
+                <input id="spnEmail" name="email" type="email" autocomplete="email"
+                       placeholder="partner@company.com"
+                       class="w-full px-4 py-3 rounded-xl bg-mist border border-slate-200 text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-signal focus:bg-white transition-colors" />
+                <p data-error-for="email" class="hidden mt-1.5 text-xs font-semibold text-devred"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Perforated Ticket Divider -->
+          <div class="relative border-t-2 border-dashed border-slate-200 -mx-6 sm:-mx-8 my-2">
+            <div class="ticket-notch-left bg-[#EFF6FF] border-r-2 border-slate-200"></div>
+            <div class="ticket-notch-right bg-[#EFF6FF] border-l-2 border-slate-200"></div>
+          </div>
+
+          <!-- Section 2: Partnership Tiers & Callback Time -->
+          <div class="space-y-5">
+            <div class="flex items-center gap-2 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+              <span>02 · PARTNERSHIP OPTIONS &amp; CALLBACK</span>
+            </div>
+
+            <!-- Partnership Interest Multi-Select Checkboxes -->
+            <div>
+              <span class="block text-xs font-bold text-navy mb-2">
+                Partnership Interest <span class="text-signal">*</span>
+                <span class="text-slate-400 font-normal">(Select all that apply)</span>
+              </span>
+
+              <div data-checkbox-group="partnershipInterest" class="grid sm:grid-cols-2 gap-2.5 rounded-2xl transition-all">
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-mist border border-slate-200 cursor-pointer hover:border-signal has-[:checked]:border-signal has-[:checked]:bg-signal/5 transition-all">
+                  <input type="checkbox" name="partnershipInterest" value="Title Express Partner" class="w-4 h-4 accent-[#FF5A1F] rounded" />
+                  <span class="text-xs sm:text-sm font-bold text-navy">Title Express Partner</span>
+                </label>
+
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-mist border border-slate-200 cursor-pointer hover:border-signal has-[:checked]:border-signal has-[:checked]:bg-signal/5 transition-all">
+                  <input type="checkbox" name="partnershipInterest" value="Platform Sponsor" class="w-4 h-4 accent-[#FF5A1F] rounded" />
+                  <span class="text-xs sm:text-sm font-bold text-navy">Platform Sponsor</span>
+                </label>
+
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-mist border border-slate-200 cursor-pointer hover:border-signal has-[:checked]:border-signal has-[:checked]:bg-signal/5 transition-all">
+                  <input type="checkbox" name="partnershipInterest" value="Stall / Exhibition Booth" class="w-4 h-4 accent-[#FF5A1F] rounded" />
+                  <span class="text-xs sm:text-sm font-bold text-navy">Stall / Exhibition Booth</span>
+                </label>
+
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-mist border border-slate-200 cursor-pointer hover:border-signal has-[:checked]:border-signal has-[:checked]:bg-signal/5 transition-all">
+                  <input type="checkbox" name="partnershipInterest" value="Goodies / Merch / Swag Partner" class="w-4 h-4 accent-[#FF5A1F] rounded" />
+                  <span class="text-xs sm:text-sm font-bold text-navy">Goodies / Merch / Swag Partner</span>
+                </label>
+
+                <label class="sm:col-span-2 flex items-center gap-3 p-3.5 rounded-xl bg-mist border border-slate-200 cursor-pointer hover:border-signal has-[:checked]:border-signal has-[:checked]:bg-signal/5 transition-all">
+                  <input type="checkbox" name="partnershipInterest" value="Custom / Community Partner" class="w-4 h-4 accent-[#FF5A1F] rounded" />
+                  <span class="text-xs sm:text-sm font-bold text-navy">Custom / Community Partner</span>
+                </label>
+              </div>
+              <p data-error-for="partnershipInterest" class="hidden mt-1.5 text-xs font-semibold text-devred"></p>
+            </div>
+
+            <!-- Best Time for a Quick 5-Min Call / Meet -->
+            <div>
+              <label for="spnBestCallTime" class="block text-xs font-bold text-navy mb-2">
+                Best Time for a Quick 5-Min Call / Meet <span class="text-signal">*</span>
+              </label>
+              <div class="relative">
+                <i data-lucide="clock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <select id="spnBestCallTime" name="bestCallTime" required
+                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-mist border border-slate-200 text-sm text-navy font-medium focus:outline-none focus:border-signal focus:bg-white transition-colors">
+                  <option value="">Select preferred time window</option>
+                  <option value="Morning 10 AM–1 PM">Morning 10 AM–1 PM</option>
+                  <option value="Afternoon 1 PM–5 PM">Afternoon 1 PM–5 PM</option>
+                  <option value="Evening 5 PM–8 PM">Evening 5 PM–8 PM</option>
+                  <option value="Anytime">Anytime</option>
+                </select>
+              </div>
+              <p data-error-for="bestCallTime" class="hidden mt-1.5 text-xs font-semibold text-devred"></p>
+            </div>
+
+            <!-- Message / Notes (Optional) -->
+            <div>
+              <label for="spnNotes" class="block text-xs font-bold text-navy mb-2">
+                Message / Notes <span class="text-slate-400 font-normal">(Optional)</span>
+              </label>
+              <textarea id="spnNotes" name="notes" rows="3"
+                        placeholder="Any specific goals, booth needs, or questions you want us to bring to the call."
+                        class="w-full px-4 py-3 rounded-xl bg-mist border border-slate-200 text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-signal focus:bg-white transition-colors resize-y"></textarea>
+            </div>
+          </div>
+
+          <!-- Submission Error Banner -->
+          <div id="sponsorServerError" class="hidden rounded-2xl bg-red-50 border border-devred/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-devred font-semibold">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+              <span>Could not submit right now. Please try again or reach us directly on WhatsApp.</span>
+            </div>
+            <a id="sponsorErrorWhatsApp" href="https://wa.me/918788740090" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-devgreen text-white text-xs font-bold hover:opacity-95">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>WhatsApp Team</span>
+            </a>
+          </div>
+
+          <!-- Submit Bar -->
+          <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-slate-100">
+            <p class="text-xs text-slate-500 flex items-center gap-1.5">
+              <i data-lucide="phone" class="w-4 h-4 text-signal shrink-0"></i>
+              <span>Direct Sponsor Desk: +91 8788740090</span>
+            </p>
+
+            <button id="sponsorSubmitBtn" type="submit"
+                    class="inline-flex items-center justify-center gap-2.5 bg-signal hover:bg-[#e04810] text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-signal/25 transition-all cursor-pointer">
+              <i id="sponsorSubmitSpinner" data-lucide="loader-2" class="hidden w-4 h-4 animate-spin"></i>
+              <span id="sponsorSubmitLabel">Submit Partnership Inquiry</span>
+              <i id="sponsorSubmitArrow" data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Ticket-Style Confirmation Card (Hidden Until Submission Succeeds) -->
+      <div id="sponsorConfirmationCard" class="hidden bg-white rounded-[2rem] border-2 border-navy shadow-2xl overflow-hidden">
+        <div class="bg-navy text-white px-6 sm:px-8 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2 font-mono text-xs font-bold tracking-wider">
+            <i data-lucide="train-front" class="w-4 h-4 text-signal"></i>
+            <span>PARTNER REQUEST LOGGED · TRAIN CF26</span>
+          </div>
+          <span id="confirmRefCode" class="font-mono text-xs font-bold text-amber-300">CF26-SPN</span>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-devgreen/15 text-devgreen flex items-center justify-center shrink-0">
+              <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <div class="space-y-1">
+              <div class="font-mono text-[11px] font-bold text-devgreen uppercase tracking-wider">PARTNERSHIP ENQUIRY SENT</div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy">
+                Application Received! Our team will reach out shortly.
+              </h2>
+            </div>
+          </div>
+
+          <div class="relative border-t-2 border-dashed border-slate-200 -mx-6 sm:-mx-8">
+            <div class="ticket-notch-left bg-[#EFF6FF] border-r-2 border-slate-200"></div>
+            <div class="ticket-notch-right bg-[#EFF6FF] border-l-2 border-slate-200"></div>
+          </div>
+
+          <!-- Confirmation Stub Details -->
+          <div class="grid sm:grid-cols-3 gap-4 bg-mist rounded-2xl p-4 sm:p-5 border border-slate-200/80">
+            <div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 uppercase">CONTACT PERSON</div>
+              <div id="confirmApplicantName" class="font-display font-bold text-sm sm:text-base text-navy mt-0.5 truncate">-</div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 uppercase">FORM CATEGORY</div>
+              <div id="confirmFormType" class="font-mono font-bold text-xs sm:text-sm text-signal mt-0.5">SPONSOR &amp; PARTNER</div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] font-bold text-slate-400 uppercase">BRAND &amp; TIER</div>
+              <div id="confirmSecondaryDetail" class="font-semibold text-xs sm:text-sm text-navy mt-0.5 truncate">-</div>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Need our sponsorship deck immediately or want to lock a platform slot faster? Tap below to message us directly on WhatsApp.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a id="confirmWhatsAppBtn" href="https://wa.me/918788740090" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 bg-devgreen hover:opacity-95 text-white font-bold text-sm px-6 py-3.5 rounded-full shadow-lg shadow-devgreen/20 transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Chat on WhatsApp (+91 8788740090)</span>
+            </a>
+
+            <button id="sponsorResetBtn" type="button"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-slate-300 text-navy font-bold text-sm hover:bg-mist transition-colors cursor-pointer">
+              <span>Submit Another Enquiry</span>
+            </button>
+
+            <a href="/" class="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 text-sm font-bold text-slate-600 hover:text-navy transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Back to Home</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-navy text-white border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <a href="/" class="font-display font-extrabold text-xl tracking-tight">
+          &lt;CODE<span class="text-signal">FEST</span>/&gt; <span class="text-slate-400 font-normal text-sm">Parbhani 2026</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-300">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <a href="/speakers" class="hover:text-white transition-colors">Become a Speaker</a>
+          <a href="/sponsors" class="text-signal font-bold">Partner With Us / Sponsors</a>
+          <a href="https://konfhub.com/codefest-parbhani" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Get Ticket</a>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a href="https://wa.me/918788740090" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+             class="w-9 h-9 rounded-full border border-slate-700 hover:border-devgreen hover:text-devgreen flex items-center justify-center transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+          <a href="mailto:codefestparbhani@gmail.com" aria-label="Email"
+             class="w-9 h-9 rounded-full border border-slate-700 hover:border-devblue hover:text-devblue flex items-center justify-center transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </a>
+          <a href="tel:+918788740090" aria-label="Call +91 8788740090"
+             class="w-9 h-9 rounded-full border border-slate-700 hover:border-signal hover:text-signal flex items-center justify-center transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 text-[11px] text-slate-400">
+        <div>Parbhani Tech Junction · Parbhani, Maharashtra · Enquiry: +91 8788740090</div>
+        <div>© 2026 CodeFest Parbhani · Walk with AI</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import '/src/icons.js';
+    import { initSubpageNav, initApplicationForm } from '/src/application-form.js';
+    import { inject } from '@vercel/analytics';
+
+    inject();
+    initSubpageNav();
+
+    initApplicationForm({
+      formId: 'sponsorPartnerForm',
+      formCardId: 'sponsorFormCard',
+      confirmationCardId: 'sponsorConfirmationCard',
+      submitBtnId: 'sponsorSubmitBtn',
+      submitLabelId: 'sponsorSubmitLabel',
+      submitSpinnerId: 'sponsorSubmitSpinner',
+      submitArrowId: 'sponsorSubmitArrow',
+      submitIdleText: 'Submit Partnership Inquiry',
+      serverErrorId: 'sponsorServerError',
+      serverErrorWhatsAppId: 'sponsorErrorWhatsApp',
+      resetBtnId: 'sponsorResetBtn',
+      formTypeLabel: 'Sponsor & Partner Application',
+      refPrefix: 'CF26-SPN',
+      waDetailLabel: 'Brand & Interest',
+      getApplicantName: (data) => data.contactName,
+      getSecondarySummary: (data) => `${data.brandName} · ${data.partnershipInterest}`,
+      rules: [
+        { name: 'brandName', required: true, message: 'Please enter your brand or business name.' },
+        { name: 'contactName', required: true, message: 'Please enter the contact person name.' },
+        { name: 'phone', type: 'phone', required: true, message: 'Please enter a valid 10-digit mobile number.' },
+        { name: 'email', type: 'email', required: false },
+        { name: 'partnershipInterest', type: 'checkbox-group', required: true, message: 'Please choose at least one partnership interest.' },
+        { name: 'bestCallTime', required: true, message: 'Please select the best time for a quick call.' },
+        { name: 'notes', required: false },
+      ],
+    });
+  </script>
+</body>
+</html>
