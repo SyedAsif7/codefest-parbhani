@@ -4,8 +4,13 @@
  * Formspree submission with loading spinner, and ticket-style confirmation state + WhatsApp fallback.
  */
 
-// Replace with a dedicated Formspree, Web3Forms, Google Sheets Webhook, or Supabase endpoint anytime.
+// Primary Formspree endpoint (emails notifications + stores dashboard backup)
 const APPLICATION_ENDPOINT = 'https://formspree.io/f/xzeggwyd';
+// Optional Google Apps Script Web App URLs to auto-save rows into separate Speakers & Sponsors Sheets
+const SHEET_WEBHOOKS = {
+  speakers: '',
+  sponsors: '',
+};
 const WHATSAPP_NUMBER = '918788740090';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
@@ -222,25 +227,50 @@ export function initApplicationForm(config) {
 
     if (serverErrorWhatsApp) serverErrorWhatsApp.href = waHref;
 
-    setSubmitting(true);
-    try {
-      const response = await fetch(APPLICATION_ENDPOINT, {
+    const submissionBody = {
+      _subject: `[CodeFest Parbhani 2026] New ${config.formTypeLabel} — ${applicantName}`,
+      formType: config.formTypeLabel,
+      sheetTarget: config.sheetKey || 'general',
+      referenceId: refCode,
+      submittedAt: new Date().toISOString(),
+      ...payload,
+    };
+
+    const sheetUrl = config.sheetKey ? SHEET_WEBHOOKS[config.sheetKey] : '';
+    const requests = [
+      fetch(APPLICATION_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          _subject: `[CodeFest Parbhani 2026] New ${config.formTypeLabel} — ${applicantName}`,
-          formType: config.formTypeLabel,
-          referenceId: refCode,
-          submittedAt: new Date().toISOString(),
-          ...payload,
-        }),
-      });
+        body: JSON.stringify(submissionBody),
+      }).then((res) => {
+        if (!res.ok) throw new Error(`Formspree error: ${res.status}`);
+        return res;
+      }),
+    ];
 
-      if (!response.ok) {
-        throw new Error(`Submission returned status ${response.status}`);
+    if (sheetUrl) {
+      requests.push(
+        fetch(sheetUrl, {
+          method: 'POST',
+          // text/plain avoids CORS preflight on Google Apps Script Web App endpoints
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(submissionBody),
+        }).then((res) => {
+          if (!res.ok) throw new Error(`Sheet webhook error: ${res.status}`);
+          return res;
+        })
+      );
+    }
+
+    setSubmitting(true);
+    try {
+      const results = await Promise.allSettled(requests);
+      const anySucceeded = results.some((r) => r.status === 'fulfilled');
+      if (!anySucceeded) {
+        throw new Error('All submission targets failed');
       }
 
       // Populate ticket-style confirmation stub
