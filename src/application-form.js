@@ -6,10 +6,12 @@
 
 // Primary Formspree endpoint (emails notifications + stores dashboard backup)
 const APPLICATION_ENDPOINT = 'https://formspree.io/f/xzeggwyd';
-// Optional Google Apps Script Web App URLs to auto-save rows into separate Speakers & Sponsors Sheets
+// Google Apps Script Web App URL routing /speakers and /sponsors into separate Google Sheets
+const GOOGLE_SHEETS_WEBAPP_URL =
+  'https://script.google.com/macros/s/AKfycbzZtOP5fPJgRs3nUWz-3c4DDQe3bzU3QqZDIfWj0-j8kF2SYvuDhCw2FwBf-Xv8T_KL/exec';
 const SHEET_WEBHOOKS = {
-  speakers: '',
-  sponsors: '',
+  speakers: GOOGLE_SHEETS_WEBAPP_URL,
+  sponsors: GOOGLE_SHEETS_WEBAPP_URL,
 };
 const WHATSAPP_NUMBER = '918788740090';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
