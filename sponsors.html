@@ -205,6 +205,23 @@
                 <p data-error-for="email" class="hidden mt-1.5 text-xs font-semibold text-devred"></p>
               </div>
             </div>
+
+            <!-- Business Instagram ID (Optional) -->
+            <div>
+              <label for="spnInstagram" class="block text-xs font-bold text-navy mb-2">
+                Business Instagram ID <span class="text-slate-400 font-normal">(Optional)</span>
+              </label>
+              <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+                <input id="spnInstagram" name="instagramHandle" type="text"
+                       placeholder="@yourbusiness or https://instagram.com/yourbusiness"
+                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-mist border border-slate-200 text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-signal focus:bg-white transition-colors" />
+              </div>
+            </div>
           </div>
 
           <!-- Perforated Ticket Divider -->
@@ -455,6 +472,7 @@
         { name: 'contactName', required: true, message: 'Please enter the contact person name.' },
         { name: 'phone', type: 'phone', required: true, message: 'Please enter a valid 10-digit mobile number.' },
         { name: 'email', type: 'email', required: false },
+        { name: 'instagramHandle', required: false },
         { name: 'partnershipInterest', type: 'checkbox-group', required: true, message: 'Please choose at least one partnership interest.' },
         { name: 'bestCallTime', required: true, message: 'Please select the best time for a quick call.' },
         { name: 'notes', required: false },
