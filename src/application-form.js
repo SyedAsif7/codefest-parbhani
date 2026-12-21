@@ -254,12 +254,19 @@ export function initApplicationForm(config) {
     ];
 
     if (sheetUrl) {
+      const sheetBody = {
+        ...submissionBody,
+        // Escape leading + / = / - so Google Sheets stores phone numbers as plain text instead of a formula (#ERROR!)
+        phone: submissionBody.phone && /^[+=-]/.test(submissionBody.phone)
+          ? `'${submissionBody.phone}`
+          : submissionBody.phone,
+      };
       requests.push(
         fetch(sheetUrl, {
           method: 'POST',
           // text/plain avoids CORS preflight on Google Apps Script Web App endpoints
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(submissionBody),
+          body: JSON.stringify(sheetBody),
         }).then((res) => {
           if (!res.ok) throw new Error(`Sheet webhook error: ${res.status}`);
           return res;
