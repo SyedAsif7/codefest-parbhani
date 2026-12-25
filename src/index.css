@@ -51,6 +51,17 @@
   animation-play-state: paused;
 }
 
+/* Urgency Headline Ticker Slider */
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 28s linear infinite;
+}
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
 /* Hero Parallax Clouds, Signal Blink & High-Speed Train Motion */
 @keyframes floatCloud {
   0%, 100% { transform: translateX(0px) translateY(0px); }
@@ -181,6 +192,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-conveyor,
+  .animate-ticker,
   .animate-cloud-1,
   .animate-cloud-2,
   .animate-signal,
