@@ -1577,7 +1577,7 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:py-10 space-y-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 md:py-10 space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-6 pb-8 border-b border-slate-800">
         <div class="flex items-center gap-3">
           <div class="bg-white px-3 py-1.5 rounded-xl shadow-xs inline-flex items-center">
@@ -1627,22 +1627,37 @@
     </div>
   </footer>
 
-  <!-- ==================== PERSISTENT FLOATING CORNER PILLS ==================== -->
+  <!-- ==================== STICKY MOBILE BOTTOM BOOKING BAR ==================== -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_24px_rgba(11,25,44,0.12)] px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="min-w-0 leading-tight">
+      <div class="font-mono text-[10px] font-bold text-devgreen uppercase tracking-wide truncate">3 Jan 2027 · Lunch Included</div>
+      <div class="text-xs font-extrabold text-navy mt-0.5 whitespace-nowrap">
+        <span class="text-signal">₹400</span> Student <span class="text-slate-300 mx-1">·</span> <span class="text-navy">₹750</span> VIP
+      </div>
+    </div>
+    <a href="https://konfhub.com/codefest-parbhani" target="_blank" rel="noopener noreferrer"
+       class="shrink-0 inline-flex items-center gap-1.5 bg-signal hover:bg-[#e04810] active:scale-95 text-white font-bold text-xs px-4 py-2.5 rounded-full shadow-md shadow-signal/25 transition-all whitespace-nowrap">
+      <span>Book Now · ₹400</span>
+      <span>→</span>
+    </a>
+  </div>
+
+  <!-- ==================== PERSISTENT FLOATING CORNER PILLS (DESKTOP ONLY) ==================== -->
   <button type="button" id="floatingMapBtn"
-          class="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-40 inline-flex items-center gap-2 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
-    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-devblue/20 text-devblue flex items-center justify-center">
-      <i data-lucide="map-pin" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+          class="hidden md:inline-flex fixed bottom-4 left-4 z-40 items-center gap-2 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-4 py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
+    <span class="w-6 h-6 rounded-full bg-devblue/20 text-devblue flex items-center justify-center">
+      <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
     </span>
-    <span class="text-[11px] sm:text-xs font-bold">Station Map</span>
+    <span class="text-xs font-bold">Station Map</span>
   </button>
 
   <button type="button" id="floatingPassBtn"
-          class="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 inline-flex items-center gap-2 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
-    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-signal text-white flex items-center justify-center">
-      <i data-lucide="ticket" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+          class="hidden md:inline-flex fixed bottom-4 right-4 z-40 items-center gap-2 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-4 py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
+    <span class="w-6 h-6 rounded-full bg-signal text-white flex items-center justify-center">
+      <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
     </span>
-    <span class="text-[11px] sm:text-xs font-bold">Pass</span>
-    <span id="floatingPassCounter" class="font-mono text-[11px] sm:text-xs font-extrabold bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full transition-transform">0/5</span>
+    <span class="text-xs font-bold">Pass</span>
+    <span id="floatingPassCounter" class="font-mono text-xs font-extrabold bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full transition-transform">0/5</span>
   </button>
 
   <!-- ==================== MODALS ==================== -->
