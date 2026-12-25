@@ -882,40 +882,6 @@
     </div>
   </section>
 
-  <!-- ==================== THE STATION MAP & DEPARTURE INDICATOR FILTER ==================== -->
-  <section class="py-10 sm:py-24 bg-mist">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-8 reveal">
-        <div class="max-w-2xl space-y-3">
-          <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
-            THE STATION MAP
-          </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-navy">
-            Eight zones, one junction, and a map you’ll actually use.
-          </h2>
-          <p class="text-slate-600 text-base">
-            Every zone has a name and sits on a platform, so you always know where you are and what is happening next at Parbhani Tech Junction.
-          </p>
-        </div>
-        <button type="button" id="openStationModalBtn2"
-                class="inline-flex items-center gap-2 bg-white hover:bg-navy hover:text-white text-navy border border-slate-300 font-bold text-sm px-5 py-2.5 rounded-full transition-colors">
-          <span>View Parbhani venue info</span>
-          <span>→</span>
-        </button>
-      </div>
-
-      <div id="zoneFilterPills" class="flex flex-wrap gap-2 mb-6 reveal"></div>
-
-      <div class="bg-navy text-white rounded-3xl overflow-hidden shadow-2xl border border-slate-800 reveal">
-        <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between font-mono text-xs">
-          <span class="text-signal font-bold flex items-center gap-2">🚂 STATION INDICATOR BOARD</span>
-          <span class="text-slate-400">PARBHANI JN · CF26</span>
-        </div>
-        <div class="divide-y divide-slate-800/80" id="stationZonesList"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== PASSES SECTION: TWO WAYS TO BOARD ==================== -->
   <section id="passes" class="py-10 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2808,64 +2774,6 @@
       }
     });
 
-    // ==================== 10. STATION MAP & ZONE FILTER TABLE ====================
-    const stationZones = [
-      { no: '01', name: 'C H E C K - I N   G A T E', desc: 'Registration, Express Pass lanyard and welcome badge', route: 'Connect', dot: 'bg-devamber' },
-      { no: '02', name: 'M A I N   S T A G E', desc: 'Opening keynote & flag-off at Platform 01', route: 'Learn', dot: 'bg-devgreen' },
-      { no: '03', name: 'C O D E L A B   A R E N A', desc: 'Hands-on AI workshops and prompt labs', route: 'Learn', dot: 'bg-devgreen' },
-      { no: '04', name: 'A I   D E M O   Z O N E', desc: 'Live AI tools and student project showcases', route: 'Explore', dot: 'bg-devblue' },
-      { no: '05', name: 'B U I L D   C O A C H', desc: 'Rapid prototyping sprint for Parbhani challenges', route: 'Build', dot: 'bg-devred' },
-      { no: '06', name: 'N A M E F I   D E S K', desc: 'Claim your 1-year free custom domain & deploy live', route: 'Build', dot: 'bg-devred' },
-      { no: '07', name: 'T H E   I D E A   W A L L', desc: 'Sticky-note board: What should Parbhani build next?', route: 'Connect', dot: 'bg-devamber' },
-      { no: '08', name: 'J U N C T I O N   W A L L', desc: 'Selfie backdrop, certificates, and closing celebration', route: 'Celebrate', dot: 'bg-signal' },
-    ];
-
-    let selectedZoneFilter = 'All zones';
-    const zoneFilterPills = document.getElementById('zoneFilterPills');
-    const stationZonesList = document.getElementById('stationZonesList');
-
-    function renderStationZones() {
-      const filters = ['All zones', 'Explore', 'Learn', 'Build', 'Connect', 'Celebrate'];
-      zoneFilterPills.innerHTML = filters.map(f => {
-        const active = selectedZoneFilter === f;
-        return `
-          <button type="button" data-zone-filter="${f}"
-                  class="px-4 py-2 rounded-full text-xs font-bold border transition-all ${active ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-slate-200 hover:border-navy'}">
-            ${f}
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('[data-zone-filter]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          playClickSound();
-          selectedZoneFilter = btn.dataset.zoneFilter;
-          renderStationZones();
-        });
-      });
-
-      const filtered = selectedZoneFilter === 'All zones'
-        ? stationZones
-        : stationZones.filter(z => z.route === selectedZoneFilter);
-
-      stationZonesList.innerHTML = filtered.map(z => `
-        <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors">
-          <div class="flex items-center gap-4 sm:gap-8">
-            <span class="font-mono text-xs text-slate-400 font-bold">${z.no}</span>
-            <span class="font-mono text-xs sm:text-sm font-extrabold tracking-widest text-white">${z.name}</span>
-          </div>
-          <div class="flex items-center gap-6 ml-auto">
-            <span class="text-xs text-slate-400 hidden sm:inline">${z.desc}</span>
-            <span class="inline-flex items-center gap-2 font-mono text-xs font-bold text-slate-200 min-w-[95px] justify-end">
-              <span class="w-2 h-2 rounded-full ${z.dot}"></span>
-              <span>${z.route}</span>
-            </span>
-          </div>
-        </div>
-      `).join('');
-    }
-    renderStationZones();
-
     // ==================== 11. LANYARD ID CARDS FOR LEADS & VOLUNTEERS ====================
     const departmentLeads = [
       { name: 'Arpita Mukund Jondhale', role: 'Media, Scripts & Content Lead', badgeId: 'CF26-L01', headerBg: 'bg-devblue', initials: 'AJ', image: '/team/Arpita Jondhale.webp' },
@@ -3023,7 +2931,6 @@
     });
 
     document.getElementById('floatingMapBtn')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
-    document.getElementById('openStationModalBtn2')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
     document.getElementById('openStationModalBtn3')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
     document.getElementById('floatingPassBtn')?.addEventListener('click', () => {
       playClickSound();
