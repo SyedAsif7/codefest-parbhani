@@ -373,7 +373,7 @@
           <span>LUGGAGE VAN · COACH LV-26</span>
         </div>
         <p class="text-xs text-slate-500 font-medium">
-          Click any parcel tag to launch a stamp onto your floating <strong class="text-navy">Railway Pass</strong>.
+          Explore the tracks, tools, and skills covered at <strong class="text-navy">CodeFest Parbhani 2026</strong>.
         </p>
       </div>
 
@@ -550,25 +550,14 @@
           Pick what you want out of the day.
         </h2>
         <p class="text-slate-600 text-base sm:text-lg">
-          No fixed track, no wrong choice. Every platform starts at Parbhani Junction and opens into a different hands-on AI experience. Answer each platform’s quick check to collect all 5 stamps.
+          No fixed track, no wrong choice. Every platform starts at Parbhani Junction and opens into a different hands-on AI experience.
         </p>
       </div>
 
       <!-- 5 Interactive Platform Cards -->
       <div id="platformCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 mb-4 sm:mb-6 reveal"></div>
 
-      <!-- Stamp Progress Status Bar -->
-      <div class="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-2xl px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700">
-          <span>🚂</span>
-          <span>Open a platform, read it and answer its question to collect the stamp. All five unlock a celebratory bonus badge.</span>
-        </div>
-        <span id="platformStampCounterPill" class="bg-navy text-white font-mono text-xs font-bold px-3.5 py-1 rounded-full">
-          0/5 stamps
-        </span>
-      </div>
-
-      <!-- Active Platform Detail & Mini-Quiz Card -->
+      <!-- Active Platform Detail Card -->
       <div id="activePlatformDetailCard" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-devblue/20 shadow-lg transition-all"></div>
     </div>
   </section>
@@ -1766,22 +1755,13 @@
     </a>
   </div>
 
-  <!-- ==================== PERSISTENT FLOATING CORNER PILLS (DESKTOP ONLY) ==================== -->
+  <!-- ==================== PERSISTENT FLOATING CORNER PILL (DESKTOP ONLY) ==================== -->
   <button type="button" id="floatingMapBtn"
           class="hidden md:inline-flex fixed bottom-4 left-4 z-40 items-center gap-2 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-4 py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
     <span class="w-6 h-6 rounded-full bg-devblue/20 text-devblue flex items-center justify-center">
       <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
     </span>
     <span class="text-xs font-bold">Station Map</span>
-  </button>
-
-  <button type="button" id="floatingPassBtn"
-          class="hidden md:inline-flex fixed bottom-4 right-4 z-40 items-center gap-2 bg-navy hover:bg-slate-800 text-white border border-slate-700/80 px-4 py-2.5 rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95">
-    <span class="w-6 h-6 rounded-full bg-signal text-white flex items-center justify-center">
-      <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
-    </span>
-    <span class="text-xs font-bold">Pass</span>
-    <span id="floatingPassCounter" class="font-mono text-xs font-extrabold bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full transition-transform">0/5</span>
   </button>
 
   <!-- ==================== MODALS ==================== -->
@@ -1815,29 +1795,7 @@
     </div>
   </div>
 
-  <!-- 2. Railway Pass Progress Drawer Modal -->
-  <div id="passProgressModal" class="hidden fixed inset-0 z-[60] bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5">
-      <div class="flex items-center justify-between">
-        <span class="font-mono text-xs font-bold text-signal uppercase tracking-wider">🎫 YOUR RAILWAY PASS STAMPS</span>
-        <button type="button" class="close-all-modals p-2 rounded-full hover:bg-mist text-slate-500">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <h3 class="font-display font-extrabold text-2xl text-navy">Platform Stamp Progress</h3>
-      <p class="text-xs text-slate-600">
-        Collect all 5 platform stamps by completing the Five Platforms quiz or clicking parcel tags on the Luggage Van belt.
-      </p>
-      <div id="modalStampChecklist" class="space-y-2"></div>
-      <div class="flex gap-3 pt-2">
-        <a href="#checkin" class="close-all-modals flex-1 text-center py-3 rounded-full bg-navy text-white font-bold text-sm">
-          Go to Ticket Kiosk →
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. Contact / Speaker / Sponsor Enquiry Modal -->
+  <!-- 2. Contact / Speaker / Sponsor Enquiry Modal -->
   <div id="contactEnquiryModal" class="hidden fixed inset-0 z-[60] bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
@@ -2193,47 +2151,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // ==================== 6. STAMP COLLECTION & FLYING SPARK PARTICLE ====================
-    const collectedStamps = new Set();
-
-    function spawnFlyingSpark(sourceEl) {
-      const targetEl = document.getElementById('floatingPassBtn');
-      if (!sourceEl || !targetEl) return;
-      const sRect = sourceEl.getBoundingClientRect();
-      const tRect = targetEl.getBoundingClientRect();
-      const spark = document.createElement('div');
-      spark.className = 'flying-spark bg-signal text-white font-mono text-xs font-extrabold px-2.5 py-1 rounded-full shadow-lg';
-      spark.textContent = '+1 🎫';
-      spark.style.left = `${sRect.left + sRect.width / 2}px`;
-      spark.style.top = `${sRect.top + sRect.height / 2}px`;
-      spark.style.setProperty('--dx', `${tRect.left - sRect.left}px`);
-      spark.style.setProperty('--dy', `${tRect.top - sRect.top}px`);
-      document.body.appendChild(spark);
-      setTimeout(() => spark.remove(), 720);
-    }
-
-    function updateStampProgressUI() {
-      const count = collectedStamps.size;
-      const counterBadge = document.getElementById('floatingPassCounter');
-      const platformCounter = document.getElementById('platformStampCounterPill');
-      if (counterBadge) {
-        counterBadge.textContent = `${count}/5`;
-        counterBadge.classList.add('scale-125');
-        setTimeout(() => counterBadge.classList.remove('scale-125'), 250);
-      }
-      if (platformCounter) {
-        platformCounter.textContent = count === 5 ? `5/5 stamps · BONUS UNLOCKED 🎉` : `${count}/5 stamps`;
-      }
-      if (count === 5) {
-        playCelebrationFanfare();
-        launchConfetti();
-      } else {
-        playClickSound();
-      }
-      renderModalStampChecklist();
-    }
-
-    // Luggage & Parcel Van Conveyor Belt
+    // ==================== 6. LUGGAGE & PARCEL VAN CONVEYOR BELT ====================
     const parcelTags = [
       { id: 'explore', label: 'Generative AI', color: 'bg-devblue', icon: '🤖' },
       { id: 'learn', label: 'AI Agents', color: 'bg-devred', icon: '⚡' },
@@ -2249,35 +2167,14 @@
     function renderConveyor() {
       if (!conveyorTrack) return;
       const doubled = [...parcelTags, ...parcelTags];
-      conveyorTrack.innerHTML = doubled.map(tag => {
-        const isStamped = collectedStamps.has(tag.id);
-        return `
-          <button type="button" data-stamp-id="${tag.id}"
-                  class="parcel-tag-btn inline-flex items-center gap-3 ${tag.color} text-white px-5 py-3 rounded-2xl shadow-md hover:scale-105 transition-transform cursor-pointer border-2 border-white/20">
-            <span class="text-base">${tag.icon}</span>
-            <span class="bg-white text-navy font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-full flex items-center gap-1.5">
-              <span>${tag.label}</span>
-              <span class="text-signal font-mono font-extrabold">${isStamped ? '✓' : '+'}</span>
-            </span>
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.parcel-tag-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.stampId;
-          if (!collectedStamps.has(id)) {
-            spawnFlyingSpark(btn);
-            collectedStamps.add(id);
-            updateStampProgressUI();
-            renderConveyor();
-            renderPlatformCards();
-            renderActivePlatformDetail();
-          } else {
-            playClickSound();
-          }
-        });
-      });
+      conveyorTrack.innerHTML = doubled.map(tag => `
+        <div class="inline-flex items-center gap-3 ${tag.color} text-white px-5 py-3 rounded-2xl shadow-md border-2 border-white/20">
+          <span class="text-base">${tag.icon}</span>
+          <span class="bg-white text-navy font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+            ${tag.label}
+          </span>
+        </div>
+      `).join('');
     }
     renderConveyor();
 
@@ -2358,7 +2255,6 @@
       if (!platformCardsGrid) return;
       platformCardsGrid.innerHTML = platformsData.map((p, idx) => {
         const isActive = p.id === activePlatformId;
-        const isStamped = collectedStamps.has(p.id);
         const isLast = idx === platformsData.length - 1;
         return `
           <button type="button" data-platform-select="${p.id}"
@@ -2367,7 +2263,6 @@
               <div class="px-2 h-7 sm:w-10 sm:h-10 sm:px-0 rounded-lg sm:rounded-xl ${p.colorClass} flex items-center justify-center font-mono font-extrabold text-[10px] sm:text-xs whitespace-nowrap">
                 PF-${p.number}
               </div>
-              ${isStamped ? `<span class="text-[9px] sm:text-[10px] bg-devgreen text-white font-mono font-bold px-1.5 sm:px-2 py-0.5 rounded-full">✓</span>` : ''}
             </div>
             <div class="${isLast ? 'flex-1 min-w-0' : ''}">
               <div class="font-display font-extrabold text-sm sm:text-lg text-navy leading-tight">${p.title}</div>
@@ -2391,9 +2286,8 @@
       });
     }
 
-    function renderActivePlatformDetail(quizFeedback = '') {
+    function renderActivePlatformDetail() {
       const p = platformsData.find(item => item.id === activePlatformId) || platformsData[0];
-      const isStamped = collectedStamps.has(p.id);
 
       activePlatformDetailCard.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 font-mono text-xs font-bold">
@@ -2405,23 +2299,8 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 space-y-5">
+          <div class="lg:col-span-7 space-y-4">
             <p class="text-slate-700 text-base leading-relaxed">${p.description}</p>
-            <div class="bg-mist rounded-2xl p-4 sm:p-5 space-y-3">
-              <div class="font-mono text-[11px] font-bold text-signal uppercase tracking-wider">
-                ${isStamped ? '✅ STAMP COLLECTED FOR THIS PLATFORM' : 'ANSWER TO COLLECT THIS STAMP'}
-              </div>
-              <div class="font-display font-bold text-base text-navy">${p.question}</div>
-              <div class="flex flex-wrap gap-2.5">
-                ${p.options.map((opt, i) => `
-                  <button type="button" data-quiz-idx="${i}"
-                          class="quiz-opt-btn px-4 py-2 rounded-xl text-xs font-bold border transition-all ${isStamped && i === p.correctIndex ? 'bg-devgreen text-white border-devgreen' : 'bg-white text-navy border-slate-200 hover:border-navy'}">
-                    ${opt}
-                  </button>
-                `).join('')}
-              </div>
-              ${quizFeedback ? `<div class="text-xs font-bold text-devred pt-1">${quizFeedback}</div>` : ''}
-            </div>
           </div>
 
           <div class="lg:col-span-5 bg-mist/70 rounded-2xl p-5 space-y-3">
@@ -2436,25 +2315,6 @@
           </div>
         </div>
       `;
-
-      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const chosen = parseInt(btn.dataset.quizIdx, 10);
-          if (chosen === p.correctIndex) {
-            if (!collectedStamps.has(p.id)) {
-              spawnFlyingSpark(btn);
-              collectedStamps.add(p.id);
-              updateStampProgressUI();
-            }
-            renderPlatformCards();
-            renderActivePlatformDetail('');
-            renderConveyor();
-          } else {
-            playClickSound();
-            renderActivePlatformDetail('Not quite. Try another option to unlock this platform stamp.');
-          }
-        });
-      });
     }
     renderPlatformCards();
     renderActivePlatformDetail();
@@ -2960,16 +2820,15 @@
     }
 
     const stationMapModal = document.getElementById('stationMapModal');
-    const passProgressModal = document.getElementById('passProgressModal');
     const contactEnquiryModal = document.getElementById('contactEnquiryModal');
     const storyChallengeModal = document.getElementById('storyChallengeModal');
 
     function openModal(modal) { modal?.classList.remove('hidden'); }
     function closeAllModals() {
-      [stationMapModal, passProgressModal, contactEnquiryModal, storyChallengeModal].forEach(m => m?.classList.add('hidden'));
+      [stationMapModal, contactEnquiryModal, storyChallengeModal].forEach(m => m?.classList.add('hidden'));
     }
 
-    [stationMapModal, passProgressModal, contactEnquiryModal, storyChallengeModal].forEach(modal => {
+    [stationMapModal, contactEnquiryModal, storyChallengeModal].forEach(modal => {
       modal?.addEventListener('click', (e) => {
         if (e.target === modal) closeAllModals();
       });
@@ -2979,11 +2838,6 @@
     });
 
     document.getElementById('floatingMapBtn')?.addEventListener('click', () => { playClickSound(); openModal(stationMapModal); });
-    document.getElementById('floatingPassBtn')?.addEventListener('click', () => {
-      playClickSound();
-      renderModalStampChecklist();
-      openModal(passProgressModal);
-    });
 
     document.querySelectorAll('.open-contact-modal').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2996,20 +2850,6 @@
     });
 
     document.querySelectorAll('.close-all-modals').forEach(btn => btn.addEventListener('click', closeAllModals));
-
-    function renderModalStampChecklist() {
-      const container = document.getElementById('modalStampChecklist');
-      if (!container) return;
-      container.innerHTML = platformsData.map(p => {
-        const done = collectedStamps.has(p.id);
-        return `
-          <div class="flex items-center justify-between px-4 py-2.5 rounded-xl border ${done ? 'bg-devgreen/10 border-devgreen/30 text-navy' : 'bg-mist border-slate-200 text-slate-500'}">
-            <span class="text-xs font-bold">Platform ${p.number}: ${p.title}</span>
-            <span class="font-mono text-xs font-extrabold ${done ? 'text-devgreen' : 'text-slate-400'}">${done ? '✓ STAMPED' : 'PENDING'}</span>
-          </div>
-        `;
-      }).join('');
-    }
 
     document.getElementById('notifyEmailForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
