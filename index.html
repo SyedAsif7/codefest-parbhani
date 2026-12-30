@@ -44,7 +44,8 @@
       <nav class="hidden lg:flex items-center gap-3 xl:gap-4 text-xs xl:text-[13px] font-semibold text-slate-600 whitespace-nowrap">
         <a href="#home" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-signal text-navy">Home</a>
         <a href="#platforms" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Platforms</a>
-        <a href="#checkin" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Kiosk</a>
+        <!-- TEMPORARILY HIDDEN: Ticket Kiosk -->
+        <a href="#checkin" class="hidden desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Kiosk</a>
         <a href="#crew" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">Crew</a>
         <a href="#faq" class="desktop-nav-link hover:text-navy transition-colors py-1 border-b-2 border-transparent">FAQ</a>
         <a href="/speakers" class="px-2.5 py-1 rounded-full bg-signal/10 text-signal hover:bg-signal hover:text-white font-bold transition-colors">Become a Speaker</a>
@@ -76,7 +77,8 @@
       <div class="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700">
         <a href="#home" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Home</a>
         <a href="#platforms" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Platforms</a>
-        <a href="#checkin" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Ticket Kiosk</a>
+        <!-- TEMPORARILY HIDDEN: Ticket Kiosk -->
+        <a href="#checkin" class="hidden mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Ticket Kiosk</a>
         <a href="#speakers" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Speakers</a>
         <a href="#timetable" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Timetable</a>
         <a href="#partners" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-mist">Partners</a>
@@ -562,8 +564,8 @@
     </div>
   </section>
 
-  <!-- ==================== SELF CHECK-IN: 3D HOLOGRAPHIC RAILWAY TICKET KIOSK ==================== -->
-  <section id="checkin" class="py-10 sm:py-24 bg-white">
+  <!-- ==================== SELF CHECK-IN: 3D HOLOGRAPHIC RAILWAY TICKET KIOSK (TEMPORARILY HIDDEN) ==================== -->
+  <section id="checkin" class="hidden py-10 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl space-y-3 mb-8 reveal">
         <span class="inline-block px-3.5 py-1 rounded-full border border-signal text-signal font-mono text-xs font-bold tracking-wider uppercase">
@@ -2011,7 +2013,7 @@
     const scrollTrainIcon = document.getElementById('scrollTrainIcon');
     const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav-link'));
     const mobileNavLinks = Array.from(document.querySelectorAll('.mobile-nav-link'));
-    const spyIds = ['home', 'platforms', 'checkin', 'timetable', 'speakers', 'partners', 'crew', 'faq'];
+    const spyIds = ['home', 'platforms', 'timetable', 'speakers', 'partners', 'crew', 'faq'];
     const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     let cachedDocHeight = 0;
@@ -2754,10 +2756,12 @@
         q: 'How do I claim my free 1-year Namefi domain?',
         a: 'Every verified attendee receives an exclusive Namefi coupon code during the afternoon Domain Launch session, redeemable on namefi.io for a complimentary 1-year custom domain.'
       },
+      /* TEMPORARILY HIDDEN (Ticket Kiosk hidden):
       {
         q: 'How does the Instagram Story Challenge work?',
         a: 'Print and download your Reserved Railway Ticket in the Ticket Kiosk section above, post it on your Instagram Story tagging @codefest_parbhani, and you enter the draw for front-row VIP seating and live stage shoutouts.'
       },
+      */
       {
         q: 'Do I need to bring a laptop?',
         a: 'Bringing a laptop is strongly recommended so you can build and deploy your AI project hands-on. Smartphone-friendly AI workflows will also be demonstrated.'
